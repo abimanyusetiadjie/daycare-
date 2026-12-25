@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://daycare.example.com/sitemap-index.xml

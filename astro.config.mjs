@@ -4,9 +4,13 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const siteUrl =
+  process.env.SITE_URL || (vercelHost ? `https://${vercelHost}` : 'https://daycare.example.com');
+
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://daycare.example.com',
+  site: siteUrl,
   output: 'static',
   integrations: [react(), sitemap()],
   vite: {

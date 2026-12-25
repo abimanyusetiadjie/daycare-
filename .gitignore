@@ -4,6 +4,9 @@ dist/
 # generated types
 .astro/
 
+# vercel local project link
+.vercel/
+
 # dependencies
 node_modules/
 
