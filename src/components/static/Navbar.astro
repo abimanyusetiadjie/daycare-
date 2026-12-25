@@ -1,0 +1,165 @@
+---
+import { heroContent, navLinks, siteConfig } from '../../data/daycare';
+---
+
+<header class="sticky top-0 z-30 bg-paper border-b border-hairline">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 lg:h-[68px] flex items-center justify-between gap-4">
+    <a
+      href="#top"
+      class="inline-flex items-center gap-2 min-h-11 font-serif text-[16px] sm:text-[18px] lg:text-[21px] font-medium tracking-[-0.02em] text-primary hover:text-sage transition-colors whitespace-nowrap"
+    >
+      <span class="w-2 h-2 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
+      <span>{siteConfig.brandName}</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-7">
+      <ul class="flex items-center gap-6">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="inline-flex items-center min-h-11 text-sm font-medium text-secondary hover:text-primary transition-colors"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <button
+        type="button"
+        data-open-tour
+        class="inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-terracotta hover:bg-terracotta-hover active:bg-terracotta-hover text-white text-sm font-semibold transition-colors cursor-pointer"
+      >
+        {heroContent.primaryCtaLabel}
+      </button>
+    </nav>
+
+    <!-- Mobile Menu Toggle (0 KB React) -->
+    <button
+      type="button"
+      id="mobile-menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-menu-panel"
+      aria-label="Buka menu navigasi"
+      class="lg:hidden inline-flex items-center justify-center gap-1.5 min-h-11 min-w-11 px-2.5 -mr-2 rounded-full text-primary hover:bg-subtle transition-colors cursor-pointer"
+    >
+      <span class="text-xs font-semibold tracking-[0.04em] text-secondary">Menu</span>
+      <svg
+        data-icon-open
+        class="w-5 h-5 text-primary"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <line x1="4" y1="8" x2="20" y2="8"></line>
+        <line x1="4" y1="16" x2="20" y2="16"></line>
+      </svg>
+      <svg
+        data-icon-close
+        class="w-5 h-5 text-primary hidden"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <nav
+    id="mobile-menu-panel"
+    aria-label="Navigasi mobile"
+    hidden
+    class="lg:hidden border-t border-hairline bg-surface shadow-sheet"
+  >
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col">
+      <ul class="divide-y divide-hairline">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                data-mobile-nav-close
+                class="flex items-center justify-between min-h-11 py-2 text-[15px] font-medium text-primary hover:text-sage transition-colors"
+              >
+                <span>{link.label}</span>
+                <svg
+                  class="w-4 h-4 text-muted"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="pt-3 pb-1">
+        <button
+          type="button"
+          data-open-tour
+          data-mobile-nav-close
+          class="w-full inline-flex items-center justify-center min-h-12 px-5 rounded-full bg-terracotta hover:bg-terracotta-hover text-white text-[15px] font-semibold transition-colors cursor-pointer"
+        >
+          {heroContent.primaryCtaLabel}
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const menuPanel = document.getElementById('mobile-menu-panel');
+
+  if (toggleBtn && menuPanel) {
+    const iconOpen = toggleBtn.querySelector('[data-icon-open]');
+    const iconClose = toggleBtn.querySelector('[data-icon-close]');
+
+    const setMenuOpen = (isOpen: boolean): void => {
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      toggleBtn.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+      menuPanel.hidden = !isOpen;
+      iconOpen?.classList.toggle('hidden', isOpen);
+      iconClose?.classList.toggle('hidden', !isOpen);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const currentlyOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setMenuOpen(!currentlyOpen);
+    });
+
+    menuPanel.addEventListener('click', (event) => {
+      const target = event.target;
+      if (target instanceof Element && target.closest('[data-mobile-nav-close]')) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !menuPanel.hidden) {
+        setMenuOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>

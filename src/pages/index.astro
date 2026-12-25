@@ -1,0 +1,176 @@
+---
+import { getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/static/Navbar.astro';
+import HeroSection from '../components/static/HeroSection.astro';
+import LocationCard from '../components/static/LocationCard.astro';
+import Footer from '../components/static/Footer.astro';
+import DailyTimeline, { type OptimizedImageAsset } from '../components/islands/DailyTimeline';
+import CareStandardsBento from '../components/islands/CareStandardsBento';
+import ProgramSwitcher from '../components/islands/ProgramSwitcher';
+import SpaceAndStories from '../components/islands/SpaceAndStories';
+import FaqAccordion from '../components/islands/FaqAccordion';
+import {
+  agePrograms,
+  careStandards,
+  dailyTimelineTabs,
+  faqItems,
+  galleryImageMap,
+  parentTestimonials,
+  sectionHeaders,
+  spaceGalleryItems,
+  timelineImageMap,
+} from '../data/daycare';
+import type { DailyTimelineTab } from '../data/types';
+
+// Optimize Section 2 timeline images at build time via astro:assets
+const timelineImages: Partial<Record<DailyTimelineTab['id'], OptimizedImageAsset>> = {};
+
+for (const [tabId, metadata] of Object.entries(timelineImageMap)) {
+  if (!metadata) continue;
+  const optimized = await getImage({
+    src: metadata,
+    width: 800,
+    format: 'webp',
+    quality: 84,
+  });
+  timelineImages[tabId as DailyTimelineTab['id']] = {
+    src: optimized.src,
+    width: Number(optimized.attributes.width ?? metadata.width),
+    height: Number(optimized.attributes.height ?? metadata.height),
+  };
+}
+
+// Optimize Section 5 gallery & team images at build time via astro:assets
+const galleryImages: Record<string, OptimizedImageAsset> = {};
+
+for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
+  const optimized = await getImage({
+    src: metadata,
+    width: metadata.width,
+    format: 'webp',
+    quality: 84,
+  });
+  galleryImages[itemId] = {
+    src: optimized.src,
+    width: Number(optimized.attributes.width ?? metadata.width),
+    height: Number(optimized.attributes.height ?? metadata.height),
+  };
+}
+---
+
+<BaseLayout>
+  <Navbar />
+
+  <main>
+    <!-- Section 1: Hero "Rumah Kedua" & Trust Strip -->
+    <HeroSection />
+
+    <!-- Section 2: "Sehari di Rumah Kedua" (4 Tab Waktu + Pratinjau Laporan) -->
+    <section id="rutinitas" class="py-8 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-5 lg:space-y-8">
+        <div class="space-y-1.5">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
+            {sectionHeaders.timeline.eyebrow}
+          </p>
+          <h2
+            class="font-serif text-[22px] lg:text-[32px] leading-[1.25] lg:leading-[1.2] tracking-[-0.015em] text-primary"
+          >
+            {sectionHeaders.timeline.title}
+          </h2>
+        </div>
+
+        <DailyTimeline client:visible tabs={dailyTimelineTabs} images={timelineImages} />
+      </div>
+    </section>
+
+    <!-- Section 3: Standar Pengasuhan & Keamanan (Bento 2x2 + SOP Bottom Sheet / Side Drawer) -->
+    <section id="standar" class="py-7 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5 lg:space-y-8">
+        <div class="space-y-1.5 max-w-2xl">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
+            {sectionHeaders.standards.eyebrow}
+          </p>
+          <h2
+            class="font-serif text-[22px] lg:text-[32px] leading-[1.25] lg:leading-[1.2] tracking-[-0.015em] text-primary"
+          >
+            {sectionHeaders.standards.title}
+          </h2>
+          {
+            sectionHeaders.standards.subtitle && (
+              <p class="text-[14.5px] sm:text-[15px] leading-relaxed text-secondary">
+                {sectionHeaders.standards.subtitle}
+              </p>
+            )
+          }
+        </div>
+
+        <CareStandardsBento client:visible items={careStandards} />
+      </div>
+    </section>
+
+    <!-- Section 4: Program Usia & Opsi Penitipan (Segmented Switcher 3 Pil) -->
+    <section id="program" class="py-8 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-5 lg:space-y-8">
+        <div class="space-y-1.5">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
+            {sectionHeaders.programs.eyebrow}
+          </p>
+          <h2
+            class="font-serif text-[22px] lg:text-[32px] leading-[1.25] lg:leading-[1.2] tracking-[-0.015em] text-primary"
+          >
+            {sectionHeaders.programs.title}
+          </h2>
+        </div>
+
+        <ProgramSwitcher client:visible programs={agePrograms} />
+      </div>
+    </section>
+
+    <!-- Section 5: Ruang, Wajah Pengasuh & Cerita Orang Tua (Toggle 2 Mode + Snap-Scroll) -->
+    <section id="ruang" class="py-8 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-5 lg:space-y-8">
+        <div class="space-y-1.5">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
+            {sectionHeaders.spaces.eyebrow}
+          </p>
+          <h2
+            class="font-serif text-[22px] lg:text-[32px] leading-[1.25] lg:leading-[1.2] tracking-[-0.015em] text-primary"
+          >
+            {sectionHeaders.spaces.title}
+          </h2>
+        </div>
+
+        <SpaceAndStories
+          client:visible
+          galleryItems={spaceGalleryItems}
+          testimonials={parentTestimonials}
+          images={galleryImages}
+        />
+      </div>
+    </section>
+
+    <!-- Section 6: FAQ Kritis (58%) & Lokasi / Jam Operasional (42%) -->
+    <section id="lokasi" class="py-8 sm:py-10 lg:py-16 bg-paper">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-4 sm:space-y-5 lg:space-y-8">
+        <div class="space-y-1.5">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
+            {sectionHeaders.faqLocation.eyebrow}
+          </p>
+          <h2
+            class="font-serif text-[22px] lg:text-[32px] leading-[1.25] lg:leading-[1.2] tracking-[-0.015em] text-primary"
+          >
+            {sectionHeaders.faqLocation.title}
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[58%_1fr] gap-5 lg:gap-8 items-start">
+          <FaqAccordion client:visible items={faqItems} />
+          <LocationCard />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

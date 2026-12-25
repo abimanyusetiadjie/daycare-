@@ -1,0 +1,31 @@
+---
+import { footerContent, siteConfig } from '../../data/daycare';
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '');
+
+const childCareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ChildCare',
+  name: siteConfig.brandName,
+  description: siteConfig.tagline,
+  ...(siteUrl ? { url: siteUrl } : {}),
+  telephone: `+${siteConfig.whatsappNumber}`,
+  sameAs: [footerContent.instagramUrl],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.address.street,
+    addressLocality: siteConfig.address.city,
+    addressRegion: 'Banten',
+    postalCode: '15326',
+    addressCountry: 'ID',
+  },
+  openingHours: 'Mo-Fr 07:00-19:00',
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: siteConfig.address.coordinates.lat,
+    longitude: siteConfig.address.coordinates.lng,
+  },
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(childCareSchema)} />
