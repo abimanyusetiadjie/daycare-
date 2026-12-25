@@ -85,6 +85,11 @@ export interface CareStandardItem {
   };
 }
 
+export interface DailyRhythmStep {
+  time: string;
+  label: string;
+}
+
 export interface AgeProgram {
   id: AgeGroupId;
   tabLabel: string; // "Bayi", "Toddler", "Preschool"
@@ -94,6 +99,7 @@ export interface AgeProgram {
   focusPoints: [string, string, string]; // tepat 3 poin stimulasi & pengasuhan
   scheduleOptions: string[]; // ["Full Day (07.30–17.30)", "Half Day", "Insidental"]
   dailyInclusions?: string[]; // Termasuk harian (makan/ASIP, mandi, laporan, CCTV)
+  dailyRhythmPreview?: DailyRhythmStep[]; // 4 tonggak ritme khusus usia (pola Lovely Sunshine)
   ctaLabel: string; // misal "Tanya Kuota & Biaya Kelas Bayi"
 }
 
@@ -146,6 +152,21 @@ export interface SectionHeaderCopy {
   eyebrow: string;
   title: string;
   subtitle?: string;
+}
+
+export interface FounderNote {
+  quote: string;
+  authorName: string;
+  authorRole: string;
+  reelsLabel: string;
+  reelsUrl: string;
+}
+
+export interface DaycareUnitOption {
+  id: string;
+  label: string;
+  shortArea: string;
+  messageSuffix: string;
 }
 
 export interface FooterContent {

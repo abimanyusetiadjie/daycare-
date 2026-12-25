@@ -263,7 +263,7 @@ export default function DailyTimeline({ tabs, images }: DailyTimelineProps) {
         )}
 
         {/* Editorial Narrative & 2 Practical Points */}
-        <div className="p-4 sm:p-6 space-y-3 sm:space-y-4">
+        <div className="p-3.5 sm:p-6 space-y-2.5 sm:space-y-4">
           <div className="space-y-1">
             <p className="tabular-nums text-[11px] uppercase tracking-[0.08em] font-semibold text-sage">
               {activeTab.timeLabel} WIB · {activeTab.shortTitle}

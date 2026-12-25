@@ -4,8 +4,10 @@ import type {
   CareStandardItem,
   DailyTimelineTab,
   DaycareImageKey,
+  DaycareUnitOption,
   FaqItem,
   FooterContent,
+  FounderNote,
   HeroContent,
   NavLinkItem,
   ParentTestimonial,
@@ -14,6 +16,21 @@ import type {
   SpaceGalleryItem,
   TourBookingOption,
 } from './types';
+
+/*
+ * ============================================================================
+ * CHECKLIST PEMBARUAN KONTEN ASLI (OWNER HANDOFF — CUKUP EDIT FILE INI SAJA)
+ * ============================================================================
+ * 1. Foto Asli (9 file): Timpa langsung file .webp di src/assets/images/
+ *    dengan nama file yang sama (target < 100 KB, rasio 4:3, 16:10, dan 1:1).
+ * 2. Profil Founder: Perbarui `founderNote.authorName` & `founderNote.quote`
+ *    dari Highlight "Profil Founder" IG @watermelon_islamic_daycare.
+ * 3. Rasio Pengasuh & Lembur: Isi angka rasio pasti pada `agePrograms[].caregiverRatio`
+ *    serta tarif lembur spesifik pada `faqItems` (id: 'jam-operasional-jemput').
+ * 4. Testimoni Verbatim: Ganti `parentTestimonials` dengan kutipan asli dari
+ *    Highlight "Testimonial" IG (jaga maksimal ~180 karakter per kartu).
+ * ============================================================================
+ */
 
 import heroDaycareImg from '../assets/images/hero-daycare.webp';
 import ruangTidurImg from '../assets/images/ruang-tidur.webp';
@@ -396,6 +413,12 @@ export const agePrograms: AgeProgram[] = [
     ],
     scheduleOptions: ['Full Day (07.00–19.00)', 'Half Day', 'Harian / Insidental'],
     dailyInclusions: ['Manajemen ASIP & MPASI', 'Mandi Air Hangat', 'Laporan Harian & KKA', 'CCTV'],
+    dailyRhythmPreview: [
+      { time: '07.30', label: 'Sambut & ASIP' },
+      { time: '09.30', label: 'Tummy Time & Tidur Pagi' },
+      { time: '11.30', label: 'MPASI & Istirahat' },
+      { time: '15.30', label: 'Mandi Hangat & Laporan' },
+    ],
     ctaLabel: 'Tanya Kuota & Biaya Kelas Bayi',
   },
   {
@@ -412,6 +435,12 @@ export const agePrograms: AgeProgram[] = [
     ],
     scheduleOptions: ['Full Day (07.00–19.00)', 'Half Day', 'Harian / Insidental'],
     dailyInclusions: ['Makan & Camilan Buah', 'Mandi Sore Hangat', 'Laporan Harian & KKA', 'CCTV'],
+    dailyRhythmPreview: [
+      { time: '07.30', label: 'Salam & Main Bebas' },
+      { time: '09.30', label: 'Craft & Playground' },
+      { time: '11.30', label: 'Makan & Tidur Siang' },
+      { time: '15.30', label: 'Mandi Sore & Laporan' },
+    ],
     ctaLabel: 'Tanya Kuota & Biaya Kelas Toddler',
   },
   {
@@ -428,6 +457,12 @@ export const agePrograms: AgeProgram[] = [
     ],
     scheduleOptions: ['Full Day (07.00–19.00)', 'Half Day', 'Harian / Insidental'],
     dailyInclusions: ['Makan & Camilan Buah', 'Mengaji & Adab Harian', 'Mandi Sore & Laporan', 'CCTV'],
+    dailyRhythmPreview: [
+      { time: '07.30', label: 'Salam & Doa Pagi' },
+      { time: '09.30', label: 'Mengaji & Kreativitas' },
+      { time: '11.30', label: 'Makan & Istirahat' },
+      { time: '15.30', label: 'Storytelling & Mandi' },
+    ],
     ctaLabel: 'Tanya Kuota & Biaya Kelas Preschool',
   },
 ];
@@ -522,34 +557,59 @@ export const parentTestimonials: ParentTestimonial[] = [
   },
 ];
 
+export const founderNote: FounderNote = {
+  quote:
+    'Anak bukan sekadar dititipkan, melainkan ditemani tumbuh dengan adab lembut dan hati gembira layaknya di rumah sendiri.',
+  // OWNER_TODO: ganti dengan nama resmi Founder dari Highlight "Profil Founder" IG
+  authorName: 'Founder & Pengelola',
+  authorRole: 'Watermelon Islamic Daycare · Graha Raya',
+  reelsLabel: 'Lihat Reels Suasana',
+  reelsUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reels/',
+};
+
+export const daycareUnitOptions: DaycareUnitOption[] = [
+  {
+    id: 'dahlia-loka',
+    label: 'Unit 1 · Dahlia Loka',
+    shortArea: 'Blok RB 3 No. 4',
+    messageSuffix: 'di Unit Dahlia Loka',
+  },
+  {
+    id: 'gardenia-loka',
+    label: 'Unit 2 · Gardenia Loka',
+    shortArea: 'Blok E4C No. 2',
+    messageSuffix: 'di Unit Gardenia Loka',
+  },
+];
+
 export const faqItems: FaqItem[] = [
   {
     id: 'sop-demam',
-    question: 'Bagaimana SOP jika anak tiba-tiba demam atau kurang sehat di daycare?',
+    question: 'Bagaimana SOP jika anak demam atau kurang sehat?',
     answer:
       'Anak segera didampingi di ruang istirahat terpisah, dikompres hangat, dan suhunya dipantau setiap 30 menit. Tim langsung menghubungi orang tua untuk penjemputan dan tidak memberikan obat tanpa izin tertulis. Anak dapat kembali bergabung setelah 24 jam bebas demam tanpa obat demi kenyamanan bersama.',
   },
   {
     id: 'jam-operasional-jemput',
-    question: 'Jam berapa operasional daycare dan bagaimana jika orang tua telat menjemput?',
+    question: 'Jam berapa operasional dan bagaimana jika telat jemput?',
     answer:
       'Jam operasional layanan reguler berlangsung Senin hingga Jumat pukul 07.00 – 19.00 WIB sehingga sangat membantu ritme orang tua bekerja di area Tangsel–Jakarta. Bila terkendala lalu lintas saat menjemput, silakan konfirmasi lebih awal via WhatsApp agar tim dapat menyiapkan pendampingan sesuai ketentuan lembur yang berlaku.',
   },
   {
     id: 'asip-perlengkapan',
-    question: 'Bagaimana prosedur membawa ASIP dan perlengkapan harian untuk kelas bayi (WMD-1)?',
+    question: 'Bagaimana prosedur ASIP & perlengkapan unit bayi (WMD-1)?',
     answer:
       'ASIP dibawa dalam cooler bag dengan label nama, tanggal, dan jam perah di setiap wadah agar langsung disimpan rapi di chiller/freezer khusus ASIP. Perlengkapan harian seperti baju ganti, popok, botol minum, dan alat mandi pribadi dibawa dalam tas berlabel nama untuk disimpan di area masing-masing anak.',
   },
   {
     id: 'lokasi-survey',
-    question: 'Di mana saja unit Watermelon Islamic Daycare dan kapan bisa survey lokasi?',
+    question: 'Di mana lokasi unit Graha Raya dan kapan bisa survey?',
     answer:
       'Kami berada di kawasan perumahan Graha Raya, Tangerang Selatan — yaitu di Dahlia Loka Blok RB 3 No. 4 (Pondok Jagung Timur) dan Unit 2 di Gardenia Loka No. 2 Blok E4C. Kunjungan survey lokasi dibuka dengan janji temu melalui WhatsApp agar jadwal bermain dan tidur siang anak-anak tetap nyaman terjaga.',
   },
   {
     id: 'adaptasi-rapor-kka',
-    question: 'Apakah tersedia masa adaptasi (trial) dan laporan perkembangan anak?',
+    question: 'Apakah ada masa adaptasi (trial) & laporan perkembangan?',
     answer:
       'Ya, kami mendampingi proses adaptasi bertahap tanpa buru-buru—orang tua juga dapat memilih opsi penitipan harian sebelum paket bulanan agar si kecil mengenal lingkungan dengan tenang. Selain laporan harian makan, tidur, mandi, dan aktivitas, tersedia pula pemantauan tumbuh kembang berkala lewat Rapor KKA dalam program TAMASYA bersama Kader Posyandu setempat.',
   },

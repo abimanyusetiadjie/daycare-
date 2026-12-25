@@ -29,9 +29,9 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleItem(item.id)}
-                className="flex w-full items-center justify-between gap-3 min-h-11 px-4 sm:px-5 py-2.5 sm:py-3.5 text-left hover:bg-paper/70 transition-colors cursor-pointer"
+                className="flex w-full items-center justify-between gap-3 min-h-11 px-4 sm:px-5 py-2 sm:py-3.5 text-left hover:bg-paper/70 transition-colors cursor-pointer"
               >
-                <span className="text-[13.5px] sm:text-[15px] font-semibold leading-snug text-primary">
+                <span className="text-[13px] sm:text-[15px] font-semibold leading-snug text-primary">
                   {item.question}
                 </span>
                 <ChevronDown

@@ -45,7 +45,7 @@ export default function CareStandardsBento({ items }: CareStandardsBentoProps) {
 
   return (
     <>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         {items.map((item, index) => (
           <button
             key={item.id}
@@ -53,7 +53,7 @@ export default function CareStandardsBento({ items }: CareStandardsBentoProps) {
             onClick={() => openSopSheet(item.id)}
             aria-haspopup="dialog"
             aria-expanded={activeSopId === item.id}
-            className="group relative flex flex-col justify-between gap-2.5 sm:gap-3 rounded-xl bg-surface border border-hairline hover:border-sage/55 p-3.5 sm:p-5 text-left transition-colors cursor-pointer min-h-[144px] sm:min-h-[180px]"
+            className="group relative flex flex-col justify-between gap-2 sm:gap-3 rounded-xl bg-surface border border-hairline hover:border-sage/55 p-3 sm:p-5 text-left transition-colors cursor-pointer min-h-[132px] sm:min-h-[180px]"
           >
             <div className="space-y-2 sm:space-y-3">
               <div className="flex items-center justify-between gap-2">

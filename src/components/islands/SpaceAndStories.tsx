@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
-import type { ParentTestimonial, SpaceGalleryItem } from '../../data/types';
+import { ArrowUpRight, ChevronLeft, ChevronRight, PlayCircle, Quote } from 'lucide-react';
+import type { FounderNote, ParentTestimonial, SpaceGalleryItem } from '../../data/types';
 import type { OptimizedImageAsset } from './DailyTimeline';
 
 export interface SpaceAndStoriesProps {
   galleryItems: SpaceGalleryItem[];
   testimonials: ParentTestimonial[];
   images: Record<string, OptimizedImageAsset>;
+  founderNote?: FounderNote;
 }
 
 type GalleryMode = 'spaces' | 'stories';
@@ -17,6 +18,7 @@ export default function SpaceAndStories({
   galleryItems,
   testimonials,
   images,
+  founderNote,
 }: SpaceAndStoriesProps) {
   const [mode, setMode] = useState<GalleryMode>('spaces');
   const [desktopOffset, setDesktopOffset] = useState<number>(0);
@@ -139,7 +141,7 @@ export default function SpaceAndStories({
                   </div>
 
                   {/* Card Text */}
-                  <div className="p-3.5 sm:p-5 flex-1 flex flex-col justify-between gap-1.5 sm:gap-2">
+                  <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between gap-1 sm:gap-2">
                     <div className="space-y-1">
                       <p className="text-[11px] uppercase tracking-[0.06em] font-semibold text-sage tabular-nums">
                         {item.subtitle}
@@ -194,6 +196,34 @@ export default function SpaceAndStories({
           </div>
         )}
       </div>
+
+      {/* Sentia Philosophy & Real Reels Tour Bar (0 KB Virtual Tour Alternative) */}
+      {founderNote && (
+        <div className="rounded-2xl bg-subtle border border-hairline px-3.5 py-3 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-6">
+          <div className="space-y-0.5 sm:space-y-1 max-w-2xl">
+            <p className="font-serif text-[13.5px] sm:text-[16px] leading-[1.4] sm:leading-[1.45] text-primary">
+              &ldquo;{founderNote.quote}&rdquo;
+            </p>
+            <p className="text-[11px] sm:text-xs text-secondary">
+              <span className="font-serif italic font-medium text-sage">
+                — {founderNote.authorName}
+              </span>
+              <span className="text-muted"> · {founderNote.authorRole}</span>
+            </p>
+          </div>
+
+          <a
+            href={founderNote.reelsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-11 shrink-0 rounded-full bg-surface hover:bg-paper border border-hairline px-4 text-[13px] font-semibold text-primary hover:text-sage transition-colors"
+          >
+            <PlayCircle className="h-4 w-4 text-sage shrink-0" strokeWidth={1.5} aria-hidden="true" />
+            <span>{founderNote.reelsLabel}</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-muted shrink-0" strokeWidth={1.75} aria-hidden="true" />
+          </a>
+        </div>
+      )}
     </div>
   );
 }

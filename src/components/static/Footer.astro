@@ -4,10 +4,10 @@ import { footerContent, heroContent, siteConfig } from '../../data/daycare';
 const currentYear = new Date().getFullYear();
 ---
 
-<footer class="border-t border-hairline bg-sage text-paper pt-6 sm:pt-11 pb-24 md:pb-12">
+<footer class="border-t border-hairline bg-sage text-paper pt-5 sm:pt-11 pb-24 md:pb-12">
   <div class="max-w-5xl mx-auto px-4 sm:px-6">
     <div
-      class="flex flex-col md:flex-row md:items-start md:justify-between gap-3.5 sm:gap-8 pb-4 sm:pb-8 border-b border-sage-soft/20"
+      class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 sm:gap-8 pb-3.5 sm:pb-8 border-b border-sage-soft/20"
     >
       <div class="max-w-md space-y-2">
         <p class="inline-flex items-center gap-2 font-serif text-lg sm:text-xl font-medium tracking-[-0.015em] text-paper">
@@ -43,21 +43,15 @@ const currentYear = new Date().getFullYear();
         >
           Instagram {footerContent.instagramHandle}
         </a>
-        {
-          footerContent.secondaryPhoneDisplay && (
-            <p class="w-full md:w-auto inline-flex items-center text-xs text-sage-soft/85 tabular-nums pt-0.5">
-              {footerContent.secondaryPhoneDisplay}
-            </p>
-          )
-        }
-        <p class="w-full md:w-auto inline-flex items-center text-xs text-sage-soft/85 pt-0.5">
+        <p class="w-full md:w-auto text-[11.5px] sm:text-xs leading-snug text-sage-soft/85 tabular-nums">
+          {footerContent.secondaryPhoneDisplay ? `${footerContent.secondaryPhoneDisplay} · ` : ''}
           {siteConfig.address.district}, {siteConfig.address.city}
         </p>
       </div>
     </div>
 
     <div
-      class="pt-4 sm:pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-xs text-sage-soft/80"
+      class="pt-3 sm:pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs text-sage-soft/80"
     >
       <p class="tabular-nums">
         &copy; {currentYear} {siteConfig.brandName}. Seluruh hak cipta dilindungi.

@@ -15,6 +15,7 @@ import {
   careStandards,
   dailyTimelineTabs,
   faqItems,
+  founderNote,
   galleryImageMap,
   parentTestimonials,
   sectionHeaders,
@@ -67,8 +68,8 @@ for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
     <HeroSection />
 
     <!-- Section 2: "Sehari di Rumah Kedua" (Warm Sand Editorial Band — Sentia Flow) -->
-    <section id="rutinitas" class="py-6 sm:py-10 lg:py-16 bg-subtle border-b border-hairline">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5 lg:space-y-8">
+    <section id="rutinitas" class="py-5 sm:py-10 lg:py-16 bg-subtle border-b border-hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3 sm:space-y-5 lg:space-y-8">
         <div class="space-y-1 max-w-2xl">
           <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
             {sectionHeaders.timeline.eyebrow}
@@ -92,8 +93,8 @@ for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
     </section>
 
     <!-- Section 3: Standar Pengasuhan & Keamanan (Bento 2x2 + SOP Bottom Sheet / Side Drawer) -->
-    <section id="standar" class="py-6 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5 lg:space-y-8">
+    <section id="standar" class="py-5 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3 sm:space-y-5 lg:space-y-8">
         <div class="space-y-1.5 max-w-2xl">
           <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
             {sectionHeaders.standards.eyebrow}
@@ -117,8 +118,8 @@ for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
     </section>
 
     <!-- Section 4: Program Usia & Opsi Penitipan (Soft Sage Sanctuary Band) -->
-    <section id="program" class="py-6 sm:py-10 lg:py-16 bg-sage-soft border-b border-hairline">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5 lg:space-y-8">
+    <section id="program" class="py-5 sm:py-10 lg:py-16 bg-sage-soft border-b border-hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3 sm:space-y-5 lg:space-y-8">
         <div class="space-y-1.5">
           <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
             {sectionHeaders.programs.eyebrow}
@@ -135,8 +136,8 @@ for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
     </section>
 
     <!-- Section 5: Ruang, Wajah Pengasuh & Cerita Orang Tua (Toggle 2 Mode + Snap-Scroll) -->
-    <section id="ruang" class="py-6 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5 lg:space-y-8">
+    <section id="ruang" class="py-5 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3 sm:space-y-5 lg:space-y-8">
         <div class="space-y-1.5">
           <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
             {sectionHeaders.spaces.eyebrow}
@@ -153,13 +154,14 @@ for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
           galleryItems={spaceGalleryItems}
           testimonials={parentTestimonials}
           images={galleryImages}
+          founderNote={founderNote}
         />
       </div>
     </section>
 
     <!-- Section 6: FAQ Kritis (58%) & Lokasi / Jam Operasional (42%) (Warm Sand Band) -->
-    <section id="lokasi" class="py-6 sm:py-10 lg:py-16 bg-subtle">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5 lg:space-y-8">
+    <section id="lokasi" class="py-5 sm:py-10 lg:py-16 bg-subtle">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3 sm:space-y-5 lg:space-y-8">
         <div class="space-y-1.5">
           <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
             {sectionHeaders.faqLocation.eyebrow}
@@ -171,7 +173,7 @@ for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
           </h2>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-[58%_1fr] gap-5 lg:gap-8 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-[58%_1fr] gap-4 lg:gap-8 items-start">
           <FaqAccordion client:visible items={faqItems} />
           <LocationCard />
         </div>

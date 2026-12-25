@@ -131,6 +131,30 @@ export default function ProgramSwitcher({ programs }: ProgramSwitcherProps) {
                 ))}
               </ul>
             </div>
+
+            {/* Age-Specific Daily Rhythm Peek (Lovely Sunshine Clarity, Compact Strip) */}
+            {activeProgram.dailyRhythmPreview && activeProgram.dailyRhythmPreview.length > 0 && (
+              <div className="border-t border-hairline pt-2 sm:pt-3 space-y-1 sm:space-y-1.5">
+                <p className="text-[10.5px] uppercase tracking-[0.08em] font-semibold text-muted">
+                  ALUR KHUSUS KELAS {activeProgram.tabLabel.toUpperCase()}
+                </p>
+                <ol className="flex gap-1.5 overflow-x-auto no-scrollbar sm:grid sm:grid-cols-4 sm:overflow-visible">
+                  {activeProgram.dailyRhythmPreview.map((step) => (
+                    <li
+                      key={`${activeProgram.id}-${step.time}`}
+                      className="shrink-0 sm:shrink flex items-center gap-1.5 sm:block rounded-lg bg-paper border border-hairline px-2.5 py-1 sm:py-1.5"
+                    >
+                      <span className="tabular-nums text-[10.5px] font-semibold text-sage block">
+                        {step.time}
+                      </span>
+                      <span className="text-[11px] sm:text-[11.5px] font-medium text-primary leading-tight sm:mt-0.5 block">
+                        {step.label}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
           </div>
 
           {/* Right Column: Caregiver Ratio, Schedule Options & Contextual CTA */}
@@ -157,11 +181,11 @@ export default function ProgramSwitcher({ programs }: ProgramSwitcherProps) {
                   <Clock className="h-3.5 w-3.5 text-sage" strokeWidth={1.5} aria-hidden="true" />
                   <span>OPSI JAM PENITIPAN</span>
                 </p>
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-1 sm:gap-1.5">
                   {activeProgram.scheduleOptions.map((option) => (
                     <span
                       key={option}
-                      className="inline-flex items-center rounded-full bg-surface border border-hairline px-3 py-1.5 text-xs font-medium text-primary tabular-nums"
+                      className="inline-flex items-center rounded-full bg-surface border border-hairline px-2.5 sm:px-3 py-1 sm:py-1.5 text-[11.5px] sm:text-xs font-medium text-primary tabular-nums"
                     >
                       {option}
                     </span>
