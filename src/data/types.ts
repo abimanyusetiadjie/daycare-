@@ -61,8 +61,10 @@ export interface DailyTimelineTab {
   reportPreview?: {
     childLabel: string; // misal "Raya · 18 Bulan"
     dateLabel: string; // misal "Contoh Laporan Harian"
+    moodLabel?: string; // misal "Ceria & Tenang"
     entries: DailyReportEntry[]; // 3–4 baris
     caregiverNote: string;
+    caregiverSignature?: string;
   };
 }
 
@@ -91,6 +93,7 @@ export interface AgeProgram {
   shortPhilosophy: string; // 1 kalimat hangat
   focusPoints: [string, string, string]; // tepat 3 poin stimulasi & pengasuhan
   scheduleOptions: string[]; // ["Full Day (07.30–17.30)", "Half Day", "Insidental"]
+  dailyInclusions?: string[]; // Termasuk harian (makan/ASIP, mandi, laporan, CCTV)
   ctaLabel: string; // misal "Tanya Kuota & Biaya Kelas Bayi"
 }
 
@@ -136,6 +139,7 @@ export interface HeroContent {
   secondaryLinkLabel: string;
   secondaryLinkHref: string;
   imageAlt: string;
+  photoCaption?: string;
 }
 
 export interface SectionHeaderCopy {

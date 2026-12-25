@@ -165,23 +165,27 @@ export default function SpaceAndStories({
               return (
                 <article
                   key={item.id}
-                  className={`w-[82%] shrink-0 snap-start lg:w-auto flex flex-col justify-between gap-5 rounded-2xl bg-surface border border-hairline p-5 sm:p-6 min-h-[212px] ${
+                  className={`w-[82%] shrink-0 snap-start lg:w-auto flex flex-col justify-between gap-4 rounded-2xl bg-surface border border-sage/25 p-5 sm:p-6 min-h-[212px] ${
                     isHiddenOnDesktop ? 'lg:hidden' : ''
                   }`}
                 >
-                  <div className="space-y-3">
-                    <Quote
-                      className="h-5 w-5 text-sage/60"
-                      strokeWidth={1.5}
+                  <div className="space-y-2.5">
+                    <span
                       aria-hidden="true"
-                    />
-                    <blockquote className="font-serif text-[15.5px] sm:text-[16px] leading-[1.55] text-primary line-clamp-4">
+                      className="inline-flex items-center gap-2 text-terracotta/80"
+                    >
+                      <Quote className="h-5 w-5" strokeWidth={1.5} />
+                      <span className="h-px w-8 bg-hairline" />
+                    </span>
+                    <blockquote className="font-serif text-[15px] sm:text-[16px] leading-[1.58] text-primary line-clamp-4">
                       &ldquo;{item.quote}&rdquo;
                     </blockquote>
                   </div>
 
-                  <footer className="border-t border-hairline pt-3.5 space-y-0.5">
-                    <p className="text-sm font-semibold text-primary">{item.parentName}</p>
+                  <footer className="border-t border-hairline pt-3 space-y-0.5">
+                    <p className="font-serif italic text-[15px] font-medium text-sage">
+                      — {item.parentName}
+                    </p>
                     <p className="text-xs text-muted tabular-nums">{item.childContext}</p>
                   </footer>
                 </article>

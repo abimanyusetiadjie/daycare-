@@ -46,19 +46,27 @@ export default function CareStandardsBento({ items }: CareStandardsBentoProps) {
   return (
     <>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        {items.map((item) => (
+        {items.map((item, index) => (
           <button
             key={item.id}
             type="button"
             onClick={() => openSopSheet(item.id)}
             aria-haspopup="dialog"
             aria-expanded={activeSopId === item.id}
-            className="group flex flex-col justify-between gap-2.5 sm:gap-3 rounded-xl bg-surface border border-hairline hover:border-sage/50 p-3.5 sm:p-5 text-left transition-colors cursor-pointer min-h-[144px] sm:min-h-[180px]"
+            className="group relative flex flex-col justify-between gap-2.5 sm:gap-3 rounded-xl bg-surface border border-hairline hover:border-sage/55 p-3.5 sm:p-5 text-left transition-colors cursor-pointer min-h-[144px] sm:min-h-[180px]"
           >
             <div className="space-y-2 sm:space-y-3">
-              <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-sage-soft text-sage">
-                <CareIcon name={item.iconName} />
-              </span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-sage-soft text-sage">
+                  <CareIcon name={item.iconName} />
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="tabular-nums text-[11px] font-semibold tracking-[0.06em] text-muted"
+                >
+                  0{index + 1}
+                </span>
+              </div>
 
               <div className="space-y-1">
                 <h3 className="font-serif text-[16px] sm:text-[17px] leading-[1.3] text-primary">

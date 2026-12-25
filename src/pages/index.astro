@@ -66,10 +66,10 @@ for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
     <!-- Section 1: Hero "Rumah Kedua" & Trust Strip -->
     <HeroSection />
 
-    <!-- Section 2: "Sehari di Rumah Kedua" (4 Tab Waktu + Pratinjau Laporan) -->
-    <section id="rutinitas" class="py-6 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
+    <!-- Section 2: "Sehari di Rumah Kedua" (Warm Sand Editorial Band — Sentia Flow) -->
+    <section id="rutinitas" class="py-6 sm:py-10 lg:py-16 bg-subtle border-b border-hairline">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5 lg:space-y-8">
-        <div class="space-y-1.5">
+        <div class="space-y-1 max-w-2xl">
           <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
             {sectionHeaders.timeline.eyebrow}
           </p>
@@ -78,6 +78,13 @@ for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
           >
             {sectionHeaders.timeline.title}
           </h2>
+          {
+            sectionHeaders.timeline.subtitle && (
+              <p class="hidden sm:block text-[15px] leading-relaxed text-secondary">
+                {sectionHeaders.timeline.subtitle}
+              </p>
+            )
+          }
         </div>
 
         <DailyTimeline client:visible tabs={dailyTimelineTabs} images={timelineImages} />
@@ -109,8 +116,8 @@ for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
       </div>
     </section>
 
-    <!-- Section 4: Program Usia & Opsi Penitipan (Segmented Switcher 3 Pil) -->
-    <section id="program" class="py-6 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
+    <!-- Section 4: Program Usia & Opsi Penitipan (Soft Sage Sanctuary Band) -->
+    <section id="program" class="py-6 sm:py-10 lg:py-16 bg-sage-soft border-b border-hairline">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5 lg:space-y-8">
         <div class="space-y-1.5">
           <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
@@ -150,8 +157,8 @@ for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
       </div>
     </section>
 
-    <!-- Section 6: FAQ Kritis (58%) & Lokasi / Jam Operasional (42%) -->
-    <section id="lokasi" class="py-6 sm:py-10 lg:py-16 bg-paper">
+    <!-- Section 6: FAQ Kritis (58%) & Lokasi / Jam Operasional (42%) (Warm Sand Band) -->
+    <section id="lokasi" class="py-6 sm:py-10 lg:py-16 bg-subtle">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3.5 sm:space-y-5 lg:space-y-8">
         <div class="space-y-1.5">
           <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">

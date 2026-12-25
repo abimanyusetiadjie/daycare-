@@ -9,20 +9,30 @@ import { daycareImages, heroContent, siteConfig } from '../../data/daycare';
       <!-- Media Column (Top on Mobile, Right Framed on Desktop) -->
       <div class="order-1 lg:order-2">
         <div
-          class="rounded-2xl border border-hairline bg-surface p-0 lg:p-2 overflow-hidden"
+          class="rounded-2xl border border-hairline bg-surface p-1.5 lg:p-2.5 overflow-hidden"
         >
-          <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl lg:rounded-xl bg-subtle">
+          <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[13px] lg:rounded-xl bg-subtle">
             <Image
               src={daycareImages['hero-daycare']}
               alt={heroContent.imageAlt}
               format="webp"
               widths={[400, 640, 800]}
-              sizes="(max-width: 1023px) calc(100vw - 32px), 440px"
+              sizes="(max-width: 1023px) calc(100vw - 44px), 440px"
               loading="eager"
               fetchpriority="high"
               decoding="async"
               class="w-full h-full object-cover block"
             />
+            {
+              heroContent.photoCaption && (
+                <div class="absolute bottom-2.5 left-2.5 right-2.5 flex justify-start">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-surface/95 border border-hairline px-3 py-1 text-[11px] font-medium text-primary tabular-nums">
+                    <span class="h-1.5 w-1.5 rounded-full bg-sage shrink-0" aria-hidden="true"></span>
+                    <span>{heroContent.photoCaption}</span>
+                  </span>
+                </div>
+              )
+            }
           </div>
         </div>
       </div>

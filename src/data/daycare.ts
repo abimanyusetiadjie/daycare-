@@ -96,11 +96,12 @@ export const navLinks: NavLinkItem[] = [
 export const heroContent: HeroContent = {
   headline: 'Rumah kedua yang hangat dan Islami untuk si kecil tumbuh setiap hari.',
   subheadline:
-    'Taman penitipan ramah anak di Graha Raya dengan pembiasaan adab Islami tanpa paksaan, pantauan CCTV, penanganan ASIP rapi, dan rapor tumbuh kembang berkala.',
+    'Support system tenang bagi orang tua bekerja di Graha Raya — makan sehat non-MSG, penanganan ASIP rapi, mandi sore air hangat, dan laporan harian digital.',
   primaryCtaLabel: 'Jadwalkan Kunjungan',
   secondaryLinkLabel: 'Lihat rutinitas harian',
   secondaryLinkHref: '#rutinitas',
   imageAlt: 'Suasana pagi yang hangat dan ramah anak di Watermelon Islamic Daycare Graha Raya',
+  photoCaption: '07.00 – 19.00 WIB · Hommy, Friendly & Care',
 };
 
 export const sectionHeaders: Record<
@@ -108,8 +109,9 @@ export const sectionHeaders: Record<
   SectionHeaderCopy
 > = {
   timeline: {
-    eyebrow: 'SEHARI DI WATERMELON DAYCARE',
-    title: 'Ritme harian yang teratur, ceria, dan menenangkan',
+    eyebrow: 'SEHARI DI RUMAH KEDUA',
+    title: 'Setiap hari mengalir hangat dari pagi hingga pulang',
+    subtitle: 'Dari salam pagi, makan sehat, mandi air hangat, hingga laporan sore di genggaman Anda.',
   },
   standards: {
     eyebrow: 'STANDAR PENGASUHAN & KEAMANAN',
@@ -187,7 +189,8 @@ export const dailyTimelineTabs: DailyTimelineTab[] = [
     ],
     reportPreview: {
       childLabel: 'Aisyah · 18 Bulan',
-      dateLabel: 'Contoh Laporan Harian',
+      dateLabel: 'Laporan Harian Digital · Contoh',
+      moodLabel: 'Ceria & Tenang',
       entries: [
         {
           time: '07.40',
@@ -212,6 +215,7 @@ export const dailyTimelineTabs: DailyTimelineTab[] = [
       ],
       caregiverNote:
         'Alhamdulillah hari ini Aisyah antusias mengaji ceria, menirukan doa sebelum makan, fokus kolase motorik halus, dan tidur siang nyenyak.',
+      caregiverSignature: 'Tim Pengasuh Watermelon',
     },
   },
 ];
@@ -391,6 +395,7 @@ export const agePrograms: AgeProgram[] = [
       'Ruang istirahat bayi terpisah ber-AC yang bersih dan rutin didisinfektan',
     ],
     scheduleOptions: ['Full Day (07.00–19.00)', 'Half Day', 'Harian / Insidental'],
+    dailyInclusions: ['Manajemen ASIP & MPASI', 'Mandi Air Hangat', 'Laporan Harian & KKA', 'CCTV'],
     ctaLabel: 'Tanya Kuota & Biaya Kelas Bayi',
   },
   {
@@ -406,6 +411,7 @@ export const agePrograms: AgeProgram[] = [
       'Pemantauan tumbuh kembang berkala lewat Rapor KKA (Tamasya) bersama Kader Posyandu',
     ],
     scheduleOptions: ['Full Day (07.00–19.00)', 'Half Day', 'Harian / Insidental'],
+    dailyInclusions: ['Makan & Camilan Buah', 'Mandi Sore Hangat', 'Laporan Harian & KKA', 'CCTV'],
     ctaLabel: 'Tanya Kuota & Biaya Kelas Toddler',
   },
   {
@@ -421,6 +427,7 @@ export const agePrograms: AgeProgram[] = [
       'Pembiasaan kemandirian harian: merapikan mainan, adab makan, dan komunikasi positif',
     ],
     scheduleOptions: ['Full Day (07.00–19.00)', 'Half Day', 'Harian / Insidental'],
+    dailyInclusions: ['Makan & Camilan Buah', 'Mengaji & Adab Harian', 'Mandi Sore & Laporan', 'CCTV'],
     ctaLabel: 'Tanya Kuota & Biaya Kelas Preschool',
   },
 ];

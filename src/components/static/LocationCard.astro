@@ -4,9 +4,9 @@ import { officialRecognitionBadges, siteConfig } from '../../data/daycare';
 
 <aside
   aria-label="Lokasi dan jam operasional"
-  class="bg-surface border border-hairline rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4 sm:gap-5"
+  class="bg-surface border border-hairline rounded-2xl p-3.5 sm:p-6 flex flex-col justify-between gap-3.5 sm:gap-5"
 >
-  <div class="space-y-3 sm:space-y-4">
+  <div class="space-y-2.5 sm:space-y-4">
     <div>
       <p class="text-[11px] uppercase tracking-[0.08em] font-semibold text-muted">
         LOKASI &amp; JAM OPERASIONAL
@@ -73,10 +73,10 @@ import { officialRecognitionBadges, siteConfig } from '../../data/daycare';
     </div>
 
     <!-- Official Recognition & Program Strip (Sentia Accreditation Pattern) -->
-    <div class="border-t border-hairline pt-3 flex flex-wrap gap-1.5">
+    <div class="border-t border-hairline pt-2.5 flex flex-wrap gap-1">
       {
         officialRecognitionBadges.map((badge) => (
-          <span class="inline-flex items-center rounded-full bg-sage-soft text-sage px-2.5 py-0.5 text-[11px] font-semibold">
+          <span class="inline-flex items-center rounded-full bg-sage-soft text-sage px-2 sm:px-2.5 py-0.5 text-[10.5px] sm:text-[11px] font-semibold">
             {badge}
           </span>
         ))

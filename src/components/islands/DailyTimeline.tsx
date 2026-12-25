@@ -1,5 +1,5 @@
 import { useState, type KeyboardEvent } from 'react';
-import { CheckCircle2, ClipboardCheck } from 'lucide-react';
+import { CheckCircle2, ClipboardCheck, Smile } from 'lucide-react';
 import type { DailyTimelineTab } from '../../data/types';
 
 export interface OptimizedImageAsset {
@@ -48,8 +48,8 @@ export default function DailyTimeline({ tabs, images }: DailyTimelineProps) {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-[38%_1fr] gap-4 lg:gap-8 items-start">
-      {/* Mobile: Horizontal Scrollable Time Pills */}
+    <div className="grid grid-cols-1 lg:grid-cols-[38%_1fr] gap-3.5 lg:gap-8 items-start">
+      {/* Mobile: Horizontal Scrollable Time Pills (Crisp white pills on Warm Sand band) */}
       <div
         role="tablist"
         aria-label="Tahapan rutinitas harian"
@@ -71,7 +71,7 @@ export default function DailyTimeline({ tabs, images }: DailyTimelineProps) {
               className={`inline-flex items-center gap-1.5 min-h-11 shrink-0 rounded-full px-4 text-[13px] font-medium border transition-colors cursor-pointer ${
                 isSelected
                   ? 'bg-terracotta border-terracotta text-white'
-                  : 'bg-subtle border-hairline text-secondary hover:text-primary'
+                  : 'bg-surface border-hairline text-secondary hover:text-primary'
               }`}
             >
               <span className="tabular-nums font-semibold">{tab.timeLabel}</span>
@@ -84,12 +84,12 @@ export default function DailyTimeline({ tabs, images }: DailyTimelineProps) {
         })}
       </div>
 
-      {/* Desktop: Vertical Interactive Time List (38%) */}
+      {/* Desktop: Connected Vertical Story Rail (Sentia Flowing Day Rhythm) */}
       <div
         role="tablist"
         aria-label="Tahapan rutinitas harian"
         aria-orientation="vertical"
-        className="hidden lg:flex flex-col gap-2.5"
+        className="hidden lg:flex relative flex-col gap-2.5 pl-6 before:absolute before:left-[9px] before:top-7 before:bottom-7 before:w-px before:bg-sage/25"
       >
         {tabs.map((tab, index) => {
           const isSelected = tab.id === activeTab.id;
@@ -104,19 +104,29 @@ export default function DailyTimeline({ tabs, images }: DailyTimelineProps) {
               tabIndex={isSelected ? 0 : -1}
               onClick={() => setActiveId(tab.id)}
               onKeyDown={(e) => handleKeyDown(e, index)}
-              className={`group relative flex items-center justify-between gap-4 w-full min-h-[72px] rounded-xl px-5 py-3.5 text-left border transition-colors cursor-pointer ${
+              className={`group relative flex items-center justify-between gap-4 w-full min-h-[78px] rounded-xl px-5 py-3.5 text-left border transition-colors cursor-pointer ${
                 isSelected
                   ? 'bg-surface border-hairline text-primary'
-                  : 'bg-transparent border-transparent hover:bg-subtle/70 text-secondary'
+                  : 'bg-paper/60 border-transparent hover:bg-surface/80 hover:border-hairline/70 text-secondary'
               }`}
             >
-              {isSelected && (
+              {/* Timeline Story Node on Rail */}
+              <span
+                aria-hidden="true"
+                className={`absolute -left-6 top-1/2 -translate-y-1/2 h-[19px] w-[19px] rounded-full border-2 flex items-center justify-center transition-colors ${
+                  isSelected
+                    ? 'bg-terracotta border-terracotta'
+                    : 'bg-surface border-sage/35 group-hover:border-sage'
+                }`}
+              >
                 <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-3 bottom-3 w-[3px] rounded-r-full bg-terracotta"
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    isSelected ? 'bg-white' : 'bg-sage/50'
+                  }`}
                 />
-              )}
-              <div className="space-y-0.5">
+              </span>
+
+              <div className="space-y-0.5 min-w-0">
                 <p
                   className={`tabular-nums text-xs font-semibold tracking-[0.06em] ${
                     isSelected ? 'text-terracotta' : 'text-muted'
@@ -125,13 +135,8 @@ export default function DailyTimeline({ tabs, images }: DailyTimelineProps) {
                   {tab.timeLabel} WIB
                 </p>
                 <p className="font-serif text-[18px] leading-snug text-primary">{tab.shortTitle}</p>
+                <p className="text-xs text-secondary truncate">{tab.headline}</p>
               </div>
-              <span
-                aria-hidden="true"
-                className={`h-2 w-2 rounded-full shrink-0 transition-colors ${
-                  isSelected ? 'bg-terracotta' : 'bg-hairline group-hover:bg-sage/40'
-                }`}
-              />
             </button>
           );
         })}
@@ -144,21 +149,24 @@ export default function DailyTimeline({ tabs, images }: DailyTimelineProps) {
         aria-labelledby={`timeline-tab-mobile-${activeTab.id} timeline-tab-desktop-${activeTab.id}`}
         className="bg-surface border border-hairline rounded-2xl overflow-hidden"
       >
-        {/* Tab 4: Digital Daily Report Preview Card inside #F3F0EA Frame */}
+        {/* Tab 4: Digital Daily Report Preview Card (Lovely Sunshine Killer Micro-Feature) */}
         {activeTab.reportPreview ? (
-          <div className="bg-subtle border-b border-hairline p-4 sm:p-5">
-            <div className="bg-surface border border-hairline rounded-xl p-4 sm:p-5 space-y-4">
-              {/* Report Card Header */}
+          <div className="bg-sage-soft/75 border-b border-hairline p-3.5 sm:p-5">
+            <div className="bg-surface border border-hairline rounded-xl p-4 sm:p-5 space-y-3.5">
+              {/* App-like Report Header */}
               <div className="flex items-start justify-between gap-3 pb-3 border-b border-hairline">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sage-soft text-sage">
-                    <ClipboardCheck className="h-4.5 w-4.5" strokeWidth={1.5} aria-hidden="true" />
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sage text-paper font-serif text-base">
+                    {activeTab.reportPreview.childLabel.charAt(0)}
                   </span>
                   <div className="min-w-0">
                     <p className="font-serif text-[16px] leading-tight text-primary truncate">
                       {activeTab.reportPreview.childLabel}
                     </p>
-                    <p className="text-xs text-muted mt-0.5">{activeTab.reportPreview.dateLabel}</p>
+                    <p className="text-[11.5px] text-muted mt-0.5 inline-flex items-center gap-1">
+                      <ClipboardCheck className="h-3.5 w-3.5 text-sage shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                      <span>{activeTab.reportPreview.dateLabel}</span>
+                    </p>
                   </div>
                 </div>
                 <span className="inline-flex shrink-0 items-center rounded-full bg-sage-soft text-sage px-2.5 py-1 text-[11px] font-semibold tabular-nums">
@@ -166,8 +174,21 @@ export default function DailyTimeline({ tabs, images }: DailyTimelineProps) {
                 </span>
               </div>
 
+              {/* Mood & Quick Wellness Summary */}
+              {activeTab.reportPreview.moodLabel && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-paper border border-hairline px-2.5 py-0.5 text-[11px] font-medium text-primary">
+                    <Smile className="h-3.5 w-3.5 text-sage shrink-0" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Suasana Hati: {activeTab.reportPreview.moodLabel}</span>
+                  </span>
+                  <span className="inline-flex items-center rounded-full bg-paper border border-hairline px-2.5 py-0.5 text-[11px] font-medium text-secondary">
+                    BAK/BAB: Normal
+                  </span>
+                </div>
+              )}
+
               {/* Sage Green Dotted Timeline Entries */}
-              <ol className="relative space-y-3 pl-4 before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-hairline">
+              <ol className="relative space-y-2.5 pl-4 before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-hairline">
                 {activeTab.reportPreview.entries.map((entry) => (
                   <li
                     key={`${entry.time}-${entry.activity}`}
@@ -181,27 +202,34 @@ export default function DailyTimeline({ tabs, images }: DailyTimelineProps) {
                       <span className="tabular-nums text-xs font-semibold text-muted w-10 shrink-0">
                         {entry.time}
                       </span>
-                      <span className="text-[13.5px] leading-snug text-primary">
+                      <span className="text-[13px] sm:text-[13.5px] leading-snug text-primary">
                         {entry.activity}
                       </span>
                     </div>
-                    <span className="inline-flex shrink-0 items-center rounded-full bg-sage-soft text-sage px-2.5 py-0.5 text-[11.5px] font-semibold tabular-nums">
+                    <span className="inline-flex shrink-0 items-center rounded-full bg-sage-soft text-sage px-2.5 py-0.5 text-[11px] font-semibold tabular-nums">
                       {entry.statusTag}
                     </span>
                   </li>
                 ))}
               </ol>
 
-              {/* Caregiver Warm Note */}
-              <div className="rounded-lg bg-paper border border-hairline px-3.5 py-2.5 text-[13px] leading-relaxed text-secondary">
-                <span className="font-semibold text-primary">Catatan Pengasuh: </span>
-                <span>{activeTab.reportPreview.caregiverNote}</span>
+              {/* Warm Caregiver Note + Personal Sign-Off */}
+              <div className="rounded-lg bg-paper border border-hairline px-3.5 py-2.5 space-y-1">
+                <p className="text-[12.5px] sm:text-[13px] leading-relaxed text-secondary">
+                  <span className="font-semibold text-primary">Catatan Pengasuh: </span>
+                  <span>{activeTab.reportPreview.caregiverNote}</span>
+                </p>
+                {activeTab.reportPreview.caregiverSignature && (
+                  <p className="font-serif italic text-xs text-sage">
+                    — {activeTab.reportPreview.caregiverSignature}
+                  </p>
+                )}
               </div>
             </div>
           </div>
         ) : (
-          /* Tab 1-3: 16:10 Optimized WebP Image */
-          <div className="aspect-[16/10] w-full overflow-hidden bg-subtle border-b border-hairline">
+          /* Tab 1-3: 16:10 Optimized WebP Image + Story Chapter Pill */
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-subtle border-b border-hairline">
             {activeImage ? (
               <img
                 src={activeImage.src}
@@ -225,6 +253,12 @@ export default function DailyTimeline({ tabs, images }: DailyTimelineProps) {
                 />
               )
             )}
+            <span className="absolute left-3 bottom-3 inline-flex items-center gap-1.5 rounded-full bg-surface/95 border border-hairline px-3 py-1 text-[11.5px] font-semibold text-primary tabular-nums">
+              <span className="h-1.5 w-1.5 rounded-full bg-terracotta shrink-0" aria-hidden="true" />
+              <span>
+                {activeTab.timeLabel} WIB · {activeTab.shortTitle}
+              </span>
+            </span>
           </div>
         )}
 
