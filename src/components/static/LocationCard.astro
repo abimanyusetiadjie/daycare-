@@ -1,5 +1,5 @@
 ---
-import { siteConfig } from '../../data/daycare';
+import { officialRecognitionBadges, siteConfig } from '../../data/daycare';
 ---
 
 <aside
@@ -70,6 +70,17 @@ import { siteConfig } from '../../data/daycare';
           )
         }
       </div>
+    </div>
+
+    <!-- Official Recognition & Program Strip (Sentia Accreditation Pattern) -->
+    <div class="border-t border-hairline pt-3 flex flex-wrap gap-1.5">
+      {
+        officialRecognitionBadges.map((badge) => (
+          <span class="inline-flex items-center rounded-full bg-sage-soft text-sage px-2.5 py-0.5 text-[11px] font-semibold">
+            {badge}
+          </span>
+        ))
+      }
     </div>
   </div>
 

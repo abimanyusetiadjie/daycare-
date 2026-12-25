@@ -99,7 +99,7 @@ export default function TourBookingSheet({
     >
       <div className="space-y-5">
         <p className="text-sm leading-relaxed text-secondary">
-          Pilih usia buah hati dan waktu yang paling nyaman agar admin dapat menyiapkan jadwal kunjungan serta informasi kelas yang sesuai.
+          Kunjungan langsung memberi gambaran paling tenang tentang kenyamanan si kecil — tanpa komitmen awal. Pilih usia anak dan waktu yang paling sesuai untuk Anda.
         </p>
 
         {/* Step 1: Child Age Selection */}

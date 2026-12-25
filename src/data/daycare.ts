@@ -80,6 +80,12 @@ export const siteConfig: SiteConfig = {
   trustBadges: ['CCTV Real-Time', 'Islami & Pro-ASI', 'Laporan Harian'],
 };
 
+export const officialRecognitionBadges: string[] = [
+  'Program TAMASYA',
+  'Binaan DP3AP2KB Tangsel',
+  'Kunjungan Kemendikdasmen',
+];
+
 export const navLinks: NavLinkItem[] = [
   { label: 'Rutinitas', href: '#rutinitas' },
   { label: 'Standar SOP', href: '#standar' },
@@ -189,9 +195,9 @@ export const dailyTimelineTabs: DailyTimelineTab[] = [
           statusTag: '36,5°C',
         },
         {
-          time: '10.15',
-          activity: 'Mengaji ceria & kolase motorik halus',
-          statusTag: 'Antusias',
+          time: '11.40',
+          activity: 'Nasi tim salmon brokoli & buah pir',
+          statusTag: 'Lahap',
         },
         {
           time: '13.15',
@@ -205,7 +211,7 @@ export const dailyTimelineTabs: DailyTimelineTab[] = [
         },
       ],
       caregiverNote:
-        'Alhamdulillah hari ini Aisyah semangat menirukan doa sebelum makan, kolase biji bunga sangat fokus, dan tidur siang nyenyak.',
+        'Alhamdulillah hari ini Aisyah antusias mengaji ceria, menirukan doa sebelum makan, fokus kolase motorik halus, dan tidur siang nyenyak.',
     },
   },
 ];
@@ -226,19 +232,19 @@ export const careStandards: CareStandardItem[] = [
           'Setiap wadah ASIP diterima dalam cooler bag, diperiksa label nama, tanggal, dan jam perah, lalu disimpan di chiller/freezer khusus ASIP dengan prinsip FIFO.',
       },
       {
-        label: 'Penghangatan & Penyajian Aman',
+        label: 'Penghangatan & Penyajian Anti Bingung Puting',
         detail:
-          'ASIP dicairkan bertahap dan dihangatkan dengan bottle warmer suhu terkontrol maksimal 40°C tanpa microwave, disajikan sesuai kebiasaan rumah (dot, cup feeder, atau sendok).',
+          'ASIP dicairkan bertahap dan dihangatkan dengan bottle warmer suhu terkontrol maksimal 40°C tanpa microwave, disajikan via cup feeder, sendok, atau dot sesuai kebiasaan rumah untuk mencegah bingung puting.',
       },
       {
-        label: 'Makan Sehat Halal & Camilan',
+        label: 'Makan Segar Halal Tanpa MSG Berlebih',
         detail:
-          'Makan siang dan camilan sehat disiapkan dari bahan segar tanpa MSG berlebih, diiringi pembiasaan cuci tangan dan doa sebelum makan.',
+          'Makan siang dan camilan buah disiapkan segar setiap waktu makan tanpa tambahan MSG maupun gula-garam berlebih (khususnya MPASI bayi), diiringi pembiasaan cuci tangan dan doa sebelum makan.',
       },
       {
-        label: 'Penyesuaian MPASI & Alergi',
+        label: 'Penyesuaian Tekstur MPASI & Catatan Alergi',
         detail:
-          'Tahapan tekstur MPASI bayi hingga balita serta daftar pantangan alergi dicatat rapi agar setiap sajian aman bagi si kecil.',
+          'Tahapan tekstur MPASI serta daftar pantangan alergi dicatat sejak pendaftaran dan diverifikasi ulang oleh tim sebelum disajikan agar setiap porsi aman bagi si kecil.',
       },
     ],
     sampleBox: {
@@ -305,9 +311,9 @@ export const careStandards: CareStandardItem[] = [
           'Pembiasaan doa harian, salam, adab & akhlak, kisah Nabi, pengenalan huruf hijaiyah, mengaji ceria, serta praktik ibadah ringan dikenalkan lewat bermain.',
       },
       {
-        label: 'Unit Terpisah Sesuai Tahap Usia',
+        label: 'Unit Terpisah WMD-1 (Baby) & Adaptasi Tenang',
         detail:
-          'Tersedia pemisahan area dan pendampingan khusus termasuk Unit WMD-1 (Baby) agar ritme tidur dan menyusu bayi tetap tenang.',
+          'Area bayi WMD-1 dipisah dari kelas balita agar ritme menyusu dan tidur bayi tetap tenang tanpa terganggu aktivitas bermain anak yang lebih besar, disertai masa adaptasi bertahap tanpa buru-buru.',
       },
       {
         label: 'Bimbingan Teknis & Pengembangan Tim',
@@ -538,7 +544,7 @@ export const faqItems: FaqItem[] = [
     id: 'adaptasi-rapor-kka',
     question: 'Apakah tersedia masa adaptasi (trial) dan laporan perkembangan anak?',
     answer:
-      'Ya, kami mendampingi proses adaptasi anak baru secara bertahap agar si kecil merasa aman seperti di rumah kedua. Selain komunikasi harian dengan orang tua, tersedia pula pemantauan tumbuh kembang berkala dan Rapor KKA dalam program TAMASYA bekerja sama dengan Kader Posyandu setempat.',
+      'Ya, kami mendampingi proses adaptasi bertahap tanpa buru-buru—orang tua juga dapat memilih opsi penitipan harian sebelum paket bulanan agar si kecil mengenal lingkungan dengan tenang. Selain laporan harian makan, tidur, mandi, dan aktivitas, tersedia pula pemantauan tumbuh kembang berkala lewat Rapor KKA dalam program TAMASYA bersama Kader Posyandu setempat.',
   },
 ];
 
