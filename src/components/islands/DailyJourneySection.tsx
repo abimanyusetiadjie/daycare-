@@ -71,7 +71,7 @@ export default function DailyJourneySection({
                 decoding="async"
                 className="w-full h-full object-cover"
               />
-              <span className="absolute bottom-4 left-4 rounded-full bg-[#0E2C21]/78 backdrop-blur-md text-white px-4 py-1.5 text-[11px] font-medium tracking-[0.08em] tabular-nums">
+              <span className="absolute bottom-4 left-4 rounded-full bg-white/92 backdrop-blur-md text-emerald px-4 py-1.5 text-[11px] font-semibold tracking-[0.06em] tabular-nums shadow-xs">
                 {activeStep.timeLabel} WIB
               </span>
             </div>
@@ -106,17 +106,17 @@ export default function DailyJourneySection({
           aria-label="Ilustrasi Laporan Harian Digital Orang Tua"
           className="rounded-2xl bg-white border border-hairline shadow-[var(--shadow-card)] overflow-hidden"
         >
-          <div className="bg-emerald-dark text-white px-6 py-5 space-y-2">
+          <div className="bg-mint text-primary px-6 py-5 border-b border-emerald/12 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <p className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/75">
-                <ClipboardCheck className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden="true" />
+              <p className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-emerald">
+                <ClipboardCheck className="w-3.5 h-3.5" strokeWidth={1.9} aria-hidden="true" />
                 <span>{reportPreview.dateLabel}</span>
               </p>
-              <span className="text-[11px] font-medium text-white/85">
+              <span className="rounded-full bg-white px-3 py-0.5 text-[11px] font-medium text-emerald border border-emerald/12">
                 {reportPreview.moodLabel}
               </span>
             </div>
-            <h3 className="font-serif text-[21px] font-light leading-snug text-white tabular-nums">
+            <h3 className="font-serif text-[21px] font-medium leading-snug text-primary tabular-nums">
               {reportPreview.childLabel}
             </h3>
           </div>

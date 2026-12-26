@@ -48,7 +48,7 @@ export default function ResponsiveSheet({
       aria-labelledby={titleId}
     >
       <div
-        className="fixed inset-0 bg-[#0E2C21]/50 backdrop-blur-xs animate-sheet-backdrop"
+        className="fixed inset-0 bg-[#22312A]/30 backdrop-blur-xs animate-sheet-backdrop"
         onClick={onClose}
         aria-hidden="true"
       />

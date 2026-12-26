@@ -129,7 +129,7 @@ const otherTestimonials = parentTestimonials.slice(1);
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${welcomeStory.reelsTitle} — buka video Reels resmi di Instagram`}
-          class="group block relative w-full aspect-[4/3] sm:aspect-[16/8] lg:aspect-[21/9] max-h-[620px] overflow-hidden bg-emerald-dark"
+          class="group block relative w-full aspect-[4/3] sm:aspect-[16/8] lg:aspect-[21/9] max-h-[620px] overflow-hidden bg-cream"
         >
           <Image
             src={daycareImages['hero-slide-2']}
@@ -142,7 +142,7 @@ const otherTestimonials = parentTestimonials.slice(1);
           />
           <div
             aria-hidden="true"
-            class="absolute inset-0 bg-gradient-to-t from-[#0E2C21]/82 via-[#0E2C21]/18 to-transparent"
+            class="absolute inset-0 bg-gradient-to-t from-[#1F3A2E]/68 via-[#1F3A2E]/14 to-transparent"
           />
 
           <span
@@ -270,7 +270,7 @@ const otherTestimonials = parentTestimonials.slice(1);
                   />
                   <div
                     aria-hidden="true"
-                    class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0E2C21]/78 to-transparent"
+                    class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1F3A2E]/64 to-transparent"
                   />
                   <div class="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between gap-2">
                     <span class="text-[11px] font-semibold uppercase tracking-[0.16em] tabular-nums">
@@ -343,7 +343,7 @@ const otherTestimonials = parentTestimonials.slice(1);
     <!-- BAND 6: TRUE FULL-BLEED 100% Viewport-Width Founder Philosophy Banner (Bunda Sri) -->
     <section
       aria-label="Filosofi pengasuhan Watermelon Islamic Daycare"
-      class="relative w-full min-h-[520px] sm:min-h-[600px] flex items-center justify-center overflow-hidden bg-emerald-dark"
+      class="relative w-full min-h-[520px] sm:min-h-[600px] flex items-center justify-center overflow-hidden bg-cream"
     >
       <Image
         src={daycareImages['banner-philosophy']}
@@ -356,7 +356,7 @@ const otherTestimonials = parentTestimonials.slice(1);
       />
       <div
         aria-hidden="true"
-        class="absolute inset-0 bg-gradient-to-t from-[#0E2C21]/84 via-[#0E2C21]/56 to-[#0E2C21]/42"
+        class="absolute inset-0 bg-gradient-to-t from-[#1F3A2E]/68 via-[#1F3A2E]/42 to-[#1F3A2E]/30"
       />
 
       <div
@@ -412,7 +412,7 @@ const otherTestimonials = parentTestimonials.slice(1);
         >
           {
             mosaicGalleryItems.map((item) => (
-              <figure class="group relative shrink-0 w-[78vw] max-w-[310px] lg:w-auto lg:max-w-none snap-center aspect-[4/5] overflow-hidden rounded-2xl bg-emerald-dark">
+              <figure class="group relative shrink-0 w-[78vw] max-w-[310px] lg:w-auto lg:max-w-none snap-center aspect-[4/5] overflow-hidden rounded-2xl bg-cream">
                 <a
                   href={item.reelUrl ?? founderNote.reelsUrl}
                   target="_blank"
@@ -435,7 +435,7 @@ const otherTestimonials = parentTestimonials.slice(1);
                   />
                   <div
                     aria-hidden="true"
-                    class="absolute inset-0 bg-gradient-to-t from-[#0E2C21]/88 via-[#0E2C21]/14 to-transparent"
+                    class="absolute inset-0 bg-gradient-to-t from-[#1F3A2E]/74 via-[#1F3A2E]/12 to-transparent"
                   />
                   <span
                     aria-hidden="true"
@@ -484,22 +484,23 @@ const otherTestimonials = parentTestimonials.slice(1);
 
     <!-- BAND 8: Quiet Luxury Verified 5-Star Parent Review Band + Editorial Stories -->
     <section id="testimoni">
-      <!-- Full-Width Deep Forest Spotlight Quote (Verified Pinned 5-Star IG Review) -->
-      <div class="bg-emerald-dark text-white py-16 sm:py-24">
+      <!-- Bright Daylight Soft Sage Spotlight Quote (Verified Pinned 5-Star IG Review) -->
+      <div class="bg-mint border-y border-emerald/12 text-primary py-16 sm:py-24">
         <div
           data-reveal
           class="max-w-[920px] mx-auto px-5 sm:px-8 text-center space-y-6"
         >
-          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70">
-            ★★★★★ · Pinned Customer Review Asli IG · 4.241 Tayangan
+          <p class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-coral border border-emerald/10 shadow-xs">
+            <span>★★★★★</span>
+            <span class="text-emerald">Pinned Review Asli IG · 4.241 Tayangan</span>
           </p>
 
-          <blockquote class="font-serif italic text-[24px] sm:text-[32px] lg:text-[36px] font-light leading-[1.36] text-white">
+          <blockquote class="font-serif italic text-[24px] sm:text-[32px] lg:text-[36px] font-light leading-[1.36] text-emerald">
             “{featuredReview.quote}”
           </blockquote>
 
-          <p class="text-sm text-white/80">
-            — <strong class="font-medium text-white">{featuredReview.parentName}</strong> ·{' '}
+          <p class="text-sm text-secondary">
+            — <strong class="font-semibold text-primary">{featuredReview.parentName}</strong> ·{' '}
             {featuredReview.childContext}
           </p>
 
@@ -510,7 +511,7 @@ const otherTestimonials = parentTestimonials.slice(1);
                   href={featuredReview.verifiedSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn-ghost-hero"
+                  class="btn-emerald"
                 >
                   Tonton Reels Review Asli &nearr;
                 </a>

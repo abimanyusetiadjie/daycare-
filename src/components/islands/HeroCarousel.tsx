@@ -41,7 +41,7 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
     <section
       id="beranda"
       aria-label="Sorotan Utama Watermelon Islamic Daycare"
-      className="relative w-full h-[100dvh] min-h-[620px] max-h-[960px] overflow-hidden bg-emerald-dark"
+      className="relative w-full h-[100dvh] min-h-[620px] max-h-[960px] overflow-hidden bg-cream"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -72,16 +72,16 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
         );
       })}
 
-      {/* Subtle Top Vignette (Keeps Transparent Header Razor-Legible) */}
+      {/* Subtle Top Vignette (Keeps Transparent Header Legible Without Darkening Daylight Photo) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-36 z-20 bg-gradient-to-b from-black/50 via-black/20 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-32 z-20 bg-gradient-to-b from-black/32 via-black/12 to-transparent"
       />
 
-      {/* Serene Bottom Vignette (Middle 60% of Photo Remains Completely Open) */}
+      {/* Airy Warm Daylight Bottom Vignette */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[56%] z-20 bg-gradient-to-t from-[#0E2C21]/88 via-[#0E2C21]/38 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] z-20 bg-gradient-to-t from-[#1F3A2E]/72 via-[#1F3A2E]/26 to-transparent"
       />
 
       {/* Quiet Editorial Typography Anchored Calmly at Bottom Edge */}

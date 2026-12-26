@@ -123,9 +123,7 @@ export const siteConfig: SiteConfig = {
 export const navLinks: NavLinkItem[] = [
   { label: 'Tentang Kami', href: '/tentang-kami' },
   { label: 'Program & Kelas', href: '/program' },
-  { label: 'Rutinitas', href: '/#rutinitas' },
-  { label: 'Pilar & SOP', href: '/#standar' },
-  { label: 'FAQ', href: '/faq' },
+  { label: 'Pilar SOP & FAQ', href: '/faq' },
   { label: 'Lokasi', href: '/#lokasi' },
 ];
 

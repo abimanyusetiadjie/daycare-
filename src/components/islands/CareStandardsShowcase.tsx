@@ -31,7 +31,7 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
               type="button"
               onClick={() => handleOpen(item.id)}
               aria-haspopup="dialog"
-              className="group relative shrink-0 w-[85vw] max-w-[360px] md:w-auto md:max-w-none snap-center text-left overflow-hidden rounded-2xl bg-emerald-dark aspect-[4/5] md:aspect-[4/3] cursor-pointer focus-visible:outline-offset-2"
+              className="group relative shrink-0 w-[85vw] max-w-[360px] md:w-auto md:max-w-none snap-center text-left overflow-hidden rounded-2xl bg-cream aspect-[4/5] md:aspect-[4/3] cursor-pointer focus-visible:outline-offset-2"
             >
               {img && (
                 <img
@@ -47,10 +47,10 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
                 />
               )}
 
-              {/* Quiet Editorial Bottom Scrim Only — Photo Breathes Completely Above */}
+              {/* Soft Daylight Bottom Scrim Only — Photo Stays Bright & Airy */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0E2C21]/92 via-[#0E2C21]/28 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#1F3A2E]/78 via-[#1F3A2E]/20 to-transparent"
               />
 
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white space-y-2.5">

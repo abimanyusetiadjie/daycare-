@@ -44,7 +44,7 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
                 )}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0E2C21]/72 to-transparent"
+                  className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1F3A2E]/62 to-transparent"
                 />
                 <div className="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between gap-2">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.16em] tabular-nums">
