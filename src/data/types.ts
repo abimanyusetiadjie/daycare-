@@ -172,6 +172,7 @@ export interface ParentTestimonial {
   quote: string;
   parentName: string;
   childContext: string;
+  verifiedSourceUrl?: string;
 }
 
 export interface OfficialRecognitionItem {
@@ -256,4 +257,5 @@ export interface FooterContent {
   instagramHandle: string;
   instagramUrl: string;
   reelsUrl: string;
+  threadsUrl?: string;
 }

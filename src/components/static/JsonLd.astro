@@ -11,7 +11,7 @@ const jsonLd = {
   description: siteConfig.tagline,
   url: siteUrl,
   telephone: formattedPhone,
-  sameAs: [footerContent.instagramUrl],
+  sameAs: [footerContent.instagramUrl, ...(footerContent.threadsUrl ? [footerContent.threadsUrl] : [])],
   address: {
     '@type': 'PostalAddress',
     streetAddress: siteConfig.address.street,
