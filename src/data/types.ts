@@ -13,7 +13,10 @@ export type VisitSlotId =
   | 'ask-fee-only';
 
 export type DaycareImageKey =
+  | 'hero-slide-1'
+  | 'hero-slide-2'
   | 'hero-daycare'
+  | 'banner-philosophy'
   | 'ruang-tidur'
   | 'ruang-main'
   | 'ruang-makan'
@@ -25,62 +28,96 @@ export type DaycareImageKey =
 
 export interface SiteConfig {
   brandName: string;
+  brandShortTop: string;
+  brandShortBottom: string;
   tagline: string;
-  ageRangeLabel: string; // contoh: "USIA 3 BULAN – 5 TAHUN"
-  whatsappNumber: string; // format internasional tanpa +, misal "6281234567890"
+  ageRangeLabel: string;
+  whatsappNumber: string;
+  secondaryWhatsappNumber: string;
   address: {
     street: string;
     district: string;
     city: string;
-    landmark: string; // patokan terdekat
+    landmark: string;
     googleMapsUrl: string;
     coordinates: { lat: number; lng: number };
   };
-  operatingHours: {
-    weekdays: string; // misal "Senin – Jumat, 07.00 – 17.30 WIB"
-    saturday?: string; // misal "Sabtu (Kunjungan/Insidental), 08.00 – 13.00 WIB"
+  secondaryUnit: {
+    name: string;
+    street: string;
+    district: string;
+    phoneDisplay: string;
+    googleMapsUrl: string;
   };
-  trustBadges: [string, string, string]; // tepat 3 pil di Hero
+  operatingHours: {
+    weekdays: string;
+    saturday: string;
+  };
+  trustBadges: string[];
+}
+
+export interface HeroSlide {
+  id: string;
+  imageKey: DaycareImageKey;
+  eyebrow: string;
+  headline: string;
+  subheadline: string;
+  imageAlt: string;
+}
+
+export interface WelcomeStoryContent {
+  leadStatement: string;
+  paragraphs: string[];
+  reelsTitle: string;
+  reelsSubtitle: string;
+  reelsUrl: string;
+  reelsCtaLabel: string;
+  highlightTags: string[];
 }
 
 export interface DailyReportEntry {
-  time: string; // format 24 jam, misal "11.40"
+  time: string;
   activity: string;
-  statusTag: string; // misal "Lahap", "1j 45m", "36,5°C"
+  statusTag: string;
 }
 
-export interface DailyTimelineTab {
-  id: 'sambut' | 'nutrisi' | 'mandi-tidur' | 'laporan';
-  timeLabel: string; // misal "07.30"
-  shortTitle: string; // misal "Sambut"
+export interface DailyReportPreview {
+  childLabel: string;
+  dateLabel: string;
+  moodLabel: string;
+  entries: DailyReportEntry[];
+  caregiverNote: string;
+  caregiverSignature: string;
+  kkaFootnote: string;
+}
+
+export interface DailyTimelineStep {
+  id: 'sambut' | 'stimulasi' | 'nutrisi' | 'mandi-tidur' | 'laporan';
+  timeLabel: string;
+  shortTitle: string;
   headline: string;
-  narrative: string; // WAJIB maksimal 2 kalimat (gaya Sentia)
-  practicalPoints: [string, string]; // tepat 2 poin praktis (gaya Lovely Sunshine)
-  imageSrc?: string; // dipakai tab 1–3 (rasio 16:10)
-  imageAlt?: string;
-  reportPreview?: {
-    childLabel: string; // misal "Raya · 18 Bulan"
-    dateLabel: string; // misal "Contoh Laporan Harian"
-    moodLabel?: string; // misal "Ceria & Tenang"
-    entries: DailyReportEntry[]; // 3–4 baris
-    caregiverNote: string;
-    caregiverSignature?: string;
-  };
+  narrative: string;
+  practicalPoints: [string, string];
+  imageKey: DaycareImageKey;
+  imageAlt: string;
 }
 
 export interface CareStandardItem {
   id: SopId;
   iconName: 'milk' | 'shield-check' | 'heart-handshake' | 'sparkles';
-  title: string; // maksimal 3 kata
-  cardSummary: string; // WAJIB maksimal 1 baris (<= 45 karakter)
+  title: string;
+  editorialTag: string;
+  cardSummary: string;
+  imageKey: DaycareImageKey;
+  imageAlt: string;
   sheetTitle: string;
-  sheetIntro: string; // 1–2 kalimat pengantar di dalam Bottom Sheet
+  sheetIntro: string;
   sopHighlights: Array<{
     label: string;
     detail: string;
-  }>; // 3–4 poin SOP rinci
+  }>;
   sampleBox?: {
-    title: string; // misal "Contoh Menu 3 Hari" atau "Protokol ASIP"
+    title: string;
     items: string[];
   };
 }
@@ -88,43 +125,66 @@ export interface CareStandardItem {
 export interface DailyRhythmStep {
   time: string;
   label: string;
+  detail: string;
 }
 
 export interface AgeProgram {
   id: AgeGroupId;
-  tabLabel: string; // "Bayi", "Toddler", "Preschool"
-  ageBadge: string; // "3 – 12 Bulan"
-  caregiverRatio: string; // misal "1 Pengasuh : 2 Bayi"
-  shortPhilosophy: string; // 1 kalimat hangat
-  focusPoints: [string, string, string]; // tepat 3 poin stimulasi & pengasuhan
-  scheduleOptions: string[]; // ["Full Day (07.30–17.30)", "Half Day", "Insidental"]
-  dailyInclusions?: string[]; // Termasuk harian (makan/ASIP, mandi, laporan, CCTV)
-  dailyRhythmPreview?: DailyRhythmStep[]; // 4 tonggak ritme khusus usia (pola Lovely Sunshine)
-  ctaLabel: string; // misal "Tanya Kuota & Biaya Kelas Bayi"
+  tabLabel: string;
+  roomTitle: string;
+  ageBadge: string;
+  caregiverRatio: string;
+  shortPhilosophy: string;
+  imageKey: DaycareImageKey;
+  imageAlt: string;
+  focusPoints: [string, string, string];
+  scheduleOptions: string[];
+  dailyInclusions: string[];
+  dailyRhythm: DailyRhythmStep[];
+  ctaLabel: string;
 }
 
-export interface SpaceGalleryItem {
+export interface EnrichmentActivity {
   id: string;
-  category: 'ruang' | 'tim';
   title: string;
-  subtitle: string; // nama ruang atau peran + pengalaman pengasuh
-  caption: string; // maksimal 2 baris
-  imageSrc: string;
+  description: string;
+  iconName: 'book-open' | 'palette' | 'sun' | 'heart' | 'stethoscope' | 'sparkles';
+}
+
+export interface CoreValueItem {
+  keyword: string;
+  subtitle: string;
+  description: string;
+}
+
+export interface MosaicGalleryItem {
+  id: string;
+  title: string;
+  categoryLabel: string;
+  caption: string;
+  badge: string;
+  imageKey: DaycareImageKey;
   imageAlt: string;
-  badge?: string; // misal "Bersertifikat P3K Anak" atau "Sterilisasi UV Harian"
 }
 
 export interface ParentTestimonial {
   id: string;
-  quote: string; // WAJIB maksimal 3 baris (~180 karakter)
-  parentName: string; // misal "Mama Keenan"
-  childContext: string; // misal "Usia 14 bln · 8 bulan bersama kami"
+  quote: string;
+  parentName: string;
+  childContext: string;
+}
+
+export interface OfficialRecognitionItem {
+  id: string;
+  title: string;
+  institution: string;
+  description: string;
 }
 
 export interface FaqItem {
   id: string;
   question: string;
-  answer: string; // ringkas, jelas, maksimal 3 kalimat
+  answer: string;
 }
 
 export interface TourBookingOption {
@@ -138,23 +198,8 @@ export interface NavLinkItem {
   href: string;
 }
 
-export interface HeroContent {
-  headline: string;
-  subheadline: string;
-  primaryCtaLabel: string;
-  secondaryLinkLabel: string;
-  secondaryLinkHref: string;
-  imageAlt: string;
-  photoCaption?: string;
-}
-
-export interface SectionHeaderCopy {
-  eyebrow: string;
-  title: string;
-  subtitle?: string;
-}
-
 export interface FounderNote {
+  eyebrow: string;
   quote: string;
   authorName: string;
   authorRole: string;
@@ -172,8 +217,8 @@ export interface DaycareUnitOption {
 export interface FooterContent {
   closingNote: string;
   phoneDisplay: string;
-  secondaryPhoneDisplay?: string;
-  email?: string;
+  secondaryPhoneDisplay: string;
   instagramHandle: string;
   instagramUrl: string;
+  reelsUrl: string;
 }

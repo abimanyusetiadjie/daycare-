@@ -1,62 +1,143 @@
 ---
-import { footerContent, heroContent, siteConfig } from '../../data/daycare';
+import { footerContent, navLinks, siteConfig } from '../../data/daycare';
 
 const currentYear = new Date().getFullYear();
+const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
 ---
 
-<footer class="border-t border-hairline bg-sage text-paper pt-5 sm:pt-11 pb-24 md:pb-12">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6">
-    <div
-      class="flex flex-col md:flex-row md:items-start md:justify-between gap-3 sm:gap-8 pb-3.5 sm:pb-8 border-b border-sage-soft/20"
-    >
-      <div class="max-w-md space-y-2">
-        <p class="inline-flex items-center gap-2 font-serif text-lg sm:text-xl font-medium tracking-[-0.015em] text-paper">
-          <span class="h-2 w-2 rounded-full bg-terracotta shrink-0" aria-hidden="true"></span>
-          <span>{siteConfig.brandName}</span>
-        </p>
-        <p class="text-[13.5px] sm:text-sm leading-relaxed text-sage-soft">
-          {footerContent.closingNote}
-        </p>
-        <div class="pt-1 hidden md:block">
-          <button
-            type="button"
-            data-open-tour
-            class="inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-terracotta hover:bg-terracotta-hover text-white text-sm font-semibold transition-colors cursor-pointer"
-          >
-            {heroContent.primaryCtaLabel}
-          </button>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-0.5 md:flex-col md:items-end text-[13.5px] sm:text-sm text-sage-soft">
-        <a
-          href={`tel:+${siteConfig.whatsappNumber}`}
-          class="inline-flex items-center min-h-11 text-paper font-semibold hover:text-sage-soft transition-colors tabular-nums"
+<footer class="bg-paper pt-4 pb-6 sm:pb-10 px-0 sm:px-6 lg:px-8">
+  <!-- Sentia Signature Centered Blush Editorial Footer Band (High-Contrast Emerald Ink) -->
+  <div class="max-w-[1240px] mx-auto bg-blush-footer text-emerald px-6 sm:px-10 pt-14 pb-24 sm:pb-14 text-center">
+    <div class="max-w-2xl mx-auto flex flex-col items-center space-y-6">
+      <!-- Centered Geometric Emblem + Wordmark -->
+      <a href="#beranda" class="inline-flex flex-col items-center gap-2.5 group">
+        <svg
+          width="42"
+          height="38"
+          viewBox="0 0 36 34"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
         >
-          {footerContent.phoneDisplay}
-        </a>
+          <circle cx="9.5" cy="11.5" r="6" stroke="#014F43" stroke-width="1.6" />
+          <rect x="20" y="5.5" width="11.5" height="11.5" rx="2" stroke="#014F43" stroke-width="1.6" />
+          <line x1="4" y1="22" x2="32" y2="22" stroke="#9B7A3B" stroke-width="1.75" stroke-linecap="round" />
+          <path d="M18 25.5L22 31.5H14L18 25.5Z" stroke="#014F43" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+        <div class="leading-none">
+          <p class="font-sans text-xl font-semibold tracking-[-0.015em] text-emerald">
+            {siteConfig.brandShortTop}
+          </p>
+          <p class="font-sans text-[11px] font-medium tracking-[0.14em] uppercase text-emerald/80 mt-1">
+            {siteConfig.brandShortBottom}
+          </p>
+        </div>
+      </a>
+
+      <!-- Circular Outlined Social Links (Sentia Signature Row) -->
+      <div class="flex items-center justify-center gap-3">
         <a
           href={footerContent.instagramUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center min-h-11 text-paper/90 hover:text-paper transition-colors"
+          aria-label={`Instagram ${footerContent.instagramHandle}`}
+          class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-emerald/60 text-emerald hover:bg-emerald hover:text-white transition-colors"
         >
-          Instagram {footerContent.instagramHandle}
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
         </a>
-        <p class="w-full md:w-auto text-[11.5px] sm:text-xs leading-snug text-sage-soft/85 tabular-nums">
-          {footerContent.secondaryPhoneDisplay ? `${footerContent.secondaryPhoneDisplay} · ` : ''}
-          {siteConfig.address.district}, {siteConfig.address.city}
+        <a
+          href={footerContent.reelsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram Reels Watermelon Islamic Daycare"
+          class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-emerald/60 text-emerald hover:bg-emerald hover:text-white transition-colors"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="6 3 20 12 6 21 6 3"></polygon>
+          </svg>
+        </a>
+        <a
+          href={waDirectUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="WhatsApp Admin Watermelon Islamic Daycare"
+          class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-emerald/60 text-emerald hover:bg-emerald hover:text-white transition-colors"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path>
+          </svg>
+        </a>
+        <a
+          href={siteConfig.address.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Google Maps Watermelon Islamic Daycare Graha Raya"
+          class="inline-flex items-center justify-center w-11 h-11 rounded-full border border-emerald/60 text-emerald hover:bg-emerald hover:text-white transition-colors"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Warm Editorial Closing & 2-Unit Graha Raya Details -->
+      <div class="space-y-2.5 text-sm leading-relaxed text-emerald/95">
+        <p class="font-serif italic text-[16px] text-emerald max-w-xl mx-auto">
+          “{footerContent.closingNote}”
+        </p>
+        <p class="pt-1 tabular-nums">
+          <strong class="font-semibold">Unit 1 (Dahlia Loka):</strong> {siteConfig.address.street}, {siteConfig.address.district}, {siteConfig.address.city}
+        </p>
+        <p class="tabular-nums">
+          <strong class="font-semibold">{siteConfig.secondaryUnit.name}:</strong> {siteConfig.secondaryUnit.street}, {siteConfig.secondaryUnit.district}
+        </p>
+        <p class="pt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 tabular-nums">
+          <span>
+            Admin Utama:{' '}
+            <a href={`tel:+${siteConfig.whatsappNumber}`} class="underline underline-offset-4 font-semibold hover:text-emerald-dark">
+              {footerContent.phoneDisplay}
+            </a>
+          </span>
+          <span>
+            Unit 2:{' '}
+            <a href={`tel:+${siteConfig.secondaryWhatsappNumber}`} class="underline underline-offset-4 font-semibold hover:text-emerald-dark">
+              {footerContent.secondaryPhoneDisplay}
+            </a>
+          </span>
+        </p>
+        <p class="text-xs tracking-[0.04em] text-emerald/85 tabular-nums">
+          {siteConfig.operatingHours.weekdays} · {siteConfig.operatingHours.saturday}
         </p>
       </div>
-    </div>
 
-    <div
-      class="pt-3 sm:pt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs text-sage-soft/80"
-    >
-      <p class="tabular-nums">
-        &copy; {currentYear} {siteConfig.brandName}. Seluruh hak cipta dilindungi.
+      <!-- Horizontal Sentia Footer Navigation -->
+      <nav aria-label="Navigasi footer" class="pt-3 border-t border-emerald/20 w-full">
+        <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald">
+          <li>
+            <a href="#beranda" class="inline-flex items-center min-h-11 hover:underline underline-offset-4">
+              Beranda
+            </a>
+          </li>
+          {
+            navLinks.map((link) => (
+              <li>
+                <a href={link.href} class="inline-flex items-center min-h-11 hover:underline underline-offset-4">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <p class="text-xs text-emerald/80 tabular-nums">
+        &copy; {currentYear} {siteConfig.brandName}. Seluruh hak cipta dilindungi · {siteConfig.ageRangeLabel}
       </p>
-      <p class="uppercase tracking-[0.06em] tabular-nums">{siteConfig.ageRangeLabel}</p>
     </div>
   </div>
 </footer>

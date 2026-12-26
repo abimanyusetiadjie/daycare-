@@ -1,59 +1,59 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color Tokens (Warm Editorial Pocket App — docs/design.md) */
-  --color-paper: #FAFAF8;
+  /* Sentia Early Learning x Watermelon Islamic Daycare Editorial Palette */
+  --color-paper: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-subtle: #F3F0EA;
-  --color-hairline: #EAE6DF;
-  --color-handle: #D8D3CA;
+  --color-cream: #FAF7F2;
+  --color-subtle: #F3EFE8;
+  --color-hairline: #E6E1D9;
+  --color-handle: #D5CFC5;
 
-  --color-sage: #4A5D4E;
-  --color-sage-soft: #EDF2EE;
+  /* Signature Deep Forest Emerald (Sentia Header, Headings, Overlapping Labels, Card Frames) */
+  --color-emerald: #014F43;
+  --color-emerald-dark: #013B32;
+  --color-emerald-soft: #EDF4F1;
 
-  --color-terracotta: #C67B5C;
-  --color-terracotta-hover: #B0684A;
+  /* Signature Warm Harvest Gold (Sentia Editorial Rectangular Buttons & Cursive Signatures) */
+  --color-gold: #BE9E60;
+  --color-gold-hover: #A7884C;
 
-  --color-ink: #2B2A28;
-  --color-ink-secondary: #5E5B55;
-  --color-ink-muted: #8A857D;
+  /* Signature Watermelon Blush (Sentia Quote Marks, Logo Detail & Centered Footer Band) */
+  --color-blush: #F4B6BE;
+  --color-blush-footer: #F6D2D7;
+  --color-blush-soft: #FDF3F4;
 
-  /* Semantic Text Aliases */
-  --color-primary: #2B2A28;
-  --color-secondary: #5E5B55;
-  --color-muted: #8A857D;
+  /* Ink & Body Typography */
+  --color-ink: #222624;
+  --color-ink-secondary: #4E5451;
+  --color-ink-muted: #777D7A;
+
+  /* Semantic Aliases */
+  --color-primary: #222624;
+  --color-secondary: #4E5451;
+  --color-muted: #777D7A;
 
   /* Typography */
   --font-serif: "Fraunces Variable", Georgia, Cambria, "Times New Roman", Times, serif;
   --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Border Radius */
-  --radius-button: 0.625rem; /* 10px */
-  --radius-card: 0.75rem; /* 12px (rounded-xl) */
-  --radius-hero: 1rem; /* 16px (rounded-2xl) */
-  --radius-sheet: 1.5rem; /* 24px (rounded-t-3xl) */
-  --radius-pill: 9999px; /* rounded-full */
-
-  /* Elevation */
-  --shadow-sheet: 0 -4px 24px rgba(43, 42, 40, 0.06);
-
-  /* Motion */
-  --ease-sheet: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Elevation & Motion */
+  --shadow-editorial: 0 12px 36px rgba(1, 79, 67, 0.08);
+  --shadow-sheet: 0 -6px 32px rgba(1, 79, 67, 0.12);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Exact CSS Custom Properties matching docs/design.md */
 :root {
-  --bg-paper: #FAFAF8;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #F3F0EA;
-  --border-hairline: #EAE6DF;
-  --color-sage: #4A5D4E;
-  --color-sage-soft: #EDF2EE;
-  --color-terracotta: #C67B5C;
-  --color-terracotta-hover: #B0684A;
-  --text-primary: #2B2A28;
-  --text-secondary: #5E5B55;
-  --text-muted: #8A857D;
+  --bg-paper: #FFFFFF;
+  --bg-cream: #FAF7F2;
+  --bg-subtle: #F3EFE8;
+  --border-hairline: #E6E1D9;
+  --color-emerald: #014F43;
+  --color-gold: #BE9E60;
+  --color-blush: #F4B6BE;
+  --text-primary: #222624;
+  --text-secondary: #4E5451;
+  --text-muted: #777D7A;
 }
 
 @layer base {
@@ -77,11 +77,11 @@
   h2,
   h3 {
     font-family: var(--font-serif);
-    font-variation-settings: "SOFT" 50, "WONK" 0;
+    font-variation-settings: "SOFT" 45, "WONK" 0;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-sage);
+    outline: 2px solid var(--color-emerald);
     outline-offset: 2px;
   }
 
@@ -90,6 +90,100 @@
       scroll-behavior: auto;
     }
   }
+}
+
+/* Sentia-style Editorial Component Utilities (in @layer components so Tailwind responsive utilities win) */
+@layer components {
+  .sentia-section-heading {
+    font-family: var(--font-sans);
+    color: var(--color-emerald);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 400;
+  }
+
+  .sentia-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.85rem 2rem;
+    background-color: var(--color-gold);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, transform 180ms ease;
+    cursor: pointer;
+  }
+
+  .sentia-btn-gold:hover {
+    background-color: #A7884C;
+  }
+
+  .sentia-btn-emerald {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.85rem 2rem;
+    background-color: var(--color-emerald);
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: background-color 180ms ease;
+    cursor: pointer;
+  }
+
+  .sentia-btn-emerald:hover {
+    background-color: #013B32;
+  }
+
+  .sentia-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.85rem 2rem;
+    background-color: transparent;
+    border: 1.5px solid var(--color-emerald);
+    color: var(--color-emerald);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: background-color 180ms ease, color 180ms ease;
+    cursor: pointer;
+  }
+
+  .sentia-btn-outline:hover {
+    background-color: var(--color-emerald);
+    color: #FFFFFF;
+  }
+}
+
+/* Sentia Hand-Crafted Editorial Testimonial Frame */
+.sentia-testimonial-frame {
+  position: relative;
+  border: 1.5px solid rgba(1, 79, 67, 0.82);
+  background-color: #FFFFFF;
+}
+
+.sentia-testimonial-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(1, 79, 67, 0.16);
+  pointer-events: none;
 }
 
 @utility tabular-nums {
@@ -133,16 +227,16 @@
 }
 
 .animate-sheet-backdrop {
-  animation: sheet-backdrop-in 200ms var(--ease-sheet) both;
+  animation: sheet-backdrop-in 200ms var(--ease-editorial) both;
 }
 
 .animate-sheet-panel {
-  animation: sheet-slide-up 220ms var(--ease-sheet) both;
+  animation: sheet-slide-up 240ms var(--ease-editorial) both;
 }
 
 @media (min-width: 768px) {
   .animate-sheet-panel {
-    animation: sheet-slide-left 220ms var(--ease-sheet) both;
+    animation: sheet-slide-left 240ms var(--ease-editorial) both;
   }
 }
 
@@ -152,4 +246,3 @@
     animation: none;
   }
 }
-

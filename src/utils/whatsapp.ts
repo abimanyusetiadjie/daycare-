@@ -5,6 +5,8 @@ export interface WhatsappMessageParams {
   ageLabel: string;
   visitSlotId: VisitSlotId;
   visitPhrase?: string;
+  parentName?: string;
+  customNote?: string;
 }
 
 export interface WhatsappUrlParams extends WhatsappMessageParams {
@@ -17,10 +19,6 @@ const FALLBACK_VISIT_PHRASES: Record<Exclude<VisitSlotId, 'ask-fee-only'>, strin
   saturday: 'hari Sabtu',
 };
 
-/**
- * Normalizes a WhatsApp phone number to international digits-only format
- * without a leading '+' (e.g. "6281234567890").
- */
 export function normalizeWhatsappNumber(rawNumber: string): string {
   const digitsOnly = rawNumber.replace(/\D/g, '');
   if (digitsOnly.startsWith('0')) {
@@ -29,35 +27,44 @@ export function normalizeWhatsappNumber(rawNumber: string): string {
   return digitsOnly;
 }
 
-/**
- * Builds the structured pre-filled WhatsApp message according to the contract
- * defined in docs/schema.md.
- */
 export function buildWhatsappMessage({
   brandName,
   ageLabel,
   visitSlotId,
   visitPhrase,
+  parentName,
+  customNote,
 }: WhatsappMessageParams): string {
   const safeBrandName = brandName.trim();
   const safeAgeLabel = ageLabel.trim();
+  const cleanName = parentName?.trim();
+  const cleanNote = customNote?.trim();
+
+  const intro = cleanName
+    ? `Halo Admin ${safeBrandName}, saya ${cleanName}.`
+    : `Halo Admin ${safeBrandName},`;
+
+  let body: string;
 
   if (visitSlotId === 'ask-fee-only') {
-    return `Halo Admin ${safeBrandName}, saya tertarik dengan program ${safeAgeLabel}. Boleh dibantu info rincian biaya, kuota yang tersedia, dan prosedur kunjungan lokasinya? Terima kasih.`;
+    body = `${intro} Saya tertarik dengan program ${safeAgeLabel}. Boleh dibantu info brosur, rincian biaya, kuota yang tersedia, dan prosedur kunjungan lokasinya?`;
+  } else {
+    const trimmedPhrase = visitPhrase?.trim();
+    const resolvedVisitPhrase =
+      trimmedPhrase && trimmedPhrase.length > 0
+        ? trimmedPhrase
+        : FALLBACK_VISIT_PHRASES[visitSlotId];
+
+    body = `${intro} Saya ingin menjadwalkan kunjungan untuk melihat langsung suasana daycare. Anak saya usia ${safeAgeLabel}, rencananya ingin berkunjung pada ${resolvedVisitPhrase}. Mohon info ketersediaan jadwal dan rincian biayanya.`;
   }
 
-  const trimmedPhrase = visitPhrase?.trim();
-  const resolvedVisitPhrase =
-    trimmedPhrase && trimmedPhrase.length > 0
-      ? trimmedPhrase
-      : FALLBACK_VISIT_PHRASES[visitSlotId];
+  if (cleanNote) {
+    return `${body} Catatan tambahan: ${cleanNote}. Terima kasih.`;
+  }
 
-  return `Halo Admin ${safeBrandName}, saya ingin menjadwalkan kunjungan untuk melihat suasana daycare. Anak saya usia ${safeAgeLabel}, rencananya ingin berkunjung pada ${resolvedVisitPhrase}. Mohon info ketersediaan jadwal dan rincian biayanya. Terima kasih.`;
+  return `${body} Terima kasih.`;
 }
 
-/**
- * Generates a safely URL-encoded https://wa.me/... link with the pre-filled message.
- */
 export function buildWhatsappUrl(params: WhatsappUrlParams): string {
   const normalizedNumber = normalizeWhatsappNumber(params.whatsappNumber);
   const message = buildWhatsappMessage(params);

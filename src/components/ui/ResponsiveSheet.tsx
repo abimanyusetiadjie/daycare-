@@ -97,37 +97,33 @@ export default function ResponsiveSheet({
       className="fixed inset-0 z-50 flex items-end md:items-stretch md:justify-end"
       role="presentation"
     >
-      {/* Backdrop */}
       <div
         aria-hidden="true"
         onClick={onClose}
-        className="animate-sheet-backdrop fixed inset-0 bg-[#2B2A28]/35 cursor-pointer"
+        className="animate-sheet-backdrop fixed inset-0 bg-[#013B32]/45 cursor-pointer"
       />
 
-      {/* Sheet / Side Drawer Panel */}
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="animate-sheet-panel fixed inset-x-0 bottom-0 z-10 flex max-h-[82dvh] w-full flex-col rounded-t-3xl bg-white border-t border-hairline shadow-sheet md:inset-y-0 md:left-auto md:right-0 md:h-dvh md:max-h-dvh md:max-w-md md:rounded-none md:border-t-0 md:border-l"
+        className="animate-sheet-panel fixed inset-x-0 bottom-0 z-10 flex max-h-[88dvh] w-full flex-col rounded-t-2xl bg-white border-t border-hairline shadow-sheet md:inset-y-0 md:left-auto md:right-0 md:h-dvh md:max-h-dvh md:max-w-lg md:rounded-none md:border-t-0 md:border-l"
       >
-        {/* Mobile Drag Handle */}
         <div className="flex justify-center pt-3 pb-1 md:hidden" aria-hidden="true">
           <span className="h-1 w-10 rounded-full bg-handle" />
         </div>
 
-        {/* Header */}
-        <div className="flex items-start justify-between gap-3 border-b border-hairline px-5 pt-2 pb-4 md:pt-5">
+        <div className="flex items-start justify-between gap-3 border-b border-hairline bg-cream px-6 pt-3 pb-4 md:pt-6">
           <div className="min-w-0 space-y-1">
             {eyebrow && (
-              <p className="text-[11px] uppercase tracking-[0.08em] font-semibold text-sage">
+              <p className="text-[11px] uppercase tracking-[0.14em] font-semibold text-emerald">
                 {eyebrow}
               </p>
             )}
             <h2
               id={titleId}
-              className="font-serif text-[20px] md:text-[22px] leading-[1.25] tracking-[-0.015em] text-primary"
+              className="font-serif text-[21px] md:text-[24px] leading-[1.25] tracking-[-0.015em] text-emerald"
             >
               {title}
             </h2>
@@ -138,20 +134,18 @@ export default function ResponsiveSheet({
             type="button"
             onClick={onClose}
             aria-label="Tutup panel"
-            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center -mr-2 -mt-1 rounded-full text-secondary hover:bg-subtle hover:text-primary transition-colors cursor-pointer"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center -mr-2 -mt-1 text-emerald/75 hover:bg-emerald/10 hover:text-emerald transition-colors cursor-pointer"
           >
             <X className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
 
-        {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
+        <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-5 bg-white">
           {children}
         </div>
 
-        {/* Optional Sticky Footer */}
         {footer && (
-          <div className="shrink-0 border-t border-hairline bg-paper px-5 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))]">
+          <div className="shrink-0 border-t border-hairline bg-cream px-6 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             {footer}
           </div>
         )}

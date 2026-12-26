@@ -1,26 +1,30 @@
 import { atom } from 'nanostores';
-import type { AgeGroupId, SopId } from '../data/types';
+import type { AgeGroupId, SopId, VisitSlotId } from '../data/types';
 
 export interface TourSheetState {
   isOpen: boolean;
   preselectedAge: AgeGroupId;
+  preselectedVisitSlot: VisitSlotId;
 }
 
 export const tourSheetStore = atom<TourSheetState>({
   isOpen: false,
   preselectedAge: 'toddler',
+  preselectedVisitSlot: 'weekday-morning',
 });
 
 export const activeSopStore = atom<SopId | null>(null);
 
-export function openTourSheet(age?: AgeGroupId): void {
+export function openTourSheet(age?: AgeGroupId, visitSlot?: VisitSlotId): void {
   if (activeSopStore.get() !== null) {
     activeSopStore.set(null);
   }
 
+  const current = tourSheetStore.get();
   tourSheetStore.set({
     isOpen: true,
-    preselectedAge: age ?? tourSheetStore.get().preselectedAge,
+    preselectedAge: age ?? current.preselectedAge,
+    preselectedVisitSlot: visitSlot ?? current.preselectedVisitSlot,
   });
 }
 

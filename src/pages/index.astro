@@ -1,181 +1,569 @@
 ---
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/static/Navbar.astro';
-import HeroSection from '../components/static/HeroSection.astro';
-import LocationCard from '../components/static/LocationCard.astro';
 import Footer from '../components/static/Footer.astro';
-import DailyTimeline, { type OptimizedImageAsset } from '../components/islands/DailyTimeline';
-import CareStandardsBento from '../components/islands/CareStandardsBento';
-import ProgramSwitcher from '../components/islands/ProgramSwitcher';
-import SpaceAndStories from '../components/islands/SpaceAndStories';
+import HeroCarousel, { type OptimizedImageAsset } from '../components/islands/HeroCarousel';
+import CareStandardsShowcase from '../components/islands/CareStandardsShowcase';
+import DailyJourneySection from '../components/islands/DailyJourneySection';
+import RoomsAndPrograms from '../components/islands/RoomsAndPrograms';
 import FaqAccordion from '../components/islands/FaqAccordion';
+import InlineConsultationForm from '../components/islands/InlineConsultationForm';
 import {
   agePrograms,
   careStandards,
-  dailyTimelineTabs,
+  coreValues,
+  dailyReportPreview,
+  dailyTimelineSteps,
+  daycareImages,
+  daycareUnitOptions,
+  enrichmentActivities,
   faqItems,
+  footerContent,
   founderNote,
-  galleryImageMap,
+  heroSlides,
+  mosaicGalleryItems,
+  officialRecognitions,
   parentTestimonials,
-  sectionHeaders,
-  spaceGalleryItems,
-  timelineImageMap,
+  siteConfig,
+  tourBookingOptions,
+  welcomeStory,
 } from '../data/daycare';
-import type { DailyTimelineTab } from '../data/types';
+import type { DaycareImageKey } from '../data/types';
 
-// Optimize Section 2 timeline images at build time via astro:assets
-const timelineImages: Partial<Record<DailyTimelineTab['id'], OptimizedImageAsset>> = {};
+// Optimize all editorial imagery at build time via astro:assets
+const optimizedImages: Record<string, OptimizedImageAsset> = {};
 
-for (const [tabId, metadata] of Object.entries(timelineImageMap)) {
-  if (!metadata) continue;
+for (const [key, metadata] of Object.entries(daycareImages) as Array<
+  [DaycareImageKey, (typeof daycareImages)[DaycareImageKey]]
+>) {
+  const isWide = key === 'hero-slide-1' || key === 'hero-slide-2' || key === 'banner-philosophy';
   const optimized = await getImage({
     src: metadata,
-    width: 800,
+    width: isWide ? 1280 : Math.min(metadata.width, 800),
     format: 'webp',
-    quality: 84,
+    quality: isWide ? 82 : 84,
   });
-  timelineImages[tabId as DailyTimelineTab['id']] = {
+
+  optimizedImages[key] = {
     src: optimized.src,
     width: Number(optimized.attributes.width ?? metadata.width),
     height: Number(optimized.attributes.height ?? metadata.height),
   };
 }
 
-// Optimize Section 5 gallery & team images at build time via astro:assets
-const galleryImages: Record<string, OptimizedImageAsset> = {};
-
-for (const [itemId, metadata] of Object.entries(galleryImageMap)) {
-  const optimized = await getImage({
-    src: metadata,
-    width: metadata.width,
-    format: 'webp',
-    quality: 84,
-  });
-  galleryImages[itemId] = {
-    src: optimized.src,
-    width: Number(optimized.attributes.width ?? metadata.width),
-    height: Number(optimized.attributes.height ?? metadata.height),
-  };
-}
+const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
 ---
 
 <BaseLayout>
   <Navbar />
 
   <main>
-    <!-- Section 1: Hero "Rumah Kedua" & Trust Strip -->
-    <HeroSection />
+    <!-- BAND 1: Sentia Full-Bleed Editorial Hero Carousel + Lovely Sunshine Trust Ribbon -->
+    <HeroCarousel
+      client:idle
+      slides={heroSlides}
+      images={optimizedImages}
+      trustBadges={siteConfig.trustBadges}
+      instagramUrl={footerContent.instagramUrl}
+      googleMapsUrl={siteConfig.address.googleMapsUrl}
+      whatsappUrl={waDirectUrl}
+    />
 
-    <!-- Section 2: "Sehari di Rumah Kedua" (Warm Sand Editorial Band — Sentia Flow) -->
-    <section id="rutinitas" class="py-5 sm:py-10 lg:py-16 bg-subtle border-b border-hairline">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3 sm:space-y-5 lg:space-y-8">
-        <div class="space-y-1 max-w-2xl">
-          <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
-            {sectionHeaders.timeline.eyebrow}
-          </p>
-          <h2
-            class="font-serif text-[22px] lg:text-[32px] leading-[1.25] lg:leading-[1.2] tracking-[-0.015em] text-primary"
-          >
-            {sectionHeaders.timeline.title}
-          </h2>
-          {
-            sectionHeaders.timeline.subtitle && (
-              <p class="hidden sm:block text-[15px] leading-relaxed text-secondary">
-                {sectionHeaders.timeline.subtitle}
-              </p>
-            )
-          }
+    <!-- BAND 2: Sentia 2-Column Editorial Story Intro + Reels Suasana Showcase -->
+    <section id="tentang" class="py-14 sm:py-20 lg:py-24 bg-paper">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-[54%_1fr] gap-10 lg:gap-14 items-center">
+          <!-- Left: Sentia Serene Emerald Lead Statement + Lovely Sunshine "Rumah Kedua" Story -->
+          <div class="space-y-6">
+            <p class="font-serif text-[23px] sm:text-[28px] lg:text-[31px] leading-[1.32] tracking-[-0.01em] text-emerald font-normal">
+              {welcomeStory.leadStatement}
+            </p>
+
+            <div class="space-y-4 text-[15px] sm:text-[15.5px] leading-[1.8] text-secondary">
+              {welcomeStory.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a href="#standar" class="sentia-btn-emerald">
+                Lihat Standar Pengasuhan
+              </a>
+              <button
+                type="button"
+                data-open-tour
+                class="sentia-btn-outline"
+              >
+                Jadwalkan Kunjungan
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Sentia-Style Visual Video / Reels Showcase Card -->
+          <div class="space-y-4">
+            <a
+              href={welcomeStory.reelsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group block relative aspect-[16/10] w-full overflow-hidden bg-emerald-dark border border-hairline"
+              aria-label={`${welcomeStory.reelsTitle} — buka Instagram Reels`}
+            >
+              <Image
+                src={daycareImages['hero-slide-2']}
+                alt="Cuplikan video Reels suasana harian Watermelon Islamic Daycare Graha Raya"
+                width={800}
+                format="webp"
+                quality={82}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div
+                aria-hidden="true"
+                class="absolute inset-0 bg-gradient-to-t from-[#013B32]/80 via-[#013B32]/25 to-transparent"
+              />
+
+              <!-- Play Circle Center (Sentia Video Card Motif) -->
+              <span
+                aria-hidden="true"
+                class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-white/90 group-hover:bg-gold text-emerald group-hover:text-white flex items-center justify-center shadow-md transition-colors"
+              >
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+              </span>
+
+              <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+                <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-blush">
+                  INSTAGRAM REELS · @WATERMELON_ISLAMIC_DAYCARE
+                </p>
+                <p class="font-serif text-lg sm:text-xl leading-snug mt-1">
+                  {welcomeStory.reelsTitle}
+                </p>
+                <p class="text-xs text-white/85 mt-1">{welcomeStory.reelsSubtitle}</p>
+              </div>
+            </a>
+
+            <!-- Clean Highlight Tags -->
+            <div class="flex flex-wrap items-center gap-2">
+              {
+                welcomeStory.highlightTags.map((tag) => (
+                  <span class="bg-cream border border-hairline px-3.5 py-1.5 text-xs font-medium text-emerald">
+                    {tag}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
         </div>
-
-        <DailyTimeline client:visible tabs={dailyTimelineTabs} images={timelineImages} />
       </div>
     </section>
 
-    <!-- Section 3: Standar Pengasuhan & Keamanan (Bento 2x2 + SOP Bottom Sheet / Side Drawer) -->
-    <section id="standar" class="py-5 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3 sm:space-y-5 lg:space-y-8">
-        <div class="space-y-1.5 max-w-2xl">
-          <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
-            {sectionHeaders.standards.eyebrow}
+    <!-- BAND 3: Sentia "KEY COMPONENTS" Overlapping Emerald Cards + 3 Gold Action Buttons + SOP Drawer -->
+    <section id="standar" class="py-14 sm:py-20 lg:py-24 bg-paper border-t border-hairline">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 space-y-12">
+        <header class="text-center max-w-2xl mx-auto space-y-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+            MENGAPA ORANG TUA MEMPERCAYAKAN SI KECIL
           </p>
-          <h2
-            class="font-serif text-[22px] lg:text-[32px] leading-[1.25] lg:leading-[1.2] tracking-[-0.015em] text-primary"
-          >
-            {sectionHeaders.standards.title}
+          <h2 class="sentia-section-heading text-[24px] sm:text-[30px] lg:text-[34px] leading-snug">
+            PILAR PENGASUHAN &amp; KEAMANAN
           </h2>
-          {
-            sectionHeaders.standards.subtitle && (
-              <p class="text-[14.5px] sm:text-[15px] leading-relaxed text-secondary">
-                {sectionHeaders.standards.subtitle}
-              </p>
-            )
-          }
-        </div>
+          <p class="text-[15px] leading-relaxed text-secondary">
+            Ketuk salah satu pilar untuk membuka SOP rinci: penyimpanan ASIP, contoh menu 3 hari non-MSG, keamanan CCTV, hingga protokol anak demam.
+          </p>
+        </header>
 
-        <CareStandardsBento client:visible items={careStandards} />
+        <CareStandardsShowcase client:visible items={careStandards} images={optimizedImages} />
       </div>
     </section>
 
-    <!-- Section 4: Program Usia & Opsi Penitipan (Soft Sage Sanctuary Band) -->
-    <section id="program" class="py-5 sm:py-10 lg:py-16 bg-sage-soft border-b border-hairline">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3 sm:space-y-5 lg:space-y-8">
-        <div class="space-y-1.5">
-          <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
-            {sectionHeaders.programs.eyebrow}
+    <!-- BAND 4: Sehari di Rumah Kedua (Sentia Storytelling Flow + Always-Visible Digital Daily Report) -->
+    <section id="rutinitas" class="py-14 sm:py-20 lg:py-24 bg-cream border-y border-hairline">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+        <header class="text-center max-w-2xl mx-auto space-y-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold tabular-nums">
+            SENIN – JUMAT · 07.00 – 19.00 WIB
           </p>
-          <h2
-            class="font-serif text-[22px] lg:text-[32px] leading-[1.25] lg:leading-[1.2] tracking-[-0.015em] text-primary"
-          >
-            {sectionHeaders.programs.title}
+          <h2 class="sentia-section-heading text-[24px] sm:text-[30px] lg:text-[34px] leading-snug">
+            SEHARI DI RUMAH KEDUA
           </h2>
-        </div>
-
-        <ProgramSwitcher client:visible programs={agePrograms} />
-      </div>
-    </section>
-
-    <!-- Section 5: Ruang, Wajah Pengasuh & Cerita Orang Tua (Toggle 2 Mode + Snap-Scroll) -->
-    <section id="ruang" class="py-5 sm:py-10 lg:py-16 bg-paper border-b border-hairline">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3 sm:space-y-5 lg:space-y-8">
-        <div class="space-y-1.5">
-          <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
-            {sectionHeaders.spaces.eyebrow}
+          <p class="text-[15px] leading-relaxed text-secondary">
+            Setiap jam terukur dengan hangat — lengkap dengan contoh Laporan Harian Digital yang diterima Ayah &amp; Bunda setiap sore.
           </p>
-          <h2
-            class="font-serif text-[22px] lg:text-[32px] leading-[1.25] lg:leading-[1.2] tracking-[-0.015em] text-primary"
-          >
-            {sectionHeaders.spaces.title}
-          </h2>
-        </div>
+        </header>
 
-        <SpaceAndStories
+        <DailyJourneySection
           client:visible
-          galleryItems={spaceGalleryItems}
-          testimonials={parentTestimonials}
-          images={galleryImages}
-          founderNote={founderNote}
+          steps={dailyTimelineSteps}
+          reportPreview={dailyReportPreview}
+          images={optimizedImages}
         />
       </div>
     </section>
 
-    <!-- Section 6: FAQ Kritis (58%) & Lokasi / Jam Operasional (42%) (Warm Sand Band) -->
-    <section id="lokasi" class="py-5 sm:py-10 lg:py-16 bg-subtle">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-3 sm:space-y-5 lg:space-y-8">
-        <div class="space-y-1.5">
-          <p class="text-[11px] sm:text-xs uppercase tracking-[0.08em] font-semibold text-sage">
-            {sectionHeaders.faqLocation.eyebrow}
+    <!-- BAND 5: Sentia "OUR ROOMS" 3-Column Program Showcase + Age Daily Rhythm + Program Pengayaan -->
+    <section id="program" class="py-14 sm:py-20 lg:py-24 bg-paper">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 space-y-14">
+        <header class="text-center max-w-2xl mx-auto space-y-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold tabular-nums">
+            USIA 3 BULAN – 6 TAHUN · ADAPTASI TANPA TERBURU-BURU
           </p>
-          <h2
-            class="font-serif text-[22px] lg:text-[32px] leading-[1.25] lg:leading-[1.2] tracking-[-0.015em] text-primary"
-          >
-            {sectionHeaders.faqLocation.title}
+          <h2 class="sentia-section-heading text-[24px] sm:text-[30px] lg:text-[34px] leading-snug">
+            RUANG &amp; PROGRAM USIA
           </h2>
+          <p class="text-[15px] leading-relaxed text-secondary">
+            Setiap ruang dirancang sesuai tahap perkembangan si kecil — terpisah antara Unit Bayi WMD-1, Kelas Toddler, dan Kelas Preschool.
+          </p>
+        </header>
+
+        <RoomsAndPrograms client:visible programs={agePrograms} images={optimizedImages} />
+
+        <!-- Enrichment / Program Pengayaan & Pembiasaan Islami (Sentia Enhancement + Lovely Sunshine Pengayaan) -->
+        <div class="pt-6 space-y-8">
+          <div class="text-center max-w-2xl mx-auto space-y-2">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+              BELAJAR SAMBIL BERMAIN
+            </p>
+            <h3 class="sentia-section-heading text-[20px] sm:text-[24px]">
+              PROGRAM PENGAYAAN &amp; PEMBIASAAN ISLAMI
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {
+              enrichmentActivities.map((activity, idx) => (
+                <div class="bg-cream/65 border border-hairline p-6 space-y-2.5">
+                  <span class="inline-block text-xs font-semibold tracking-[0.14em] text-gold tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <h4 class="font-serif text-[19px] text-emerald leading-snug">
+                    {activity.title}
+                  </h4>
+                  <p class="text-[14px] leading-relaxed text-secondary">
+                    {activity.description}
+                  </p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 6: 100% Sentia Full-Width Editorial "FILOSOFI KAMI" Banner -->
+    <section aria-label="Filosofi pengasuhan Watermelon Islamic Daycare" class="bg-paper px-0 sm:px-6 lg:px-8">
+      <div class="max-w-[1240px] mx-auto relative overflow-hidden min-h-[420px] sm:min-h-[480px] flex items-center justify-center bg-emerald-dark">
+        <Image
+          src={daycareImages['banner-philosophy']}
+          alt="Pendamping Watermelon Islamic Daycare menyapa hangat si kecil di beranda taman yang terang"
+          width={1280}
+          format="webp"
+          quality={82}
+          loading="lazy"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-[#013B32]/58"
+        />
+
+        <div class="relative z-10 max-w-3xl mx-auto px-6 sm:px-10 py-16 text-center text-white space-y-5">
+          <p class="text-xs sm:text-sm font-medium uppercase tracking-[0.26em] text-blush">
+            {founderNote.eyebrow}
+          </p>
+          <blockquote class="font-serif italic text-[24px] sm:text-[32px] lg:text-[36px] leading-[1.35] font-normal text-white">
+            “{founderNote.quote}”
+          </blockquote>
+          <p class="text-xs sm:text-sm tracking-[0.06em] text-white/90">
+            — <span class="font-semibold text-gold">{founderNote.authorName}</span> · {founderNote.authorRole}
+          </p>
+          <div class="pt-2">
+            <a
+              href={founderNote.reelsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center min-h-12 px-7 border border-white/80 text-white text-xs font-semibold uppercase tracking-[0.15em] hover:bg-white hover:text-emerald transition-colors"
+            >
+              {founderNote.reelsLabel}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 7: Sentia "WHY CHOOSE US" 4x2 Photo Mosaic + 4 Core Values -->
+    <section id="galeri" class="py-14 sm:py-20 lg:py-24 bg-paper">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 space-y-12">
+        <header class="text-center max-w-2xl mx-auto space-y-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+            HOMMY, FRIENDLY, AND CARE!
+          </p>
+          <h2 class="sentia-section-heading text-[24px] sm:text-[30px] lg:text-[34px] leading-snug">
+            SUASANA RUANG &amp; TIM PENGASUH
+          </h2>
+          <p class="text-[15px] leading-relaxed text-secondary">
+            Lingkungan berskala rumah yang bersih, hangat, dan akrab di Graha Raya — menemani tumbuh kembang buah hati dengan kasih sayang.
+          </p>
+        </header>
+
+        <!-- Sentia 4x2 Clean Edge-to-Edge Editorial Photo Grid -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {
+            mosaicGalleryItems.map((item) => (
+              <figure class="group relative aspect-[4/3] overflow-hidden bg-cream">
+                <Image
+                  src={daycareImages[item.imageKey]}
+                  alt={item.imageAlt}
+                  width={600}
+                  format="webp"
+                  quality={82}
+                  loading="lazy"
+                  class={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
+                    item.imageKey === 'tim-pengasuh-1' || item.imageKey === 'tim-pengasuh-2'
+                      ? 'object-[50%_18%]'
+                      : 'object-center'
+                  }`}
+                />
+                <div
+                  aria-hidden="true"
+                  class="absolute inset-0 bg-gradient-to-t from-[#013B32]/85 via-[#013B32]/20 to-transparent"
+                />
+                <figcaption class="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 text-white">
+                  <span class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-blush">
+                    {item.badge}
+                  </span>
+                  <span class="block font-serif text-[14.5px] sm:text-[16px] leading-snug mt-0.5">
+                    {item.title}
+                  </span>
+                </figcaption>
+              </figure>
+            ))
+          }
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-[58%_1fr] gap-4 lg:gap-8 items-start">
-          <FaqAccordion client:visible items={faqItems} />
-          <LocationCard />
+        <!-- 4 Core Values Strip (Sentia 4 Pillars x Watermelon Motto) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-4 border-t border-hairline">
+          {
+            coreValues.map((val) => (
+              <div class="space-y-2 pt-2">
+                <p class="sentia-section-heading text-[18px] sm:text-[20px] !font-medium">
+                  {val.keyword}
+                </p>
+                <p class="text-xs font-semibold uppercase tracking-[0.1em] text-gold">
+                  {val.subtitle}
+                </p>
+                <p class="text-[14px] leading-relaxed text-secondary">{val.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 8: 100% Sentia "WHAT FAMILIES SAY ABOUT US" Banner + Iconic 3x2 Framed Testimonial Cards -->
+    <section id="testimoni" class="pb-14 sm:pb-20 lg:pb-24 bg-paper">
+      <!-- Emotional Banner Header -->
+      <div class="px-0 sm:px-6 lg:px-8">
+        <div class="max-w-[1240px] mx-auto relative overflow-hidden h-[250px] sm:h-[310px] flex items-center justify-center bg-emerald-dark">
+          <Image
+            src={daycareImages['timeline-sambut']}
+            alt="Momen hangat serah terima pagi antara orang tua, anak, dan pengasuh Watermelon Islamic Daycare"
+            width={1200}
+            format="webp"
+            quality={80}
+            loading="lazy"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div aria-hidden="true" class="absolute inset-0 bg-[#013B32]/52" />
+          <div class="relative z-10 text-center px-6 space-y-2">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-blush">
+              CERITA AYAH &amp; BUNDA DI GRAHA RAYA
+            </p>
+            <h2 class="font-sans text-[24px] sm:text-[34px] font-light uppercase tracking-[0.18em] text-white">
+              KATA KELUARGA WATERMELON
+            </h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sentia Signature 3x2 Emerald-Framed Cards with Oversized Blush Quotation Marks & Italic Gold Signatures -->
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 pt-12 sm:pt-16 space-y-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
+          {
+            parentTestimonials.map((item) => (
+              <article class="sentia-testimonial-frame px-7 py-9 flex flex-col justify-between min-h-[270px]">
+                {/* Top-Left Oversized Watermelon Blush Quotation Mark */}
+                <span
+                  aria-hidden="true"
+                  class="font-serif text-[64px] leading-none text-blush select-none -mt-3 -ml-1 block h-9"
+                >
+                  “
+                </span>
+
+                <p class="text-center text-[14.5px] leading-[1.75] text-secondary my-4 px-1">
+                  {item.quote}
+                </p>
+
+                <div class="pt-2 text-right space-y-1">
+                  <span
+                    aria-hidden="true"
+                    class="font-serif text-[52px] leading-none text-blush select-none block h-6"
+                  >
+                    ”
+                  </span>
+                  <p class="font-serif italic text-[20px] font-medium text-gold leading-snug">
+                    {item.parentName}
+                  </p>
+                  <p class="text-[11.5px] tracking-[0.04em] text-muted">
+                    {item.childContext}
+                  </p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+
+        <!-- Sentia Iconic Wide Centered Gold CTA Button -->
+        <div class="text-center pt-2">
+          <button
+            type="button"
+            data-open-tour
+            data-visit-slot="ask-fee-only"
+            class="sentia-btn-gold w-full sm:w-auto sm:min-w-[380px] !py-4"
+          >
+            Minta Brosur &amp; Rincian Biaya via WhatsApp
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 9A: FAQ Kritis Orang Tua (Lovely Sunshine Practical Operational Clarity) -->
+    <section id="faq" class="py-14 sm:py-20 bg-cream border-t border-hairline">
+      <div class="max-w-[920px] mx-auto px-5 sm:px-6 lg:px-8 space-y-8">
+        <header class="text-center max-w-2xl mx-auto space-y-2.5">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+            TRANSPARANSI OPERASIONAL
+          </p>
+          <h2 class="sentia-section-heading text-[24px] sm:text-[30px]">
+            PERTANYAAN PENTING ORANG TUA
+          </h2>
+          <p class="text-[15px] leading-relaxed text-secondary">
+            Jawaban jujur seputar SOP anak demam, jam jemput hingga 19.00 WIB, penitipan ASIP, survey 2 unit Graha Raya, dan opsi adaptasi harian.
+          </p>
+        </header>
+
+        <FaqAccordion client:visible items={faqItems} />
+      </div>
+    </section>
+
+    <!-- BAND 9B: Sentia 2-Col Location (2 Units Graha Raya) + Inline Consultation Form -->
+    <section id="lokasi" class="py-14 sm:py-20 lg:py-24 bg-paper border-t border-hairline">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 space-y-16">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+          <!-- Left: Sentia "RIGHT IN THE HEART OF..." Location Showcase -->
+          <div class="space-y-6">
+            <div class="space-y-2">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+                TANGERANG SELATAN · BANTEN
+              </p>
+              <h2 class="sentia-section-heading text-[24px] sm:text-[28px] leading-snug">
+                LOKASI KAMI DI GRAHA RAYA
+              </h2>
+              <p class="text-[15px] leading-relaxed text-secondary">
+                {siteConfig.address.landmark}
+              </p>
+            </div>
+
+            <div class="aspect-[16/10] w-full overflow-hidden border border-hairline bg-cream">
+              <Image
+                src={daycareImages['hero-daycare']}
+                alt="Lokasi ramah anak Watermelon Islamic Daycare di kawasan perumahan Graha Raya"
+                width={800}
+                format="webp"
+                quality={82}
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- Two Graha Raya Units -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-cream border border-hairline p-5 space-y-2">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+                  UNIT 1 · DAHLIA LOKA
+                </p>
+                <p class="text-sm font-semibold text-emerald leading-snug">
+                  {siteConfig.address.street}
+                </p>
+                <p class="text-xs leading-relaxed text-secondary">
+                  {siteConfig.address.district}, {siteConfig.address.city}
+                </p>
+                <a
+                  href={siteConfig.address.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center min-h-11 text-xs font-semibold uppercase tracking-[0.12em] text-emerald underline underline-offset-4 hover:text-gold"
+                >
+                  Buka Google Maps &rarr;
+                </a>
+              </div>
+
+              <div class="bg-cream border border-hairline p-5 space-y-2">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+                  {siteConfig.secondaryUnit.name}
+                </p>
+                <p class="text-sm font-semibold text-emerald leading-snug">
+                  {siteConfig.secondaryUnit.street}
+                </p>
+                <p class="text-xs leading-relaxed text-secondary">
+                  {siteConfig.secondaryUnit.district}
+                </p>
+                <a
+                  href={siteConfig.secondaryUnit.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center min-h-11 text-xs font-semibold uppercase tracking-[0.12em] text-emerald underline underline-offset-4 hover:text-gold"
+                >
+                  Buka Google Maps &rarr;
+                </a>
+              </div>
+            </div>
+
+            <div class="bg-emerald-soft/75 border-l-2 border-emerald px-5 py-4 text-sm text-primary space-y-1 tabular-nums">
+              <p class="font-semibold text-emerald">{siteConfig.operatingHours.weekdays}</p>
+              <p class="text-xs text-secondary">{siteConfig.operatingHours.saturday}</p>
+            </div>
+          </div>
+
+          <!-- Right: Sentia Inline Consultation / Tour Form -->
+          <InlineConsultationForm
+            client:visible
+            brandName={siteConfig.brandName}
+            whatsappNumber={siteConfig.whatsappNumber}
+            programs={agePrograms}
+            bookingOptions={tourBookingOptions}
+            unitOptions={daycareUnitOptions}
+          />
+        </div>
+
+        <!-- BAND 9C: Sentia Signature Accreditation & Official Recognition Strip Above Footer -->
+        <div class="pt-12 border-t border-hairline space-y-6">
+          <p class="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
+            BINAAN RESMI &amp; KEMITRAAN KESEHATAN ANAK
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {
+              officialRecognitions.map((badge) => (
+                <div class="border border-hairline bg-cream/55 px-5 py-5 text-center space-y-1.5">
+                  <p class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald">
+                    {badge.title}
+                  </p>
+                  <p class="text-[11px] font-medium text-gold">{badge.institution}</p>
+                  <p class="text-xs leading-relaxed text-secondary pt-1">{badge.description}</p>
+                </div>
+              ))
+            }
+          </div>
         </div>
       </div>
     </section>

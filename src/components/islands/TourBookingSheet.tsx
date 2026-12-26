@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
-import { ArrowUpRight, MapPin, MessageCircle } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import type {
   AgeGroupId,
   AgeProgram,
@@ -9,149 +9,110 @@ import type {
   VisitSlotId,
 } from '../../data/types';
 import { closeTourSheet, tourSheetStore } from '../../stores/uiStore';
-import { buildWhatsAppMessage, buildWhatsAppUrl } from '../../utils/whatsapp';
+import { buildWhatsappMessage, buildWhatsappUrl } from '../../utils/whatsapp';
 import ResponsiveSheet from '../ui/ResponsiveSheet';
 
 export interface TourBookingSheetProps {
   brandName: string;
   whatsappNumber: string;
   programs: AgeProgram[];
-  visitOptions: TourBookingOption[];
-  unitOptions?: DaycareUnitOption[];
+  bookingOptions: TourBookingOption[];
+  unitOptions: DaycareUnitOption[];
 }
-
-const AGE_PILL_OPTIONS: ReadonlyArray<{ id: AgeGroupId; shortRange: string; fallbackLabel: string }> =
-  [
-    { id: 'bayi', shortRange: '3–12 Bln', fallbackLabel: 'Bayi' },
-    { id: 'toddler', shortRange: '1–3 Thn', fallbackLabel: 'Toddler' },
-    { id: 'preschool', shortRange: '3–6 Thn', fallbackLabel: 'Preschool' },
-  ];
 
 export default function TourBookingSheet({
   brandName,
   whatsappNumber,
   programs,
-  visitOptions,
-  unitOptions = [],
+  bookingOptions,
+  unitOptions,
 }: TourBookingSheetProps) {
-  const tourState = useStore(tourSheetStore);
-  const [selectedAge, setSelectedAge] = useState<AgeGroupId>(tourState.preselectedAge);
-  const [selectedVisitId, setSelectedVisitId] = useState<VisitSlotId>(
-    visitOptions[0]?.id ?? 'weekday-morning'
-  );
-  const [selectedUnitId, setSelectedUnitId] = useState<string>(unitOptions[0]?.id ?? '');
+  const { isOpen, preselectedAge, preselectedVisitSlot } = useStore(tourSheetStore);
+  const [selectedAge, setSelectedAge] = useState<AgeGroupId>(preselectedAge);
+  const [selectedVisitSlot, setSelectedVisitSlot] = useState<VisitSlotId>(preselectedVisitSlot);
+  const [selectedUnitId, setSelectedUnitId] = useState<string>(unitOptions[0]?.id ?? 'dahlia-loka');
 
   useEffect(() => {
-    setSelectedAge(tourState.preselectedAge);
-  }, [tourState.preselectedAge, tourState.isOpen]);
+    if (isOpen) {
+      setSelectedAge(preselectedAge);
+      setSelectedVisitSlot(preselectedVisitSlot);
+    }
+  }, [isOpen, preselectedAge, preselectedVisitSlot]);
 
-  const selectedProgram = useMemo(
-    () => programs.find((program) => program.id === selectedAge),
-    [programs, selectedAge]
-  );
+  const activeProgram = programs.find((p) => p.id === selectedAge) ?? programs[0];
+  const activeOption =
+    bookingOptions.find((o) => o.id === selectedVisitSlot) ?? bookingOptions[0];
+  const activeUnit = unitOptions.find((u) => u.id === selectedUnitId) ?? unitOptions[0];
 
-  const selectedVisitOption = useMemo(
-    () => visitOptions.find((option) => option.id === selectedVisitId) ?? visitOptions[0],
-    [visitOptions, selectedVisitId]
-  );
+  const ageLabel = `${activeProgram.tabLabel} (${activeProgram.ageBadge})`;
+  const resolvedVisitPhrase =
+    selectedVisitSlot === 'ask-fee-only'
+      ? ''
+      : [activeOption?.messagePhrase, activeUnit?.messageSuffix].filter(Boolean).join(' ');
 
-  const selectedUnit = useMemo(
-    () => unitOptions.find((unit) => unit.id === selectedUnitId),
-    [unitOptions, selectedUnitId]
-  );
+  const previewMessage = buildWhatsappMessage({
+    brandName,
+    ageLabel,
+    visitSlotId: selectedVisitSlot,
+    visitPhrase: resolvedVisitPhrase,
+  });
 
-  const ageLabel = selectedProgram
-    ? `${selectedProgram.tabLabel} (${selectedProgram.ageBadge})`
-    : selectedAge;
-
-  const resolvedVisitPhrase = useMemo(() => {
-    const base = selectedVisitOption?.messagePhrase ?? '';
-    if (!base) return '';
-    return selectedUnit ? `${base} ${selectedUnit.messageSuffix}` : base;
-  }, [selectedVisitOption, selectedUnit]);
-
-  const previewMessage = useMemo(
-    () =>
-      buildWhatsAppMessage({
-        brandName,
-        ageLabel,
-        visitSlotId: selectedVisitOption?.id ?? 'weekday-morning',
-        visitPhrase: resolvedVisitPhrase,
-      }),
-    [brandName, ageLabel, selectedVisitOption, resolvedVisitPhrase]
-  );
-
-  const whatsappUrl = useMemo(
-    () =>
-      buildWhatsAppUrl({
-        whatsappNumber,
-        brandName,
-        ageLabel,
-        visitSlotId: selectedVisitOption?.id ?? 'weekday-morning',
-        visitPhrase: resolvedVisitPhrase,
-      }),
-    [whatsappNumber, brandName, ageLabel, selectedVisitOption, resolvedVisitPhrase]
-  );
+  const whatsappUrl = buildWhatsappUrl({
+    whatsappNumber,
+    brandName,
+    ageLabel,
+    visitSlotId: selectedVisitSlot,
+    visitPhrase: resolvedVisitPhrase,
+  });
 
   return (
     <ResponsiveSheet
-      isOpen={tourState.isOpen}
+      isOpen={isOpen}
       onClose={closeTourSheet}
-      eyebrow="2 KETUKAN KE WHATSAPP"
-      title="Jadwalkan Kunjungan"
+      eyebrow="KUNJUNGAN & INFO BIAYA · GRAHA RAYA"
+      title="Jadwalkan Kunjungan atau Tanya Brosur"
       footer={
-        <div className="space-y-2">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-5 rounded-full bg-terracotta hover:bg-terracotta-hover active:bg-terracotta-hover text-white text-[15px] font-semibold transition-colors"
-          >
-            <MessageCircle className="h-4.5 w-4.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span>Lanjut ke WhatsApp</span>
-            <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-          </a>
-          <p className="text-center text-[11.5px] text-muted">
-            Pesan otomatis terisi rapi — Anda tetap bisa mengeditnya sebelum mengirim.
-          </p>
-        </div>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="sentia-btn-gold w-full"
+        >
+          <MessageCircle className="w-4 h-4" strokeWidth={1.7} aria-hidden="true" />
+          <span>Lanjut ke WhatsApp Admin</span>
+        </a>
       }
     >
-      <div className="space-y-4">
+      <div className="space-y-6">
         <p className="text-sm leading-relaxed text-secondary">
-          Kunjungan langsung memberi gambaran paling tenang tentang kenyamanan si kecil — tanpa komitmen awal. Pilih usia anak dan rencana kunjungan Anda.
+          Pilih kelompok usia si kecil dan rencana kunjungan Anda — kami siapkan draf pesan otomatis agar admin segera merespons.
         </p>
 
-        {/* Step 1: Child Age Selection */}
-        <fieldset className="space-y-2">
-          <legend className="text-xs uppercase tracking-[0.08em] font-semibold text-primary">
-            1. Usia Anak Saat Ini
+        {/* Step 1: Age Group */}
+        <fieldset className="space-y-2.5">
+          <legend className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald">
+            1. Usia Buah Hati
           </legend>
           <div className="grid grid-cols-3 gap-2">
-            {AGE_PILL_OPTIONS.map((pill) => {
-              const matchedProgram = programs.find((p) => p.id === pill.id);
-              const isSelected = selectedAge === pill.id;
+            {programs.map((program) => {
+              const active = program.id === selectedAge;
               return (
                 <button
-                  key={pill.id}
+                  key={program.id}
                   type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => setSelectedAge(pill.id)}
-                  className={`flex flex-col items-center justify-center min-h-[52px] rounded-xl px-2 py-2 border text-center transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-terracotta/10 border-terracotta text-primary'
-                      : 'bg-subtle border-hairline text-secondary hover:text-primary'
+                  aria-pressed={active}
+                  onClick={() => setSelectedAge(program.id)}
+                  className={`min-h-12 px-2.5 py-2 border text-center transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-emerald text-white border-emerald'
+                      : 'bg-cream/60 text-primary border-hairline hover:border-emerald/50'
                   }`}
                 >
-                  <span className="tabular-nums text-[13px] font-semibold leading-tight text-primary">
-                    {pill.shortRange}
+                  <span className="block text-xs font-semibold">
+                    {program.tabLabel.replace('Kelas ', '')}
                   </span>
-                  <span
-                    className={`text-[11px] leading-tight mt-0.5 ${
-                      isSelected ? 'text-terracotta font-semibold' : 'text-muted'
-                    }`}
-                  >
-                    {matchedProgram?.tabLabel ?? pill.fallbackLabel}
+                  <span className={`block text-[10.5px] tabular-nums mt-0.5 ${active ? 'text-blush' : 'text-muted'}`}>
+                    {program.ageBadge}
                   </span>
                 </button>
               );
@@ -159,24 +120,24 @@ export default function TourBookingSheet({
           </div>
         </fieldset>
 
-        {/* Step 2: Preferred Visit Slot */}
-        <fieldset className="space-y-2">
-          <legend className="text-xs uppercase tracking-[0.08em] font-semibold text-primary">
-            2. Rencana Kunjungan
+        {/* Step 2: Visit Time / Fee */}
+        <fieldset className="space-y-2.5">
+          <legend className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald">
+            2. Waktu Kunjungan / Kebutuhan
           </legend>
           <div className="grid grid-cols-2 gap-2">
-            {visitOptions.map((option) => {
-              const isSelected = selectedVisitId === option.id;
+            {bookingOptions.map((option) => {
+              const active = option.id === selectedVisitSlot;
               return (
                 <button
                   key={option.id}
                   type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => setSelectedVisitId(option.id)}
-                  className={`inline-flex items-center justify-center min-h-11 rounded-xl px-3 py-2.5 border text-[13px] text-center transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-terracotta/10 border-terracotta text-primary font-semibold'
-                      : 'bg-subtle border-hairline text-secondary hover:text-primary font-medium'
+                  aria-pressed={active}
+                  onClick={() => setSelectedVisitSlot(option.id)}
+                  className={`min-h-11 px-3 py-2 border text-xs font-medium transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-emerald text-white border-emerald'
+                      : 'bg-cream/60 text-primary border-hairline hover:border-emerald/50'
                   }`}
                 >
                   {option.label}
@@ -186,32 +147,29 @@ export default function TourBookingSheet({
           </div>
         </fieldset>
 
-        {/* Optional Unit Selector (shown for physical visits) */}
-        {unitOptions.length > 0 && selectedVisitId !== 'ask-fee-only' && (
-          <fieldset className="space-y-2">
-            <legend className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.08em] font-semibold text-primary">
-              <MapPin className="h-3.5 w-3.5 text-sage" strokeWidth={1.5} aria-hidden="true" />
-              <span>Pilihan Unit Graha Raya</span>
+        {/* Step 3: Graha Raya Unit Selection */}
+        {selectedVisitSlot !== 'ask-fee-only' && unitOptions.length > 0 && (
+          <fieldset className="space-y-2.5">
+            <legend className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald">
+              3. Pilihan Unit Graha Raya
             </legend>
             <div className="grid grid-cols-2 gap-2">
               {unitOptions.map((unit) => {
-                const isSelected = selectedUnitId === unit.id;
+                const active = unit.id === selectedUnitId;
                 return (
                   <button
                     key={unit.id}
                     type="button"
-                    aria-pressed={isSelected}
+                    aria-pressed={active}
                     onClick={() => setSelectedUnitId(unit.id)}
-                    className={`flex flex-col items-center justify-center min-h-11 rounded-xl px-2.5 py-2 border text-center transition-colors cursor-pointer ${
-                      isSelected
-                        ? 'bg-sage-soft border-sage text-sage'
-                        : 'bg-subtle border-hairline text-secondary hover:text-primary'
+                    className={`min-h-12 px-3 py-2 border text-left transition-colors cursor-pointer ${
+                      active
+                        ? 'bg-emerald text-white border-emerald'
+                        : 'bg-cream/60 text-primary border-hairline hover:border-emerald/50'
                     }`}
                   >
-                    <span className="text-[12.5px] font-semibold leading-tight text-primary">
-                      {unit.label}
-                    </span>
-                    <span className="tabular-nums text-[10.5px] text-muted mt-0.5">
+                    <span className="block text-xs font-semibold">{unit.label}</span>
+                    <span className={`block text-[10.5px] tabular-nums mt-0.5 ${active ? 'text-blush' : 'text-muted'}`}>
                       {unit.shortArea}
                     </span>
                   </button>
@@ -221,13 +179,13 @@ export default function TourBookingSheet({
           </fieldset>
         )}
 
-        {/* Concise Pre-filled Message Preview */}
-        <div className="rounded-xl bg-subtle border border-hairline p-3.5 space-y-1.5">
-          <p className="text-[10.5px] uppercase tracking-[0.08em] font-semibold text-sage">
-            PRATINJAU PESAN WHATSAPP
+        {/* Message Preview */}
+        <div className="bg-emerald-soft/75 border border-emerald/15 p-4 space-y-1.5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald">
+            Pratinjau Pesan WhatsApp
           </p>
-          <p className="text-[13px] leading-relaxed text-primary tabular-nums">
-            &ldquo;{previewMessage}&rdquo;
+          <p className="text-[13px] leading-relaxed text-secondary tabular-nums">
+            {previewMessage}
           </p>
         </div>
       </div>
