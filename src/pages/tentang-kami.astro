@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/static/Navbar.astro';
 import Footer from '../components/static/Footer.astro';
-import logoWatermelon from '../assets/images/logo-watermelon.webp';
 import {
   aboutPageContent,
   coreValues,
@@ -21,94 +20,84 @@ import {
   <Navbar />
 
   <main>
-    <!-- Modern Rounded Subpage Hero -->
-    <section id="beranda" class="pt-6 sm:pt-10 pb-8 bg-gradient-to-b from-mint-soft/80 to-paper">
-      <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative overflow-hidden rounded-[32px] min-h-[340px] sm:min-h-[410px] flex items-end bg-emerald-dark shadow-[0_20px_52px_rgba(13,59,42,0.16)]">
-          <Image
-            src={daycareImages['banner-philosophy']}
-            alt="Miss pendamping Watermelon Islamic Daycare berinteraksi hangat di taman bersama ananda"
-            width={1200}
-            format="webp"
-            quality={78}
-            loading="eager"
-            fetchpriority="high"
-            class="absolute inset-0 w-full h-full object-cover object-center"
-          />
-          <div
-            aria-hidden="true"
-            class="absolute inset-0 bg-gradient-to-t from-[#0D3B2A]/90 via-[#0D3B2A]/45 to-transparent"
-          />
+    <!-- Full-Bleed Subpage Hero (Under Transparent Header) -->
+    <section
+      id="beranda"
+      class="relative w-full min-h-[58dvh] sm:min-h-[64dvh] flex items-end overflow-hidden bg-emerald-dark"
+    >
+      <Image
+        src={daycareImages['banner-philosophy']}
+        alt="Miss pendamping Watermelon Islamic Daycare berinteraksi hangat di taman bersama ananda"
+        width={1200}
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-gradient-to-t from-[#0E2C21]/90 via-[#0E2C21]/35 to-transparent"
+      />
 
-          <div class="relative z-10 max-w-3xl p-6 sm:p-10 lg:p-12 text-white space-y-4">
-            <div class="inline-flex items-center gap-2.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3.5 py-1.5">
-              <Image
-                src={logoWatermelon}
-                alt="Logo Watermelon Islamic Daycare"
-                width={44}
-                height={44}
-                format="webp"
-                quality={90}
-                loading="eager"
-                class="w-6 h-6 rounded-full object-cover bg-white"
-              />
-              <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-mint">
-                {aboutPageContent.heroEyebrow}
-              </span>
-            </div>
-
-            <h1 class="font-serif text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.16] font-medium">
-              {aboutPageContent.heroTitle}
-            </h1>
-            <p class="text-sm sm:text-[15.5px] leading-relaxed text-white/90 max-w-2xl">
-              {aboutPageContent.heroSubtitle}
-            </p>
-          </div>
-        </div>
+      <div class="relative z-10 w-full max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-12 sm:pb-16 text-white space-y-4">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75">
+          {aboutPageContent.heroEyebrow}
+        </p>
+        <h1 class="font-serif text-[32px] sm:text-[46px] lg:text-[52px] leading-[1.12] font-light max-w-3xl">
+          {aboutPageContent.heroTitle}
+        </h1>
+        <p class="text-[15px] sm:text-[16.5px] leading-relaxed text-white/85 max-w-2xl">
+          {aboutPageContent.heroSubtitle}
+        </p>
       </div>
     </section>
 
-    <!-- Selayang Pandang -->
-    <section class="py-12 sm:py-16 bg-paper">
-      <div data-reveal class="max-w-[860px] mx-auto px-4 sm:px-6 space-y-6">
-        <header class="text-center space-y-3">
-          <span class="modern-eyebrow">HOMMY, FRIENDLY, AND CARE!</span>
-          <h2 class="font-serif text-[26px] sm:text-[34px] font-medium text-primary">
+    <!-- Selayang Pandang (Pure Editorial Whitespace) -->
+    <section class="py-16 sm:py-24 bg-paper">
+      <div data-reveal class="max-w-[780px] mx-auto px-5 sm:px-8 space-y-6">
+        <div class="space-y-3">
+          <span class="editorial-kicker">HOMMY, FRIENDLY, AND CARE!</span>
+          <h2 class="font-serif text-[30px] sm:text-[38px] font-light leading-[1.18] text-primary">
             {aboutPageContent.storyTitle}
           </h2>
-        </header>
+        </div>
 
-        <div class="modern-card p-6 sm:p-10 space-y-4 text-[15.5px] leading-[1.85] text-secondary">
+        <div class="space-y-4 text-[15.5px] leading-[1.88] text-secondary">
           {aboutPageContent.storyParagraphs.map((paragraph) => <p>{paragraph}</p>)}
         </div>
       </div>
     </section>
 
     <!-- Visi & Misi + 4 Nilai Utama -->
-    <section class="py-12 sm:py-16 bg-mint-soft/65 border-y border-emerald/10">
-      <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div data-reveal class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="modern-card p-7 sm:p-9 space-y-3">
-            <span class="modern-eyebrow">ARAH KAMI</span>
-            <h2 class="font-serif text-[25px] sm:text-[28px] font-medium text-primary">
+    <section class="py-16 sm:py-24 bg-cream/65 border-y border-hairline">
+      <div class="max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 space-y-14">
+        <div data-reveal class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+          <div class="space-y-4">
+            <span class="editorial-kicker">ARAH KAMI</span>
+            <h2 class="font-serif text-[28px] sm:text-[34px] font-light text-primary">
               {aboutPageContent.visionTitle}
             </h2>
-            <p class="font-serif italic text-[17.5px] leading-relaxed text-emerald">
+            <p class="font-serif italic text-[19px] sm:text-[21px] leading-relaxed text-emerald">
               “{aboutPageContent.visionText}”
             </p>
           </div>
 
-          <div class="modern-card p-7 sm:p-9 space-y-4">
-            <span class="modern-eyebrow">KOMITMEN HARIAN</span>
-            <h2 class="font-serif text-[25px] sm:text-[28px] font-medium text-primary">
+          <div class="space-y-4">
+            <span class="editorial-kicker">KOMITMEN HARIAN</span>
+            <h2 class="font-serif text-[28px] sm:text-[34px] font-light text-primary">
               {aboutPageContent.missionTitle}
             </h2>
-            <ul class="space-y-3 text-[14.5px] leading-relaxed text-secondary">
+            <ul class="divide-y divide-hairline border-y border-hairline">
               {
                 aboutPageContent.missionPoints.map((point, idx) => (
-                  <li class="flex items-start gap-3">
-                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-mint text-emerald text-xs font-bold tabular-nums shrink-0 mt-0.5">
-                      {idx + 1}
+                  <li class="py-3.5 flex items-start gap-3.5 text-[14.5px] leading-relaxed text-secondary">
+                    <span class="text-[11px] font-semibold tracking-[0.14em] text-emerald tabular-nums pt-0.5 shrink-0">
+                      0{idx + 1}
                     </span>
                     <span>{point}</span>
                   </li>
@@ -118,12 +107,17 @@ import {
           </div>
         </div>
 
-        <div data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-10 border-t border-hairline">
           {
-            coreValues.map((val) => (
-              <div class="modern-card p-6 space-y-2">
-                <p class="font-serif text-[22px] font-medium text-emerald">{val.keyword}</p>
-                <p class="text-xs font-bold uppercase tracking-[0.08em] text-coral">{val.subtitle}</p>
+            coreValues.map((val, idx) => (
+              <div class="space-y-2">
+                <span class="text-[10.5px] font-semibold tracking-[0.16em] text-muted tabular-nums">
+                  0{idx + 1}
+                </span>
+                <p class="font-serif text-[22px] font-light text-emerald">{val.keyword}</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-coral">
+                  {val.subtitle}
+                </p>
                 <p class="text-[14px] leading-relaxed text-secondary">{val.description}</p>
               </div>
             ))
@@ -132,100 +126,97 @@ import {
       </div>
     </section>
 
-    <!-- Pendekatan & Kutipan Bunda Sri -->
-    <section class="py-12 sm:py-16 bg-paper">
-      <div class="max-w-[920px] mx-auto px-4 sm:px-6 space-y-10">
-        <div data-reveal class="space-y-4 text-center max-w-[800px] mx-auto">
-          <span class="modern-eyebrow">FILOSOFI PENDAMPINGAN</span>
-          <h2 class="font-serif text-[26px] sm:text-[34px] font-medium text-primary">
-            {aboutPageContent.approachTitle}
-          </h2>
-          <div class="space-y-4 text-[15.5px] leading-[1.85] text-secondary text-left sm:text-center">
-            {aboutPageContent.approachParagraphs.map((paragraph) => <p>{paragraph}</p>)}
-          </div>
+    <!-- Pendekatan & Full-Width Founder Quote (Bunda Sri) -->
+    <section class="py-16 sm:py-24 bg-paper">
+      <div class="max-w-[820px] mx-auto px-5 sm:px-8 space-y-6 text-center">
+        <span class="editorial-kicker">FILOSOFI PENDAMPINGAN</span>
+        <h2 class="font-serif text-[30px] sm:text-[38px] font-light leading-[1.18] text-primary">
+          {aboutPageContent.approachTitle}
+        </h2>
+        <div class="space-y-4 text-[15.5px] leading-[1.86] text-secondary text-left sm:text-center">
+          {aboutPageContent.approachParagraphs.map((paragraph) => <p>{paragraph}</p>)}
         </div>
-
-        <blockquote
-          data-reveal
-          class="rounded-[32px] bg-emerald text-white p-8 sm:p-11 text-center space-y-4 shadow-[0_18px_46px_rgba(20,83,60,0.16)]"
-        >
-          <span aria-hidden="true" class="font-serif text-[56px] leading-none text-mint/60 block h-8">
-            “
-          </span>
-          <p class="font-serif italic text-[21px] sm:text-[26px] leading-relaxed text-white max-w-2xl mx-auto">
-            {founderNote.quote}
-          </p>
-          <p class="font-serif text-[19px] text-mint font-medium">— {founderNote.authorName}</p>
-          <p class="text-xs tracking-[0.04em] text-white/75">{founderNote.authorRole}</p>
-          {
-            founderNote.founderReelUrl && (
-              <div class="pt-2">
-                <a
-                  href={founderNote.founderReelUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-white/15 hover:bg-coral text-white text-xs font-semibold transition-colors"
-                >
-                  Lihat Pesan Hari Guru · Bunda Sri di IG &nearr;
-                </a>
-              </div>
-            )
-          }
-        </blockquote>
       </div>
     </section>
 
-    <!-- Tim Miss-Miss & Standar Kualifikasi -->
-    <section class="py-12 sm:py-16 bg-mint-soft/65 border-y border-emerald/10">
-      <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <header data-reveal class="text-center max-w-2xl mx-auto space-y-3">
-          <span class="modern-eyebrow">TIM PENDAMPING ANANDA</span>
-          <h2 class="font-serif text-[26px] sm:text-[34px] font-medium text-primary">
+    <section class="bg-emerald-dark text-white py-16 sm:py-24">
+      <blockquote
+        data-reveal
+        class="max-w-[880px] mx-auto px-5 sm:px-8 text-center space-y-5"
+      >
+        <p class="font-serif italic text-[24px] sm:text-[32px] font-light leading-[1.38] text-white">
+          “{founderNote.quote}”
+        </p>
+        <p class="font-serif text-[20px] font-normal text-white/95">— {founderNote.authorName}</p>
+        <p class="text-xs tracking-[0.06em] text-white/70">{founderNote.authorRole}</p>
+        {
+          founderNote.founderReelUrl && (
+            <div class="pt-2">
+              <a
+                href={founderNote.founderReelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-ghost-hero"
+              >
+                Lihat Pesan Hari Guru · Bunda Sri di IG &nearr;
+              </a>
+            </div>
+          )
+        }
+      </blockquote>
+    </section>
+
+    <!-- Tim Miss-Miss (Large Editorial Portraits) -->
+    <section class="py-16 sm:py-24 bg-paper">
+      <div class="max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
+        <header data-reveal class="max-w-2xl space-y-3">
+          <span class="editorial-kicker">TIM PENDAMPING ANANDA</span>
+          <h2 class="font-serif text-[30px] sm:text-[38px] font-light text-primary">
             {aboutPageContent.teamTitle}
           </h2>
           <p class="text-[15px] leading-relaxed text-secondary">{aboutPageContent.teamIntro}</p>
         </header>
 
-        <div data-reveal class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div data-reveal class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
           {
             aboutPageContent.teamProfiles.map((member) => (
-              <article class="modern-card overflow-hidden grid grid-cols-1 sm:grid-cols-[200px_1fr]">
-                <div class="aspect-square sm:aspect-auto h-full bg-mint-soft">
+              <article class="space-y-5">
+                <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-cream">
                   <Image
                     src={daycareImages[member.imageKey]}
                     alt={member.imageAlt}
-                    width={480}
+                    width={640}
                     format="webp"
                     quality={80}
                     loading="lazy"
                     class="w-full h-full object-cover object-[50%_18%]"
                   />
                 </div>
-                <div class="p-6 flex flex-col justify-center space-y-2.5">
-                  <span class="inline-block w-fit rounded-full bg-mint text-emerald px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.1em]">
+                <div class="space-y-2">
+                  <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-emerald">
                     {member.badge}
-                  </span>
-                  <h3 class="font-serif text-[21px] font-medium text-primary leading-snug">
+                  </p>
+                  <h3 class="font-serif text-[24px] font-light text-primary leading-snug">
                     {member.name}
                   </h3>
-                  <p class="text-xs font-bold text-coral">{member.role}</p>
-                  <p class="text-[14px] leading-relaxed text-secondary">{member.summary}</p>
+                  <p class="text-xs font-semibold text-coral">{member.role}</p>
+                  <p class="text-[14.5px] leading-relaxed text-secondary">{member.summary}</p>
                 </div>
               </article>
             ))
           }
         </div>
 
-        <div data-reveal class="modern-card p-6 sm:p-8 space-y-4">
-          <h3 class="font-serif text-[22px] font-medium text-primary">
+        <div data-reveal class="pt-10 border-t border-hairline space-y-5">
+          <h3 class="font-serif text-[24px] font-light text-primary">
             {aboutPageContent.teamChecksTitle}
           </h3>
-          <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 text-[14.5px] leading-relaxed text-secondary">
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-5 text-[14.5px] leading-relaxed text-secondary">
             {
               aboutPageContent.teamChecks.map((check, idx) => (
                 <li class="flex items-start gap-3">
-                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-mint text-emerald text-xs font-bold tabular-nums shrink-0 mt-0.5">
-                    {idx + 1}
+                  <span class="text-[11px] font-semibold tracking-[0.14em] text-emerald tabular-nums pt-0.5 shrink-0">
+                    0{idx + 1}
                   </span>
                   <span>{check}</span>
                 </li>
@@ -237,29 +228,27 @@ import {
     </section>
 
     <!-- Binaan Resmi & CTA -->
-    <section class="py-12 sm:py-16 bg-paper">
-      <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section class="py-16 sm:py-20 bg-cream/65 border-t border-hairline">
+      <div class="max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
         <div data-reveal class="space-y-6">
-          <p class="text-center text-xs font-bold uppercase tracking-[0.16em] text-muted">
-            BINAAN RESMI &amp; KEMITRAAN KESEHATAN ANAK
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <p class="editorial-kicker">BINAAN RESMI &amp; KEMITRAAN KESEHATAN ANAK</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline border-y border-hairline">
             {
               officialRecognitions.map((badge) => (
-                <div class="modern-card modern-card-hover p-5 text-center flex flex-col justify-between space-y-3">
-                  <div class="space-y-1.5">
-                    <span class="inline-flex items-center rounded-full bg-mint-soft text-emerald px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.1em]">
+                <div class="py-6 sm:px-6 first:sm:pl-0 last:sm:pr-0 flex flex-col justify-between space-y-2.5">
+                  <div class="space-y-1">
+                    <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-emerald">
                       {badge.title}
-                    </span>
-                    <p class="text-xs font-semibold text-coral pt-0.5">{badge.institution}</p>
-                    <p class="text-xs leading-relaxed text-secondary">{badge.description}</p>
+                    </p>
+                    <p class="text-xs font-medium text-coral">{badge.institution}</p>
+                    <p class="text-[13px] leading-relaxed text-secondary">{badge.description}</p>
                   </div>
                   {badge.reelUrl && (
                     <a
                       href={badge.reelUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center justify-center min-h-10 text-xs font-bold text-emerald hover:text-coral transition-colors"
+                      class="inline-flex items-center min-h-10 text-xs font-semibold text-emerald hover:text-coral transition-colors"
                     >
                       {badge.reelLabel ?? 'Lihat Dokumentasi IG'} &nearr;
                     </a>
@@ -270,7 +259,7 @@ import {
           </div>
         </div>
 
-        <div data-reveal class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
+        <div data-reveal class="flex flex-wrap items-center justify-center gap-3.5">
           <a href="/program" class="btn-emerald">
             Lihat Ruang &amp; Kelas
           </a>

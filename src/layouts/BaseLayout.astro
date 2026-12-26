@@ -31,7 +31,7 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#14533C" />
+    <meta name="theme-color" content="#0E2C21" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
@@ -52,13 +52,12 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
     <JsonLd />
 
     <script is:inline>
-      // Progressive scroll-reveal arming without blocking first paint
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('js-reveal');
       }
     </script>
   </head>
-  <body class="bg-paper text-primary antialiased selection:bg-coral-soft selection:text-emerald">
+  <body class="bg-paper text-primary antialiased selection:bg-emerald/15 selection:text-emerald">
     <slot />
 
     <FloatingConsultPill client:idle />
@@ -105,8 +104,20 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
         openTourSheet(parsedAge, parsedSlot);
       });
 
-      // Lightweight smooth scroll-reveal observer
       const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+      const revealUpToViewport = () => {
+        const thresholdY = window.innerHeight + 120;
+        for (const el of revealEls) {
+          if (el.getAttribute('data-reveal') === 'visible') continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= thresholdY) {
+            el.setAttribute('data-reveal', 'visible');
+          }
+        }
+      };
+
+      revealUpToViewport();
+
       if (revealEls.length > 0 && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
           (entries) => {
@@ -117,12 +128,17 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
               }
             }
           },
-          { rootMargin: '0px 0px -40px 0px', threshold: 0.08 }
+          { rootMargin: '120px 0px 120px 0px', threshold: 0 }
         );
 
         for (const el of revealEls) {
-          observer.observe(el);
+          if (el.getAttribute('data-reveal') !== 'visible') {
+            observer.observe(el);
+          }
         }
+
+        window.addEventListener('scroll', revealUpToViewport, { passive: true });
+        window.addEventListener('hashchange', revealUpToViewport);
       } else {
         for (const el of revealEls) {
           el.setAttribute('data-reveal', 'visible');

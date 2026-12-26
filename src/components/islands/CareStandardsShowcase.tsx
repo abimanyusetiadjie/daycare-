@@ -1,12 +1,5 @@
 import { useStore } from '@nanostores/react';
-import {
-  ArrowRight,
-  CheckCircle2,
-  HeartHandshake,
-  Milk,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import type { CareStandardItem, SopId } from '../../data/types';
 import { activeSopStore, closeSopSheet, openSopSheet, openTourSheet } from '../../stores/uiStore';
 import type { OptimizedImageAsset } from '../../utils/images';
@@ -17,19 +10,6 @@ export interface CareStandardsShowcaseProps {
   images: Record<string, OptimizedImageAsset>;
 }
 
-function StandardIcon({ name }: { name: CareStandardItem['iconName'] }) {
-  switch (name) {
-    case 'milk':
-      return <Milk className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />;
-    case 'shield-check':
-      return <ShieldCheck className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />;
-    case 'heart-handshake':
-      return <HeartHandshake className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />;
-    case 'sparkles':
-      return <Sparkles className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />;
-  }
-}
-
 export default function CareStandardsShowcase({ items, images }: CareStandardsShowcaseProps) {
   const activeSopId = useStore(activeSopStore);
   const activeItem = items.find((item) => item.id === activeSopId) ?? null;
@@ -38,98 +18,86 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
 
   return (
     <>
-      {/* Modern 2x2 Elevated Rounded-3xl Bento Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      {/* Mobile: Edge-to-Edge Full-Image Swipe Lookbook | Desktop: Large 2x2 Architectural Gallery */}
+      <div className="-mx-5 px-5 sm:mx-0 sm:px-0 flex md:grid md:grid-cols-2 gap-4 md:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0">
         {items.map((item, idx) => {
           const img = images[item.imageKey];
-          const isPortrait = item.imageKey === 'tim-pengasuh-1' || item.imageKey === 'tim-pengasuh-2';
+          const isPortrait =
+            item.imageKey === 'tim-pengasuh-1' || item.imageKey === 'tim-pengasuh-2';
 
           return (
-            <article
+            <button
               key={item.id}
-              className="modern-card modern-card-hover group overflow-hidden flex flex-col"
+              type="button"
+              onClick={() => handleOpen(item.id)}
+              aria-haspopup="dialog"
+              className="group relative shrink-0 w-[85vw] max-w-[360px] md:w-auto md:max-w-none snap-center text-left overflow-hidden rounded-2xl bg-emerald-dark aspect-[4/5] md:aspect-[4/3] cursor-pointer focus-visible:outline-offset-2"
             >
-              {/* Rounded Photo Header with Floating Frosted Category Pill */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-mint-soft">
-                {img && (
-                  <img
-                    src={img.src}
-                    alt={item.imageAlt}
-                    width={img.width}
-                    height={img.height}
-                    loading="lazy"
-                    decoding="async"
-                    className={`w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04] ${
-                      isPortrait ? 'object-[50%_18%]' : 'object-center'
-                    }`}
-                  />
-                )}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0D3B2A]/40 via-transparent to-transparent"
+              {img && (
+                <img
+                  src={img.src}
+                  alt={item.imageAlt}
+                  width={img.width}
+                  height={img.height}
+                  loading="lazy"
+                  decoding="async"
+                  className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
+                    isPortrait ? 'object-[50%_18%]' : 'object-center'
+                  }`}
                 />
+              )}
 
-                <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/92 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-emerald shadow-sm">
-                  <span className="text-coral">
-                    <StandardIcon name={item.iconName} />
-                  </span>
-                  <span>{item.editorialTag}</span>
-                </span>
+              {/* Quiet Editorial Bottom Scrim Only — Photo Breathes Completely Above */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#0E2C21]/92 via-[#0E2C21]/28 to-transparent"
+              />
 
-                <span className="absolute top-4 right-4 inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#0D3B2A]/70 backdrop-blur-md text-[11px] font-bold text-white tabular-nums">
-                  0{idx + 1}
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white space-y-2.5">
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white/75 tabular-nums">
+                  0{idx + 1} · {item.editorialTag}
+                </p>
+                <h3 className="font-serif text-[23px] sm:text-[27px] font-light leading-[1.2] text-white">
+                  {item.title}
+                </h3>
+                <p className="text-[13.5px] sm:text-[14.5px] leading-relaxed text-white/85 max-w-md">
+                  {item.cardSummary}
+                </p>
+                <span className="inline-flex items-center gap-2 pt-2 text-xs font-semibold tracking-[0.04em] text-white border-b border-white/45 group-hover:border-white pb-0.5 transition-colors">
+                  <span>Baca SOP &amp; Rincian</span>
+                  <ArrowRight
+                    className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
-
-              {/* Card Body */}
-              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between space-y-5">
-                <div className="space-y-2.5">
-                  <h3 className="font-serif text-[21px] sm:text-[23px] font-medium leading-snug text-primary group-hover:text-emerald transition-colors">
-                    {item.title}
-                  </h3>
-                  <p className="text-[14.5px] leading-relaxed text-secondary">{item.cardSummary}</p>
-                </div>
-
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => handleOpen(item.id)}
-                    aria-haspopup="dialog"
-                    className="inline-flex items-center gap-2 min-h-11 px-4 rounded-full bg-mint-soft hover:bg-emerald text-emerald hover:text-white text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    <span>Lihat SOP &amp; Contoh Menu</span>
-                    <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
-            </article>
+            </button>
           );
         })}
       </div>
 
-      {/* Modern Rounded Action Strip */}
-      <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
-        <a href="/program" className="btn-emerald">
-          <span>Lihat Semua Program &amp; Jadwal</span>
-          <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-        </a>
+      {/* Subtle Mobile Swipe Cue */}
+      <p className="md:hidden text-center text-[11px] font-medium tracking-[0.12em] uppercase text-muted mt-3">
+        Geser untuk melihat 4 pilar &rarr;
+      </p>
+
+      {/* Quiet Editorial Action Row */}
+      <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-3.5">
         <button
           type="button"
           onClick={() => openTourSheet(undefined, 'weekday-morning')}
-          className="btn-coral"
+          className="btn-emerald"
         >
-          Jadwalkan Kunjungan Lokasi
+          <span>Jadwalkan Kunjungan Lokasi</span>
+          <ArrowRight className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
         </button>
-        <button
-          type="button"
-          onClick={() => openTourSheet(undefined, 'ask-fee-only')}
-          className="btn-soft"
-        >
-          Tanya Kuota &amp; Biaya
-        </button>
+        <a href="/program" className="btn-soft">
+          Lihat Program &amp; Jadwal
+        </a>
       </div>
 
-      {/* Smooth Modern SOP Drawer */}
+      {/* Clean iOS-Native Feeling SOP Drawer */}
       <ResponsiveSheet
         isOpen={activeItem !== null}
         onClose={closeSopSheet}
@@ -139,7 +107,7 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
           activeItem ? (
             <div className="space-y-2.5">
               <p className="text-xs leading-relaxed text-secondary">
-                Ingin melihat langsung ruangan &amp; berdiskusi bersama Miss di Graha Raya?
+                Ingin melihat langsung fasilitas &amp; berdiskusi bersama Miss di Graha Raya?
               </p>
               <button
                 type="button"
@@ -147,7 +115,7 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
                 className="btn-coral w-full"
               >
                 <span>Jadwalkan Kunjungan Lokasi</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                <ArrowRight className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
               </button>
             </div>
           ) : undefined
@@ -155,15 +123,14 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
       >
         {activeItem && (
           <div className="space-y-5">
-            <p className="text-[15px] leading-relaxed text-secondary">{activeItem.sheetIntro}</p>
+            <p className="text-[14.5px] leading-relaxed text-secondary">{activeItem.sheetIntro}</p>
 
-            <div className="space-y-3">
+            <div className="divide-y divide-hairline border-y border-hairline">
               {activeItem.sopHighlights.map((highlight) => (
-                <div
-                  key={highlight.label}
-                  className="rounded-2xl bg-paper border border-hairline p-4 space-y-1.5"
-                >
-                  <h4 className="text-sm font-semibold text-emerald">{highlight.label}</h4>
+                <div key={highlight.label} className="py-4 space-y-1">
+                  <h4 className="font-sans text-sm font-semibold text-emerald">
+                    {highlight.label}
+                  </h4>
                   <p className="text-[13.5px] leading-relaxed text-secondary tabular-nums">
                     {highlight.detail}
                   </p>
@@ -172,8 +139,8 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
             </div>
 
             {activeItem.sampleBox && (
-              <div className="rounded-2xl bg-mint-soft border border-emerald/15 p-4 space-y-3">
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald">
+              <div className="rounded-2xl bg-cream/85 border border-hairline p-5 space-y-3">
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-emerald">
                   {activeItem.sampleBox.title}
                 </p>
                 <ul className="space-y-2.5">

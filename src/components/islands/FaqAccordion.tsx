@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import type { FaqItem } from '../../data/types';
 
 export interface FaqAccordionProps {
@@ -14,21 +14,14 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
   };
 
   return (
-    <div className="space-y-3">
+    <div className="divide-y divide-hairline border-y border-hairline">
       {items.map((item, index) => {
         const isOpen = openId === item.id;
         const panelId = `faq-panel-${item.id}`;
         const triggerId = `faq-trigger-${item.id}`;
 
         return (
-          <div
-            key={item.id}
-            className={`rounded-2xl border bg-white transition-all ${
-              isOpen
-                ? 'border-emerald/35 shadow-[0_8px_28px_rgba(20,83,60,0.08)]'
-                : 'border-hairline shadow-xs hover:border-emerald/25'
-            }`}
-          >
+          <div key={item.id}>
             <h3 className="font-sans">
               <button
                 id={triggerId}
@@ -36,32 +29,22 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleItem(item.id)}
-                className="w-full min-h-[60px] px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left cursor-pointer"
+                className="w-full min-h-[64px] py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
               >
-                <span className="flex items-start gap-3.5">
-                  <span
-                    className={`inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold tabular-nums shrink-0 mt-0.5 transition-colors ${
-                      isOpen ? 'bg-emerald text-white' : 'bg-mint-soft text-emerald'
-                    }`}
-                  >
+                <span className="flex items-baseline gap-4">
+                  <span className="text-[11px] font-semibold tracking-[0.14em] text-muted tabular-nums shrink-0">
                     0{index + 1}
                   </span>
-                  <span className="text-[14.5px] sm:text-[15.5px] font-semibold leading-snug text-primary pt-0.5">
+                  <span className="font-serif text-[18px] sm:text-[20px] font-normal leading-snug text-primary group-hover:text-emerald transition-colors">
                     {item.question}
                   </span>
                 </span>
-                <span
-                  className={`inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 transition-colors ${
-                    isOpen ? 'bg-coral-soft text-coral' : 'bg-paper text-secondary'
-                  }`}
-                >
-                  <ChevronDown
-                    className={`w-4 h-4 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                    strokeWidth={2}
-                    aria-hidden="true"
-                  />
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-hairline text-emerald shrink-0 transition-colors group-hover:border-emerald">
+                  {isOpen ? (
+                    <Minus className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  ) : (
+                    <Plus className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
+                  )}
                 </span>
               </button>
             </h3>
@@ -71,9 +54,9 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
               role="region"
               aria-labelledby={triggerId}
               hidden={!isOpen}
-              className="px-5 sm:px-6 pb-5 pt-0.5"
+              className="pb-6 pl-8 sm:pl-9 pr-4"
             >
-              <p className="pl-10 text-[14.5px] leading-relaxed text-secondary tabular-nums">
+              <p className="text-[14.5px] leading-[1.8] text-secondary tabular-nums max-w-2xl">
                 {item.answer}
               </p>
             </div>

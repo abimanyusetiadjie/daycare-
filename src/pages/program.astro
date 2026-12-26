@@ -19,7 +19,7 @@ import { optimizeImagesForKeys } from '../utils/images';
 
 const programImgMap = await optimizeImagesForKeys(
   agePrograms.map((p) => p.imageKey),
-  { maxWidth: 680, quality: 78 }
+  { maxWidth: 720, quality: 80 }
 );
 
 const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
@@ -32,50 +32,53 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
   <Navbar />
 
   <main>
-    <!-- Modern Rounded Subpage Hero -->
-    <section id="beranda" class="pt-6 sm:pt-10 pb-8 bg-gradient-to-b from-mint-soft/80 to-paper">
-      <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative overflow-hidden rounded-[32px] min-h-[320px] sm:min-h-[390px] flex items-end bg-emerald-dark shadow-[0_20px_52px_rgba(13,59,42,0.16)]">
-          <Image
-            src={daycareImages['hero-slide-2']}
-            alt="Aktivitas belajar sambil bermain, kolase kreatif, dan cerita di kelas Watermelon Islamic Daycare"
-            width={1200}
-            format="webp"
-            quality={78}
-            loading="eager"
-            fetchpriority="high"
-            class="absolute inset-0 w-full h-full object-cover object-center"
-          />
-          <div
-            aria-hidden="true"
-            class="absolute inset-0 bg-gradient-to-t from-[#0D3B2A]/90 via-[#0D3B2A]/45 to-transparent"
-          />
+    <!-- Full-Bleed Subpage Hero (Under Transparent Header) -->
+    <section
+      id="beranda"
+      class="relative w-full min-h-[58dvh] sm:min-h-[64dvh] flex items-end overflow-hidden bg-emerald-dark"
+    >
+      <Image
+        src={daycareImages['hero-slide-2']}
+        alt="Aktivitas belajar sambil bermain, kolase kreatif, dan cerita di kelas Watermelon Islamic Daycare"
+        width={1200}
+        format="webp"
+        quality={80}
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/45 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        class="absolute inset-0 bg-gradient-to-t from-[#0E2C21]/90 via-[#0E2C21]/35 to-transparent"
+      />
 
-          <div class="relative z-10 max-w-3xl p-6 sm:p-10 lg:p-12 text-white space-y-3.5">
-            <span class="inline-flex items-center rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-mint tabular-nums">
-              RUANG &amp; PROGRAM · USIA 3 BULAN – 6 TAHUN
-            </span>
-            <h1 class="font-serif text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.16] font-medium">
-              Pendampingan terukur di setiap tahap tumbuh kembang ananda.
-            </h1>
-            <p class="text-sm sm:text-[15.5px] leading-relaxed text-white/90 max-w-2xl">
-              Terpisah antara Unit Bayi WMD-1, Toddler, dan Preschool — dilengkapi jadwal harian spesifik usia serta 6 aktivitas pengayaan Islami &amp; Montessori.
-            </p>
-          </div>
-        </div>
+      <div class="relative z-10 w-full max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-12 sm:pb-16 text-white space-y-4">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75 tabular-nums">
+          RUANG &amp; PROGRAM · USIA 3 BULAN – 6 TAHUN
+        </p>
+        <h1 class="font-serif text-[32px] sm:text-[46px] lg:text-[52px] leading-[1.12] font-light max-w-3xl">
+          Pendampingan terukur di setiap tahap tumbuh kembang ananda.
+        </h1>
+        <p class="text-[15px] sm:text-[16.5px] leading-relaxed text-white/85 max-w-2xl">
+          Terpisah antara Unit Bayi WMD-1, Toddler, dan Preschool — lengkap dengan jadwal harian spesifik usia serta 6 pengayaan Islami &amp; Montessori.
+        </p>
       </div>
     </section>
 
-    <!-- Full 3 Rooms + Interactive Age-Specific Daily Schedule Explorer -->
-    <section class="py-12 sm:py-16 bg-paper">
-      <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <header data-reveal class="text-center max-w-2xl mx-auto space-y-3">
-          <span class="modern-eyebrow">PILIH KELAS SESUAI USIA ANANDA</span>
-          <h2 class="font-serif text-[26px] sm:text-[34px] font-medium text-primary">
+    <!-- Full 3 Rooms + Age-Specific Daily Rhythm -->
+    <section class="py-16 sm:py-24 bg-paper">
+      <div class="max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
+        <header data-reveal class="max-w-2xl space-y-3">
+          <span class="editorial-kicker">PILIH KELAS SESUAI USIA ANANDA</span>
+          <h2 class="font-serif text-[30px] sm:text-[38px] font-light text-primary">
             Unit Bayi WMD-1, Toddler &amp; Preschool
           </h2>
           <p class="text-[15px] leading-relaxed text-secondary">
-            Bandingkan fokus stimulasi tiap kelas lalu jelajahi alur ritme harian dari pagi hingga pulang di bagian bawah kartu.
+            Bandingkan fokus stimulasi tiap ruang lalu jelajahi gambaran ritme harian dari pagi hingga sore.
           </p>
         </header>
 
@@ -85,36 +88,36 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
       </div>
     </section>
 
-    <!-- 6 Program Pengayaan & Pembiasaan Islami (Linked directly to real IG Reels!) -->
-    <section class="py-12 sm:py-16 bg-mint-soft/65 border-y border-emerald/10">
-      <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <header data-reveal class="text-center max-w-2xl mx-auto space-y-3">
-          <span class="modern-eyebrow">BELAJAR SAMBIL BERMAIN TANPA PAKSAAN</span>
-          <h2 class="font-serif text-[26px] sm:text-[34px] font-medium text-primary">
+    <!-- 6 Program Pengayaan & Pembiasaan Islami -->
+    <section class="py-16 sm:py-24 bg-cream/65 border-y border-hairline">
+      <div class="max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
+        <header data-reveal class="max-w-2xl space-y-3">
+          <span class="editorial-kicker">BELAJAR SAMBIL BERMAIN TANPA PAKSAAN</span>
+          <h2 class="font-serif text-[30px] sm:text-[38px] font-light text-primary">
             6 Program Pengayaan &amp;{' '}
-            <em class="italic font-normal text-coral">Pembiasaan Islami</em>
+            <em class="italic font-normal text-emerald">Pembiasaan Islami</em>
           </h2>
         </header>
 
-        <div data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div data-reveal class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 border-t border-hairline pt-8">
           {
             enrichmentActivities.map((activity, idx) => (
-              <div class="modern-card modern-card-hover p-6 flex flex-col justify-between space-y-4">
-                <div class="space-y-2.5">
-                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-mint text-emerald text-xs font-bold tabular-nums">
+              <div class="pb-6 border-b border-hairline flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                  <span class="text-[11px] font-semibold tracking-[0.16em] text-muted tabular-nums">
                     0{idx + 1}
                   </span>
-                  <h3 class="font-serif text-[20px] font-medium text-primary leading-snug">
+                  <h3 class="font-serif text-[22px] font-light text-primary leading-snug">
                     {activity.title}
                   </h3>
-                  <p class="text-[14px] leading-relaxed text-secondary">{activity.description}</p>
+                  <p class="text-[14.5px] leading-relaxed text-secondary">{activity.description}</p>
                 </div>
                 {activity.reelUrl && (
                   <a
                     href={activity.reelUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center min-h-11 text-xs font-bold text-coral hover:text-emerald transition-colors"
+                    class="inline-flex items-center min-h-10 text-xs font-semibold text-coral hover:text-emerald transition-colors"
                   >
                     ▶ {activity.reelLabel ?? 'Tonton Dokumentasi Reels'} &nearr;
                   </a>
@@ -126,16 +129,16 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
       </div>
     </section>
 
-    <!-- Nutrisi & Protokol ASIP + Inline Consultation Form -->
-    <section class="py-12 sm:py-16 bg-paper">
-      <div class="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-start">
+    <!-- Nutrisi & Protokol ASIP + Book a Visit Form -->
+    <section class="py-16 sm:py-24 bg-paper">
+      <div class="max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
           {
             nutritionStandard && (
-              <div data-reveal class="space-y-6">
+              <div data-reveal class="space-y-7">
                 <div class="space-y-3">
-                  <span class="modern-eyebrow">NUTRISI HARIAN &amp; UNIT BAYI WMD-1</span>
-                  <h2 class="font-serif text-[26px] sm:text-[32px] font-medium leading-tight text-primary">
+                  <span class="editorial-kicker">NUTRISI HARIAN &amp; UNIT BAYI WMD-1</span>
+                  <h2 class="font-serif text-[28px] sm:text-[36px] font-light leading-tight text-primary">
                     {nutritionStandard.sheetTitle}
                   </h2>
                   <p class="text-[15px] leading-relaxed text-secondary">
@@ -143,10 +146,10 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
                   </p>
                 </div>
 
-                <div class="space-y-3">
+                <div class="divide-y divide-hairline border-y border-hairline">
                   {nutritionStandard.sopHighlights.map((item) => (
-                    <div class="modern-card p-5 space-y-1.5">
-                      <h3 class="font-sans text-sm font-bold text-emerald">{item.label}</h3>
+                    <div class="py-4 space-y-1">
+                      <h3 class="font-sans text-sm font-semibold text-emerald">{item.label}</h3>
                       <p class="text-[13.5px] leading-relaxed text-secondary tabular-nums">
                         {item.detail}
                       </p>
@@ -155,8 +158,8 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
                 </div>
 
                 {nutritionStandard.sampleBox && (
-                  <div class="rounded-3xl bg-mint-soft border border-emerald/15 p-6 space-y-3">
-                    <p class="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald">
+                  <div class="rounded-2xl bg-cream/85 border border-hairline p-6 space-y-3">
+                    <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-emerald">
                       {nutritionStandard.sampleBox.title}
                     </p>
                     <ul class="space-y-2 text-[13.5px] leading-relaxed text-primary">

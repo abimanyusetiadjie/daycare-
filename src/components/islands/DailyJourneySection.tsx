@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, ClipboardCheck, Heart, Sparkles } from 'lucide-react';
+import { Check, ClipboardCheck, Heart } from 'lucide-react';
 import type { DailyReportPreview, DailyTimelineStep } from '../../data/types';
 import type { OptimizedImageAsset } from '../../utils/images';
 
@@ -19,12 +19,12 @@ export default function DailyJourneySection({
   const activeImg = images[activeStep.imageKey];
 
   return (
-    <div className="space-y-7">
-      {/* Sleek Rounded Pill Timeline Tabs */}
+    <div className="space-y-9">
+      {/* Clean N Family Club Hairline Underline Time Tabs */}
       <div
         role="tablist"
         aria-label="Tahapan rutinitas harian"
-        className="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1"
+        className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar border-b border-hairline"
       >
         {steps.map((step, index) => {
           const isActive = step.id === activeStep.id;
@@ -35,31 +35,33 @@ export default function DailyJourneySection({
               role="tab"
               aria-selected={isActive}
               onClick={() => setActiveId(step.id)}
-              className={`shrink-0 min-h-12 px-5 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
+              className={`shrink-0 min-h-12 pb-3.5 text-left border-b-2 transition-colors cursor-pointer ${
                 isActive
-                  ? 'bg-emerald text-white border-emerald shadow-[0_8px_22px_rgba(20,83,60,0.22)]'
-                  : 'bg-white text-primary border-hairline hover:border-emerald/40 hover:bg-mint-soft/50'
+                  ? 'border-emerald text-primary'
+                  : 'border-transparent text-muted hover:text-primary'
               }`}
             >
-              <span
-                className={`block text-[10.5px] font-bold uppercase tracking-[0.1em] tabular-nums ${
-                  isActive ? 'text-mint' : 'text-coral'
-                }`}
-              >
+              <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] tabular-nums">
                 0{index + 1} · {step.timeLabel}
               </span>
-              <span className="block text-sm font-semibold mt-0.5">{step.shortTitle}</span>
+              <span
+                className={`block font-serif text-[17px] mt-0.5 ${
+                  isActive ? 'text-emerald font-medium' : 'text-secondary font-normal'
+                }`}
+              >
+                {step.shortTitle}
+              </span>
             </button>
           );
         })}
       </div>
 
-      {/* 2-Column Split: Left = Dynamic Story Card (56%), Right = Modern Parent App UI Preview (44%) */}
-      <div className="grid grid-cols-1 lg:grid-cols-[56%_1fr] gap-7 items-stretch">
-        {/* Left: Active Story Moment */}
-        <article className="modern-card overflow-hidden flex flex-col">
+      {/* Photo-First Editorial Story (58%) + Serene Parent Report Card (42%) */}
+      <div className="grid grid-cols-1 lg:grid-cols-[58%_1fr] gap-8 lg:gap-12 items-start">
+        {/* Left: Large Borderless Full-Bleed-Style Photo + Quiet Narrative Directly Below */}
+        <article className="space-y-6">
           {activeImg && (
-            <div className="relative aspect-[16/10] w-full overflow-hidden bg-cream">
+            <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl bg-cream">
               <img
                 src={activeImg.src}
                 alt={activeStep.imageAlt}
@@ -69,68 +71,58 @@ export default function DailyJourneySection({
                 decoding="async"
                 className="w-full h-full object-cover"
               />
-              <span className="absolute top-4 left-4 rounded-full bg-white/92 backdrop-blur-md text-emerald px-4 py-1.5 text-xs font-bold tabular-nums shadow-sm">
+              <span className="absolute bottom-4 left-4 rounded-full bg-[#0E2C21]/78 backdrop-blur-md text-white px-4 py-1.5 text-[11px] font-medium tracking-[0.08em] tabular-nums">
                 {activeStep.timeLabel} WIB
               </span>
             </div>
           )}
 
-          <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between space-y-5">
-            <div className="space-y-3">
-              <h3 className="font-serif text-[23px] sm:text-[26px] font-medium leading-[1.25] text-primary">
-                {activeStep.headline}
-              </h3>
-              <p className="text-[15px] leading-relaxed text-secondary">{activeStep.narrative}</p>
-            </div>
+          <div className="space-y-4">
+            <h3 className="font-serif text-[25px] sm:text-[30px] font-light leading-[1.22] text-primary">
+              {activeStep.headline}
+            </h3>
+            <p className="text-[15px] leading-[1.78] text-secondary">{activeStep.narrative}</p>
 
-            <div className="rounded-2xl bg-mint-soft/75 border border-emerald/10 p-4 sm:p-5 space-y-2.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-emerald">
-                Yang Terpantau di Momen Ini
-              </p>
-              <ul className="space-y-2">
-                {activeStep.practicalPoints.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-2.5 text-[14px] leading-relaxed text-primary"
-                  >
-                    <CheckCircle2
-                      className="w-4 h-4 shrink-0 mt-0.5 text-emerald"
-                      strokeWidth={2}
-                      aria-hidden="true"
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="pt-3 border-t border-hairline space-y-2.5">
+              {activeStep.practicalPoints.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-3 text-[14px] leading-relaxed text-primary"
+                >
+                  <Check
+                    className="w-4 h-4 shrink-0 mt-1 text-emerald"
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </article>
 
-        {/* Right: Modern Parent-Portal App Mockup Card ("Laporan Harian Digital") */}
+        {/* Right: Quiet Luxury Parent-Portal Report Preview */}
         <aside
           aria-label="Ilustrasi Laporan Harian Digital Orang Tua"
-          className="rounded-[28px] bg-white border border-emerald/15 shadow-[0_18px_48px_rgba(20,83,60,0.09)] overflow-hidden flex flex-col justify-between"
+          className="rounded-2xl bg-white border border-hairline shadow-[var(--shadow-card)] overflow-hidden"
         >
-          {/* App-Style Deep Emerald Top Header */}
-          <div className="bg-emerald text-white px-6 py-5 space-y-3">
+          <div className="bg-emerald-dark text-white px-6 py-5 space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-mint">
-                <ClipboardCheck className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+              <p className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/75">
+                <ClipboardCheck className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden="true" />
                 <span>{reportPreview.dateLabel}</span>
               </p>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-white">
-                <Sparkles className="w-3 h-3 text-amber" strokeWidth={2} aria-hidden="true" />
-                <span>{reportPreview.moodLabel}</span>
+              <span className="text-[11px] font-medium text-white/85">
+                {reportPreview.moodLabel}
               </span>
             </div>
-            <h3 className="font-serif text-[20px] font-medium leading-snug text-white tabular-nums">
+            <h3 className="font-serif text-[21px] font-light leading-snug text-white tabular-nums">
               {reportPreview.childLabel}
             </h3>
           </div>
 
-          {/* App Timeline Body */}
-          <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
-            <ol className="relative pl-5 space-y-3.5 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-[2px] before:rounded-full before:bg-mint">
+          <div className="p-6 space-y-5">
+            <ol className="relative pl-5 space-y-4 before:content-[''] before:absolute before:left-[5px] before:top-2 before:bottom-2 before:w-px before:bg-hairline">
               {reportPreview.entries.map((entry) => (
                 <li
                   key={`${entry.time}-${entry.activity}`}
@@ -138,35 +130,34 @@ export default function DailyJourneySection({
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute -left-5 top-1.5 w-3 h-3 rounded-full bg-emerald ring-4 ring-mint-soft"
+                    className="absolute -left-5 top-1.5 w-2.5 h-2.5 rounded-full bg-emerald ring-4 ring-paper"
                   />
                   <div className="min-w-0">
-                    <span className="text-xs font-bold text-coral tabular-nums">
+                    <span className="text-[11.5px] font-semibold text-coral tabular-nums">
                       {entry.time} WIB
                     </span>
                     <p className="text-[13.5px] leading-snug text-primary mt-0.5">
                       {entry.activity}
                     </p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-mint-soft border border-emerald/15 px-3 py-1 text-[11px] font-bold text-emerald tabular-nums">
+                  <span className="shrink-0 rounded-full bg-cream px-3 py-1 text-[11px] font-medium text-emerald tabular-nums">
                     {entry.statusTag}
                   </span>
                 </li>
               ))}
             </ol>
 
-            {/* Warm Miss Note Bubble */}
-            <div className="rounded-2xl bg-coral-soft/65 border border-coral/15 p-4 space-y-2">
-              <p className="font-serif italic text-[14px] leading-relaxed text-primary">
+            <div className="rounded-xl bg-paper border border-hairline p-4 space-y-2">
+              <p className="font-serif italic text-[14.5px] leading-relaxed text-primary">
                 “{reportPreview.caregiverNote}”
               </p>
-              <p className="text-xs font-semibold text-emerald flex items-center gap-1.5">
-                <Heart className="w-3.5 h-3.5 text-coral fill-coral/20" strokeWidth={2} aria-hidden="true" />
+              <p className="text-xs font-medium text-emerald flex items-center gap-1.5">
+                <Heart className="w-3.5 h-3.5 text-coral" strokeWidth={1.8} aria-hidden="true" />
                 <span>{reportPreview.caregiverSignature}</span>
               </p>
             </div>
 
-            <p className="pt-3 border-t border-hairline text-xs leading-relaxed text-secondary">
+            <p className="pt-3 border-t border-hairline text-xs leading-relaxed text-muted">
               {reportPreview.kkaFootnote}
             </p>
           </div>
