@@ -158,6 +158,20 @@ import {
             — {founderNote.authorName}
           </p>
           <p class="text-xs tracking-[0.06em] text-muted">{founderNote.authorRole}</p>
+          {
+            founderNote.founderReelUrl && (
+              <div class="pt-1">
+                <a
+                  href={founderNote.founderReelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center min-h-11 text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald hover:text-gold underline underline-offset-4 transition-colors"
+                >
+                  Lihat Pesan Hari Guru · Bunda Sri di IG &nearr;
+                </a>
+              </div>
+            )
+          }
         </blockquote>
       </div>
     </section>
@@ -235,12 +249,24 @@ import {
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {
               officialRecognitions.map((badge) => (
-                <div class="border border-hairline bg-cream/55 px-5 py-5 text-center space-y-1.5">
-                  <p class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald">
-                    {badge.title}
-                  </p>
-                  <p class="text-[11px] font-medium text-gold">{badge.institution}</p>
-                  <p class="text-xs leading-relaxed text-secondary pt-1">{badge.description}</p>
+                <div class="border border-hairline bg-cream/55 px-5 py-5 text-center flex flex-col justify-between space-y-2.5">
+                  <div class="space-y-1.5">
+                    <p class="text-xs font-semibold uppercase tracking-[0.14em] text-emerald">
+                      {badge.title}
+                    </p>
+                    <p class="text-[11px] font-medium text-gold">{badge.institution}</p>
+                    <p class="text-xs leading-relaxed text-secondary pt-1">{badge.description}</p>
+                  </div>
+                  {badge.reelUrl && (
+                    <a
+                      href={badge.reelUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center justify-center min-h-11 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald hover:text-gold underline underline-offset-4 transition-colors"
+                    >
+                      {badge.reelLabel ?? 'Lihat Dokumentasi IG'} &nearr;
+                    </a>
+                  )}
                 </div>
               ))
             }

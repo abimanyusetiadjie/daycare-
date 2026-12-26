@@ -149,6 +149,8 @@ export interface EnrichmentActivity {
   title: string;
   description: string;
   iconName: 'book-open' | 'palette' | 'sun' | 'heart' | 'stethoscope' | 'sparkles';
+  reelUrl?: string;
+  reelLabel?: string;
 }
 
 export interface CoreValueItem {
@@ -165,6 +167,7 @@ export interface MosaicGalleryItem {
   badge: string;
   imageKey: DaycareImageKey;
   imageAlt: string;
+  reelUrl?: string;
 }
 
 export interface ParentTestimonial {
@@ -180,6 +183,8 @@ export interface OfficialRecognitionItem {
   title: string;
   institution: string;
   description: string;
+  reelUrl?: string;
+  reelLabel?: string;
 }
 
 export interface FaqItem {
@@ -206,6 +211,7 @@ export interface FounderNote {
   authorRole: string;
   reelsLabel: string;
   reelsUrl: string;
+  founderReelUrl?: string;
 }
 
 export interface DaycareUnitOption {

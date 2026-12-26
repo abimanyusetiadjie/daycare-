@@ -620,6 +620,8 @@ export const enrichmentActivities: EnrichmentActivity[] = [
     description:
       'Mengaji bersama, mencocokkan huruf hijaiyah, pembiasaan doa sehari-hari, salam, kisah teladan Nabi & ibadah sederhana tanpa paksaan.',
     iconName: 'book-open',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/Dg-CCA_yARH/',
+    reelLabel: 'Tonton Reels Mengaji',
   },
   {
     id: 'cooking-class',
@@ -627,6 +629,8 @@ export const enrichmentActivities: EnrichmentActivity[] = [
     description:
       'Aktivitas memasak ceria ramah anak seperti membuat sate buah di WMD-1 Dahlia Loka dan kreasi camilan pisang untuk melatih motorik & suka makan sehat.',
     iconName: 'sun',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/De1ivH4uCP4/',
+    reelLabel: 'Tonton Reels Cooking Class',
   },
   {
     id: 'life-skills',
@@ -634,6 +638,8 @@ export const enrichmentActivities: EnrichmentActivity[] = [
     description:
       'Latihan keterampilan hidup praktis ala Montessori seperti Open the Zipper & Velcro, melipat pakaian sendiri, cuci tangan, dan merapikan mainan.',
     iconName: 'sparkles',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/Df9csv_Sthv/',
+    reelLabel: 'Tonton Reels Zipper & Velcro',
   },
   {
     id: 'craft-sensorik',
@@ -641,6 +647,8 @@ export const enrichmentActivities: EnrichmentActivity[] = [
     description:
       'Kolase Bunga Matahari dengan biji kuaci, memindahkan pom-pom melalui ring, serta Bubble Time untuk melatih motorik halus, fokus, dan kesabaran.',
     iconName: 'palette',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DgxKaGpyHRB/',
+    reelLabel: 'Tonton Reels Kolase Kuaci',
   },
   {
     id: 'playground-motorik',
@@ -648,6 +656,8 @@ export const enrichmentActivities: EnrichmentActivity[] = [
     description:
       'Permainan halang rintang (obstacle course), terowongan merangkak, playhouse indoor, serta halaman rumput sintetis outdoor untuk motorik kasar.',
     iconName: 'heart',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DhFlrgoy5-N/',
+    reelLabel: 'Tonton Reels Playground',
   },
   {
     id: 'rapor-kka',
@@ -655,6 +665,8 @@ export const enrichmentActivities: EnrichmentActivity[] = [
     description:
       'Merangkai cerita, mengenal hewan darat & suaranya, bernyanyi ceria, plus pengukuran BB/TB & KKA berkala bersama Kader Posyandu RW 11 Paku Jaya.',
     iconName: 'stethoscope',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DgxHpNmybG2/',
+    reelLabel: 'Tonton Reels Storytelling',
   },
 ];
 
@@ -666,6 +678,7 @@ export const founderNote: FounderNote = {
   authorRole: 'Founder of Watermelon Islamic Daycare · Graha Raya',
   reelsLabel: 'Tonton Reels Suasana Harian',
   reelsUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reels/',
+  founderReelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DgKW1p9yIRP/',
 };
 
 export const coreValues: CoreValueItem[] = [
@@ -704,6 +717,7 @@ export const mosaicGalleryItems: MosaicGalleryItem[] = [
     badge: 'Unit WMD-1 (Baby)',
     imageKey: 'ruang-tidur',
     imageAlt: 'Unit bayi WMD-1 dan ruang tidur tenang di Watermelon Islamic Daycare',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/Dgd6LW3ynnP/',
   },
   {
     id: 'mosaic-2',
@@ -713,42 +727,47 @@ export const mosaicGalleryItems: MosaicGalleryItem[] = [
     badge: 'Disinfektan Rutin',
     imageKey: 'ruang-main',
     imageAlt: 'Area playground dan bermain sensorik Watermelon Islamic Daycare',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DhFlrgoy5-N/',
   },
   {
     id: 'mosaic-3',
-    title: 'Jadwal Makan Gizi Seimbang',
-    categoryLabel: 'Nutrisi & Cooking Class',
-    caption: 'Menu terstruktur sesuai usia & Cooking Class Little Chef.',
+    title: 'Jadwal Makan & Cooking Class',
+    categoryLabel: 'Nutrisi & Little Chef',
+    caption: 'Menu terstruktur sesuai usia & Cooking Class sate buah.',
     badge: 'Gizi Seimbang',
     imageKey: 'ruang-makan',
     imageAlt: 'Area makan dan nutrisi sehat di Watermelon Islamic Daycare',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/De1ivH4uCP4/',
   },
   {
     id: 'mosaic-4',
-    title: 'Miss Pendamping WMD-1',
+    title: 'Miss Pendamping & Bunda Sri',
     categoryLabel: 'Sabar & Ramah',
-    caption: 'Mendampingi bayi dengan kelembutan & Bimbingan Teknis rutin.',
-    badge: 'Bimbingan Teknis',
+    caption: 'Mendampingi ananda dengan kelembutan & Bimbingan Teknis rutin.',
+    badge: 'Hari Guru · Bunda Sri',
     imageKey: 'tim-pengasuh-1',
     imageAlt: 'Miss pendamping Unit Bayi WMD-1 Watermelon Islamic Daycare',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DgKW1p9yIRP/',
   },
   {
     id: 'mosaic-5',
-    title: 'Miss Guru & Pendamping KKA',
+    title: 'Miss Guru & Rapor KKA',
     categoryLabel: 'Program TAMASYA',
     caption: 'Memandu mengaji ceria & Rapor "Jejak Cinta Si Kecil".',
-    badge: 'Binaan DP3AP2KB',
+    badge: 'Rapor TAMASYA',
     imageKey: 'tim-pengasuh-2',
     imageAlt: 'Tim Miss guru dan pendamping tumbuh kembang Watermelon Islamic Daycare',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DS4uZpDkkiL/',
   },
   {
     id: 'mosaic-6',
-    title: 'Penyambutan Pagi & Salam',
+    title: 'Outdoor Rumput Sintetis',
     categoryLabel: '07.00 – 19.00 WIB',
-    caption: 'Disambut hangat Miss-miss agar ananda berpisah dengan tenang.',
+    caption: 'Bermain gerak aktif & salam pagi bersama Miss-miss ceria.',
     badge: 'Hommy & Friendly',
     imageKey: 'timeline-sambut',
-    imageAlt: 'Penyambutan pagi ramah anak di Watermelon Islamic Daycare',
+    imageAlt: 'Penyambutan pagi dan aktivitas outdoor ramah anak di Watermelon Islamic Daycare',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DgaC_6ySozZ/',
   },
   {
     id: 'mosaic-7',
@@ -758,15 +777,17 @@ export const mosaicGalleryItems: MosaicGalleryItem[] = [
     badge: "Today's Activity",
     imageKey: 'hero-slide-2',
     imageAlt: 'Kegiatan craft kreatif dan bercerita di Watermelon Islamic Daycare',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DgxKaGpyHRB/',
   },
   {
     id: 'mosaic-8',
     title: 'Suasana Hangat Graha Raya',
     categoryLabel: 'WMD 1 & WMD 2',
     caption: 'Dahlia Loka Blok RB 3 No. 4 & Gardenia Loka Blok E4C No. 2.',
-    badge: 'Akses CCTV',
+    badge: 'Papan TAMASYA',
     imageKey: 'hero-slide-1',
     imageAlt: 'Suasana bermain hangat berskala rumah di Watermelon Islamic Daycare Graha Raya',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DgxHpNmybG2/',
   },
 ];
 
@@ -825,6 +846,8 @@ export const officialRecognitions: OfficialRecognitionItem[] = [
     institution: 'Kemendukbangga / BKKBN Provinsi Banten',
     description:
       'Taman Asuh Sayang Anak — kolaborasi resmi pemantauan tumbuh kembang & Rapor "Jejak Cinta Si Kecil untuk Bunda".',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DS4uZpDkkiL/',
+    reelLabel: 'Dokumentasi Rapor IG',
   },
   {
     id: 'dp3ap2kb',
@@ -832,6 +855,8 @@ export const officialRecognitions: OfficialRecognitionItem[] = [
     institution: 'Pemerintah Kota Tangerang Selatan',
     description:
       'Menerima kunjungan monitoring & pembinaan langsung Kabid KB, Kabid Pemberdayaan Perempuan & Pembina TAMASYA.',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DerKN6ss6Lp/',
+    reelLabel: 'Dokumentasi Kunjungan IG',
   },
   {
     id: 'kemendikdasmen',
@@ -839,6 +864,8 @@ export const officialRecognitions: OfficialRecognitionItem[] = [
     institution: 'Kemendikdasmen RI',
     description:
       'Dipilih sebagai lokasi kunjungan riset lapangan penyusunan pedoman penyelenggaraan TPA/Daycare nasional.',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/Dgz6eJKSz3_/',
+    reelLabel: 'Dokumentasi Riset IG',
   },
   {
     id: 'posyandu',
@@ -846,6 +873,8 @@ export const officialRecognitions: OfficialRecognitionItem[] = [
     institution: 'Paku Jaya, Serpong Utara',
     description:
       'Sinergi pengukuran BB/TB berkala, pemantauan Kartu Kembang Anak (KKA) & dukungan program imunisasi.',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DS4uZpDkkiL/',
+    reelLabel: 'Dokumentasi KKA IG',
   },
 ];
 
