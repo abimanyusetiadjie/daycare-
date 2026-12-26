@@ -64,22 +64,23 @@ export default function InlineConsultationForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white border border-hairline p-6 sm:p-8 space-y-5"
+      className="modern-card p-6 sm:p-8 space-y-5"
       aria-label="Formulir jadwal kunjungan dan konsultasi WhatsApp"
     >
-      <div className="space-y-1.5">
-        <h3 className="sentia-section-heading text-lg sm:text-[21px]">
-          JADWALKAN KUNJUNGAN ATAU TANYA KAMI!
+      <div className="space-y-2">
+        <span className="modern-eyebrow">KONSULTASI CEPAT VIA WHATSAPP</span>
+        <h3 className="font-serif text-[23px] sm:text-[26px] font-medium text-primary leading-snug">
+          Jadwalkan Kunjungan atau Tanya Biaya
         </h3>
         <p className="text-sm text-secondary leading-relaxed">
-          Pilih usia anak dan waktu kunjungan yang nyaman — pesan akan langsung tersusun rapi di WhatsApp admin kami.
+          Pilih usia ananda dan rencana kunjungan — draf pesan akan langsung tersusun rapi di WhatsApp admin kami.
         </p>
       </div>
 
       {/* Parent Name */}
       <div className="space-y-1.5">
-        <label htmlFor="consult-parent-name" className="block text-xs font-semibold uppercase tracking-[0.1em] text-emerald">
-          Nama Ayah / Bunda <span className="font-normal text-muted normal-case">(opsional)</span>
+        <label htmlFor="consult-parent-name" className="block text-xs font-bold text-emerald">
+          Nama Ayah / Bunda <span className="font-normal text-muted">(opsional)</span>
         </label>
         <input
           id="consult-parent-name"
@@ -87,15 +88,13 @@ export default function InlineConsultationForm({
           value={parentName}
           onChange={(e) => setParentName(e.target.value)}
           placeholder="Misal: Bunda Nadia / Ayah Dimas"
-          className="w-full min-h-11 px-3.5 py-2.5 bg-cream/60 border border-hairline text-sm text-primary placeholder:text-muted focus:border-emerald focus:bg-white focus:outline-none transition-colors"
+          className="w-full min-h-11 px-4 py-2.5 rounded-2xl bg-paper border border-hairline text-sm text-primary placeholder:text-muted focus:border-emerald focus:bg-white focus:outline-none transition-colors"
         />
       </div>
 
       {/* Age Group Pills */}
       <fieldset className="space-y-2">
-        <legend className="text-xs font-semibold uppercase tracking-[0.1em] text-emerald">
-          Usia Buah Hati
-        </legend>
+        <legend className="text-xs font-bold text-emerald">Usia Ananda</legend>
         <div className="grid grid-cols-3 gap-2">
           {ageOptions.map((program) => {
             const active = program.id === selectedAge;
@@ -105,14 +104,14 @@ export default function InlineConsultationForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedAge(program.id)}
-                className={`min-h-11 px-2 py-2 border text-center transition-colors cursor-pointer ${
+                className={`min-h-12 px-2 py-2 rounded-2xl border text-center transition-all cursor-pointer ${
                   active
-                    ? 'bg-emerald text-white border-emerald'
-                    : 'bg-cream/60 text-primary border-hairline hover:border-emerald/50'
+                    ? 'bg-emerald text-white border-emerald shadow-sm'
+                    : 'bg-paper text-primary border-hairline hover:border-emerald/45 hover:bg-mint-soft/60'
                 }`}
               >
-                <span className="block text-xs font-semibold">{program.tabLabel.replace('Kelas ', '')}</span>
-                <span className={`block text-[10.5px] tabular-nums ${active ? 'text-blush' : 'text-muted'}`}>
+                <span className="block text-xs font-bold">{program.tabLabel.replace('Kelas ', '')}</span>
+                <span className={`block text-[10.5px] tabular-nums ${active ? 'text-mint' : 'text-muted'}`}>
                   {program.ageBadge}
                 </span>
               </button>
@@ -123,9 +122,7 @@ export default function InlineConsultationForm({
 
       {/* Visit Slot Options */}
       <fieldset className="space-y-2">
-        <legend className="text-xs font-semibold uppercase tracking-[0.1em] text-emerald">
-          Rencana Kunjungan / Kebutuhan
-        </legend>
+        <legend className="text-xs font-bold text-emerald">Rencana Kunjungan / Kebutuhan</legend>
         <div className="grid grid-cols-2 gap-2">
           {bookingOptions.map((option) => {
             const active = option.id === selectedVisitSlot;
@@ -135,10 +132,10 @@ export default function InlineConsultationForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedVisitSlot(option.id)}
-                className={`min-h-11 px-3 py-2 border text-xs font-medium transition-colors cursor-pointer ${
+                className={`min-h-11 px-3 py-2 rounded-2xl border text-xs font-semibold transition-all cursor-pointer ${
                   active
-                    ? 'bg-emerald text-white border-emerald'
-                    : 'bg-cream/60 text-primary border-hairline hover:border-emerald/50'
+                    ? 'bg-emerald text-white border-emerald shadow-sm'
+                    : 'bg-paper text-primary border-hairline hover:border-emerald/45 hover:bg-mint-soft/60'
                 }`}
               >
                 {option.label}
@@ -148,12 +145,10 @@ export default function InlineConsultationForm({
         </div>
       </fieldset>
 
-      {/* Graha Raya Unit Selector (Hidden when asking fee only) */}
+      {/* Graha Raya Unit Selection */}
       {selectedVisitSlot !== 'ask-fee-only' && unitOptions.length > 0 && (
         <fieldset className="space-y-2">
-          <legend className="text-xs font-semibold uppercase tracking-[0.1em] text-emerald">
-            Pilihan Unit Graha Raya
-          </legend>
+          <legend className="text-xs font-bold text-emerald">Pilihan Unit Graha Raya</legend>
           <div className="grid grid-cols-2 gap-2">
             {unitOptions.map((unit) => {
               const active = unit.id === selectedUnitId;
@@ -163,14 +158,14 @@ export default function InlineConsultationForm({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedUnitId(unit.id)}
-                  className={`min-h-11 px-3 py-2 border text-left transition-colors cursor-pointer ${
+                  className={`min-h-12 px-3.5 py-2 rounded-2xl border text-left transition-all cursor-pointer ${
                     active
-                      ? 'bg-emerald text-white border-emerald'
-                      : 'bg-cream/60 text-primary border-hairline hover:border-emerald/50'
+                      ? 'bg-emerald text-white border-emerald shadow-sm'
+                      : 'bg-paper text-primary border-hairline hover:border-emerald/45 hover:bg-mint-soft/60'
                   }`}
                 >
-                  <span className="block text-xs font-semibold">{unit.label}</span>
-                  <span className={`block text-[10.5px] tabular-nums ${active ? 'text-blush' : 'text-muted'}`}>
+                  <span className="block text-xs font-bold">{unit.label}</span>
+                  <span className={`block text-[10.5px] tabular-nums ${active ? 'text-mint' : 'text-muted'}`}>
                     {unit.shortArea}
                   </span>
                 </button>
@@ -182,29 +177,29 @@ export default function InlineConsultationForm({
 
       {/* Optional Note */}
       <div className="space-y-1.5">
-        <label htmlFor="consult-note" className="block text-xs font-semibold uppercase tracking-[0.1em] text-emerald">
-          Pesan / Pertanyaan Tambahan <span className="font-normal text-muted normal-case">(opsional)</span>
+        <label htmlFor="consult-note" className="block text-xs font-bold text-emerald">
+          Pesan Tambahan <span className="font-normal text-muted">(opsional)</span>
         </label>
         <textarea
           id="consult-note"
           rows={2}
           value={customNote}
           onChange={(e) => setCustomNote(e.target.value)}
-          placeholder="Misal: Rencana mulai bulan depan, ingin tanya prosedur ASIP atau paket harian..."
-          className="w-full px-3.5 py-2.5 bg-cream/60 border border-hairline text-sm text-primary placeholder:text-muted focus:border-emerald focus:bg-white focus:outline-none transition-colors resize-none"
+          placeholder="Misal: Rencana mulai bulan depan, ingin tanya kuota Unit Bayi WMD-1 atau jadwal adaptasi..."
+          className="w-full px-4 py-2.5 rounded-2xl bg-paper border border-hairline text-sm text-primary placeholder:text-muted focus:border-emerald focus:bg-white focus:outline-none transition-colors resize-none"
         />
       </div>
 
       {/* Live Preview */}
-      <div className="bg-emerald-soft/75 border border-emerald/15 p-3.5 space-y-1">
-        <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-emerald">
+      <div className="rounded-2xl bg-mint-soft border border-emerald/12 p-4 space-y-1">
+        <p className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-emerald">
           Pratinjau Pesan WhatsApp
         </p>
         <p className="text-xs leading-relaxed text-secondary tabular-nums">{previewText}</p>
       </div>
 
-      <button type="submit" className="sentia-btn-gold w-full">
-        <MessageCircle className="w-4 h-4" strokeWidth={1.7} aria-hidden="true" />
+      <button type="submit" className="btn-coral w-full">
+        <MessageCircle className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
         <span>Kirim Pesan via WhatsApp</span>
       </button>
     </form>

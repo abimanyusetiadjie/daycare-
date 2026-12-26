@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ChevronDown, ChevronLeft, ChevronRight, MapPin, MessageCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  ShieldCheck,
+  Star,
+} from 'lucide-react';
 import { openTourSheet } from '../../stores/uiStore';
 
 export interface ResolvedHeroSlide {
@@ -8,23 +15,23 @@ export interface ResolvedHeroSlide {
   src: string;
   width: number;
   height: number;
+  captionTag: string;
 }
 
 export interface HeroCarouselProps {
   slides: ResolvedHeroSlide[];
-  trustBadges: string[];
-  instagramUrl: string;
-  googleMapsUrl: string;
-  whatsappUrl: string;
+  reelsUrl: string;
+  reviewUrl: string;
 }
 
-export default function HeroCarousel({
-  slides,
-  trustBadges,
-  instagramUrl,
-  googleMapsUrl,
-  whatsappUrl,
-}: HeroCarouselProps) {
+const QUICK_STATS = [
+  { value: '07.00–19.00', label: 'Senin – Jumat (WIB)' },
+  { value: '2 Unit', label: 'Dahlia & Gardenia Loka' },
+  { value: '3 Bln–6 Thn', label: 'WMD-1 s/d Preschool' },
+  { value: '3.665+', label: 'Followers IG Resmi' },
+];
+
+export default function HeroCarousel({ slides, reelsUrl, reviewUrl }: HeroCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
@@ -37,186 +44,211 @@ export default function HeroCarousel({
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 6500);
+    }, 6000);
 
     return () => window.clearInterval(timer);
   }, [isPaused, slides.length]);
 
-  const goPrev = () => {
-    setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  };
-
-  const goNext = () => {
-    setActiveIndex((prev) => (prev + 1) % slides.length);
-  };
+  const goPrev = () => setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
+  const goNext = () => setActiveIndex((prev) => (prev + 1) % slides.length);
 
   return (
-    <section id="beranda" aria-label="Galeri Sorotan Watermelon Islamic Daycare" className="bg-paper">
-      {/* 100% Pure Sentia Early Learning Uncluttered Full-Bleed Photo Stage */}
-      <div className="max-w-[1240px] mx-auto px-0 sm:px-6 lg:px-8 pt-0 sm:pt-4">
-        <div
-          className="relative overflow-hidden bg-emerald-dark aspect-[4/3] sm:aspect-[16/9] lg:h-[600px] lg:aspect-auto"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          {/* Pure Editorial Photographs — Zero Text Covering Faces */}
-          {slides.map((slide, index) => {
-            const isActive = index === activeIndex;
-            return (
-              <div
-                key={slide.id}
-                aria-hidden={!isActive}
-                className={`absolute inset-0 transition-opacity duration-700 ${
-                  isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
-                }`}
-              >
-                <img
-                  src={slide.src}
-                  alt={slide.imageAlt}
-                  width={slide.width}
-                  height={slide.height}
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  fetchPriority={index === 0 ? 'high' : 'auto'}
-                  decoding={index === 0 ? 'sync' : 'async'}
-                  className="w-full h-full object-cover object-[50%_28%]"
-                />
-                {/* Very subtle bottom edge vignette only for slide indicators & scroll cue */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#012922]/45 to-transparent"
-                />
-              </div>
-            );
-          })}
+    <section
+      id="beranda"
+      className="relative overflow-hidden bg-gradient-to-b from-mint-soft/85 via-paper to-paper pt-6 sm:pt-10 lg:pt-14 pb-12 lg:pb-16"
+    >
+      {/* Subtle Organic Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 w-[420px] h-[420px] rounded-full bg-mint/60 blur-3xl opacity-70"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-40 -left-24 w-[320px] h-[320px] rounded-full bg-coral-soft/70 blur-3xl opacity-60"
+      />
 
-          {/* Sentia Signature Top-Right Floating Gold CTA & Deep Emerald Social Icons */}
-          <div className="hidden md:flex items-center gap-2.5 absolute top-6 right-8 z-20">
-            <button
-              type="button"
-              onClick={() => openTourSheet(undefined, 'weekday-morning')}
-              className="sentia-btn-gold shadow-sm !min-h-[44px] !py-2.5 !px-6"
-            >
-              Jadwalkan Kunjungan
-            </button>
-            <a
-              href={instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram Watermelon Islamic Daycare"
-              className="inline-flex items-center justify-center w-11 h-11 bg-emerald hover:bg-emerald-dark text-white transition-colors"
-            >
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+      <div className="relative max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[52%_1fr] gap-10 lg:gap-12 items-center">
+          {/* LEFT: Modern Dynamic Editorial Copy & Proof */}
+          <div className="space-y-6">
+            {/* Live Verified Mint Pill */}
+            <div className="inline-flex items-center gap-2 rounded-full bg-white border border-emerald/15 px-3.5 py-1.5 shadow-xs">
+              <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lime opacity-65" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-lime" />
+              </span>
+              <span className="text-[11.5px] sm:text-xs font-semibold text-emerald tracking-[0.01em]">
+                Binaan TAMASYA &amp; DP3AP2KB Tangsel · Graha Raya
+              </span>
+            </div>
+
+            <div className="space-y-4">
+              <h1 className="font-serif text-[34px] sm:text-[44px] lg:text-[50px] font-medium leading-[1.12] tracking-[-0.02em] text-primary">
+                Rumah kedua yang{' '}
+                <em className="italic font-normal text-coral">hangat &amp; Islami</em>{' '}
+                untuk ananda tumbuh ceria.
+              </h1>
+
+              <p className="text-[15.5px] sm:text-[16.5px] leading-[1.7] text-secondary max-w-xl">
+                <strong className="font-semibold text-emerald">Hommy, Friendly, and Care!</strong>{' '}
+                Support system tenang bagi orang tua bekerja — dilengkapi akses CCTV, jadwal makan
+                gizi seimbang, laporan harian, Unit Bayi WMD-1, dan bimbingan Miss-miss yang sabar.
+              </p>
+            </div>
+
+            {/* Dual Modern Pill Actions */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => openTourSheet(undefined, 'weekday-morning')}
+                className="btn-coral"
               >
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-              </svg>
-            </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp Admin Watermelon Islamic Daycare"
-              className="inline-flex items-center justify-center w-11 h-11 bg-emerald hover:bg-emerald-dark text-white transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-            </a>
-            <a
-              href={googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Lokasi Graha Raya di Google Maps"
-              className="inline-flex items-center justify-center w-11 h-11 bg-emerald hover:bg-emerald-dark text-white transition-colors"
-            >
-              <MapPin className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-            </a>
+                <span>Jadwalkan Kunjungan</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+              </button>
+
+              <a
+                href={reelsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-soft group"
+              >
+                <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-coral-soft text-coral group-hover:bg-coral group-hover:text-white transition-colors">
+                  <Play className="w-3 h-3 fill-current ml-0.5" aria-hidden="true" />
+                </span>
+                <span>Tonton Reels 27,9K</span>
+              </a>
+            </div>
+
+            {/* 4-Metric Quick Trust Strip */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-hairline/90">
+              {QUICK_STATS.map((stat) => (
+                <div key={stat.label} className="space-y-0.5">
+                  <p className="font-serif text-[19px] sm:text-[21px] font-semibold text-emerald tabular-nums">
+                    {stat.value}
+                  </p>
+                  <p className="text-[11.5px] leading-snug text-muted">{stat.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Left / Right Subtle Editorial Arrows */}
-          <button
-            type="button"
-            onClick={goPrev}
-            aria-label="Slide sebelumnya"
-            className="inline-flex items-center justify-center w-11 h-11 absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 text-white/90 hover:text-white bg-[#013B32]/25 hover:bg-[#013B32]/55 transition-colors cursor-pointer"
-          >
-            <ChevronLeft className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label="Slide berikutnya"
-            className="inline-flex items-center justify-center w-11 h-11 absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 text-white/90 hover:text-white bg-[#013B32]/25 hover:bg-[#013B32]/55 transition-colors cursor-pointer"
-          >
-            <ChevronRight className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
-          </button>
-
-          {/* Bottom Bar: Slide Indicators + Sentia Centered Scroll Chevron */}
-          <div className="absolute inset-x-0 bottom-3 sm:bottom-5 z-20 px-4 sm:px-8 flex items-center justify-between">
-            <div className="flex items-center gap-1.5" role="tablist" aria-label="Pilih foto sorotan">
+          {/* RIGHT: Interactive Rounded-3xl Photo Stage + Floating Glass Trust Cards */}
+          <div className="relative">
+            <div
+              className="relative overflow-hidden rounded-[28px] bg-emerald-dark aspect-[4/3] sm:aspect-[16/11] lg:h-[515px] lg:aspect-auto shadow-[0_24px_60px_rgba(20,83,60,0.14)] ring-1 ring-emerald/10"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            >
               {slides.map((slide, index) => {
                 const isActive = index === activeIndex;
                 return (
-                  <button
+                  <div
                     key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Tampilkan slide ${index + 1}`}
-                    onClick={() => setActiveIndex(index)}
-                    className="inline-flex items-center justify-center min-h-11 px-1 cursor-pointer"
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 transition-opacity duration-700 ${
+                      isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
+                    }`}
                   >
-                    <span
-                      className={`block h-1.5 transition-all ${
-                        isActive ? 'w-7 bg-gold' : 'w-3 bg-white/60 hover:bg-white/90'
-                      }`}
+                    <img
+                      src={slide.src}
+                      alt={slide.imageAlt}
+                      width={slide.width}
+                      height={slide.height}
+                      loading={index === 0 ? 'eager' : 'lazy'}
+                      fetchPriority={index === 0 ? 'high' : 'auto'}
+                      decoding={index === 0 ? 'sync' : 'async'}
+                      className="w-full h-full object-cover object-[50%_26%]"
                     />
-                  </button>
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0D3B2A]/55 to-transparent"
+                    />
+                  </div>
                 );
               })}
+
+              {/* Top-Left Floating Glass Badge: Live CCTV Trust */}
+              <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-2 rounded-full bg-white/92 backdrop-blur-md px-3.5 py-2 shadow-md border border-white/80">
+                <ShieldCheck className="w-4 h-4 text-emerald shrink-0" strokeWidth={2} aria-hidden="true" />
+                <span className="text-xs font-semibold text-primary">Akses CCTV Orang Tua</span>
+              </div>
+
+              {/* Top-Right Compact Arrows */}
+              <div className="absolute top-4 right-4 z-20 flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  aria-label="Foto sebelumnya"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/90 hover:bg-white text-emerald shadow-sm transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={goNext}
+                  aria-label="Foto berikutnya"
+                  className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/90 hover:bg-white text-emerald shadow-sm transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Bottom Slide Indicator Pills */}
+              <div className="absolute inset-x-4 bottom-4 z-20 flex items-center justify-between gap-3">
+                <span className="inline-flex items-center rounded-full bg-[#0D3B2A]/75 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-medium text-white">
+                  {slides[activeIndex]?.captionTag}
+                </span>
+
+                <div
+                  className="flex items-center gap-1.5 rounded-full bg-[#0D3B2A]/60 backdrop-blur-md px-2.5 py-1.5"
+                  role="tablist"
+                  aria-label="Pilih foto suasana"
+                >
+                  {slides.map((slide, index) => {
+                    const active = index === activeIndex;
+                    return (
+                      <button
+                        key={slide.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        aria-label={`Tampilkan foto ${index + 1}`}
+                        onClick={() => setActiveIndex(index)}
+                        className="inline-flex items-center justify-center p-1 cursor-pointer"
+                      >
+                        <span
+                          className={`block h-1.5 rounded-full transition-all ${
+                            active ? 'w-6 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
+            {/* Floating Verified 5-Star Parent Review Glass Card (Anchored Cleanly Below/Overlap Left on Desktop) */}
             <a
-              href="#tentang"
-              aria-label="Gulir ke pengantar Watermelon Islamic Daycare"
-              className="hidden sm:inline-flex items-center justify-center w-11 h-11 text-white/90 hover:text-white transition-colors"
+              href={reviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 lg:mt-0 lg:absolute lg:-bottom-6 lg:-left-6 z-20 flex items-start gap-3 rounded-2xl bg-white/95 backdrop-blur-md p-4 shadow-[0_14px_36px_rgba(20,83,60,0.14)] border border-emerald/12 max-w-sm hover:-translate-y-0.5 transition-transform"
             >
-              <ChevronDown className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
+              <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-coral-soft text-coral shrink-0 mt-0.5">
+                <Star className="w-5 h-5 fill-current" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 space-y-0.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-emerald">
+                  ★★★★★ Review Asli IG · 4,2K Views
+                </p>
+                <p className="text-xs leading-snug text-primary font-medium">
+                  “Hommy banget feel-nya. Ada laporan harian, CCTV, Miss-nya sabar &amp; ramah!”
+                </p>
+              </div>
             </a>
-
-            <button
-              type="button"
-              onClick={() => openTourSheet(undefined, 'weekday-morning')}
-              className="sentia-btn-gold md:hidden !min-h-11 !py-2 !px-4 !text-[10.5px]"
-            >
-              Jadwalkan Kunjungan
-            </button>
           </div>
-        </div>
-
-        {/* Calm Editorial Trust Ribbon Directly Underneath Pure Hero Photo */}
-        <div className="bg-cream border-x border-b border-hairline px-4 sm:px-8 py-4">
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-[13px] font-medium tracking-[0.04em] text-emerald">
-            {trustBadges.map((badge, index) => (
-              <li key={badge} className="inline-flex items-center gap-3">
-                {index > 0 && (
-                  <span
-                    aria-hidden="true"
-                    className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-gold"
-                  />
-                )}
-                <span>{badge}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>

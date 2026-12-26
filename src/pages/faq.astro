@@ -16,56 +16,56 @@ import {
 
 <BaseLayout
   title={`FAQ & Panduan Orang Tua — ${siteConfig.brandName} Graha Raya`}
-  description="Jawaban lengkap atas pertanyaan penting orang tua di Watermelon Islamic Daycare Graha Raya: SOP anak demam, jam jemput 07.00–19.00 WIB, penitipan ASIP & MPASI, alergi, adaptasi, serta jadwal survey 2 unit."
+  description="Jawaban lengkap atas 8 pertanyaan penting orang tua di Watermelon Islamic Daycare Graha Raya: SOP anak demam, jam 07.00–19.00 WIB, Unit Bayi WMD-1, CCTV, laporan harian, dan survey 2 unit."
 >
   <Navbar />
 
   <main>
-    <!-- Clean Editorial Subpage Header -->
-    <section id="beranda" class="bg-cream border-b border-hairline py-14 sm:py-20">
-      <div class="max-w-[920px] mx-auto px-5 sm:px-6 text-center space-y-4">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
-          PANDUAN OPERASIONAL &amp; TRANSPARANSI
-        </p>
-        <h1 class="font-serif text-[28px] sm:text-[38px] lg:text-[42px] leading-[1.2] text-emerald font-normal">
-          Pertanyaan yang Paling Sering Ditanyakan Orang Tua
+    <!-- Clean Modern Header Band -->
+    <section id="beranda" class="bg-gradient-to-b from-mint-soft/85 to-paper py-12 sm:py-16 border-b border-hairline">
+      <div class="max-w-[880px] mx-auto px-4 sm:px-6 text-center space-y-4">
+        <span class="modern-eyebrow">PANDUAN OPERASIONAL &amp; TRANSPARANSI</span>
+        <h1 class="font-serif text-[30px] sm:text-[40px] leading-[1.18] font-medium text-primary">
+          Pertanyaan yang Paling Sering{' '}
+          <em class="italic font-normal text-emerald">Ditanyakan Orang Tua</em>
         </h1>
         <p class="text-[15px] sm:text-[16px] leading-relaxed text-secondary max-w-2xl mx-auto">
-          Kami merangkum jawaban jujur atas hal-hal praktis yang paling diperhatikan Ayah &amp; Bunda — mulai dari protokol kesehatan, manajemen ASIP, hingga prosedur survey kedua unit Graha Raya.
+          Jawaban transparan seputar SOP kesehatan, jam layanan 07.00 – 19.00 WIB, Unit Bayi WMD-1, CCTV, laporan harian &amp; Rapor KKA, serta survey 2 unit Graha Raya.
         </p>
       </div>
     </section>
 
     <!-- Complete 8 Operational FAQs -->
-    <section class="py-14 sm:py-20 bg-paper">
-      <div class="max-w-[920px] mx-auto px-5 sm:px-6 space-y-10">
-        <FaqAccordion client:visible items={faqItems} />
+    <section class="py-12 sm:py-16 bg-paper">
+      <div class="max-w-[920px] mx-auto px-4 sm:px-6 space-y-10">
+        <div data-reveal>
+          <FaqAccordion client:visible items={faqItems} />
+        </div>
 
-        <!-- Quick Practical Summary Strip -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
-          <div class="bg-cream border border-hairline p-5 space-y-1.5">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+        <div data-reveal class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="modern-card p-5 space-y-1.5">
+            <span class="inline-flex items-center rounded-full bg-mint-soft text-emerald px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.1em]">
               JAM OPERASIONAL
-            </p>
-            <p class="text-sm font-semibold text-emerald tabular-nums">
+            </span>
+            <p class="text-sm font-bold text-primary tabular-nums pt-1">
               {siteConfig.operatingHours.weekdays}
             </p>
             <p class="text-xs text-secondary">{siteConfig.operatingHours.saturday}</p>
           </div>
 
-          <div class="bg-cream border border-hairline p-5 space-y-1.5">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+          <div class="modern-card p-5 space-y-1.5">
+            <span class="inline-flex items-center rounded-full bg-mint-soft text-emerald px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.1em]">
               WMD 1 · DAHLIA LOKA
-            </p>
-            <p class="text-sm font-semibold text-emerald">{siteConfig.address.street}</p>
+            </span>
+            <p class="text-sm font-bold text-primary pt-1">{siteConfig.address.street}</p>
             <p class="text-xs text-secondary tabular-nums">Admin: {footerContent.phoneDisplay}</p>
           </div>
 
-          <div class="bg-cream border border-hairline p-5 space-y-1.5">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+          <div class="modern-card p-5 space-y-1.5">
+            <span class="inline-flex items-center rounded-full bg-mint-soft text-emerald px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.1em]">
               {siteConfig.secondaryUnit.name}
-            </p>
-            <p class="text-sm font-semibold text-emerald">{siteConfig.secondaryUnit.street}</p>
+            </span>
+            <p class="text-sm font-bold text-primary pt-1">{siteConfig.secondaryUnit.street}</p>
             <p class="text-xs text-secondary tabular-nums">
               Admin Unit 2: {siteConfig.secondaryUnit.phoneDisplay}
             </p>
@@ -74,15 +74,13 @@ import {
       </div>
     </section>
 
-    <!-- Still Have Questions? Direct Consultation Form -->
-    <section class="py-14 sm:py-20 bg-cream border-t border-hairline">
-      <div class="max-w-[760px] mx-auto px-5 sm:px-6 space-y-6">
-        <header class="text-center space-y-2">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
-            MASIH ADA PERTANYAAN KHUSUS?
-          </p>
-          <h2 class="sentia-section-heading text-[22px] sm:text-[28px]">
-            DISKUSIKAN LANGSUNG DENGAN ADMIN KAMI
+    <!-- Direct Consultation Form -->
+    <section class="py-12 sm:py-16 bg-mint-soft/65 border-t border-emerald/10">
+      <div data-reveal class="max-w-[760px] mx-auto px-4 sm:px-6 space-y-6">
+        <header class="text-center space-y-2.5">
+          <span class="modern-eyebrow">MASIH ADA PERTANYAAN KHUSUS?</span>
+          <h2 class="font-serif text-[26px] sm:text-[32px] font-medium text-primary">
+            Diskusikan Langsung dengan Admin Kami
           </h2>
         </header>
 

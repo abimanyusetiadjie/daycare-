@@ -121,12 +121,12 @@ export const siteConfig: SiteConfig = {
 };
 
 export const navLinks: NavLinkItem[] = [
-  { label: 'tentang kami', href: '/tentang-kami' },
-  { label: 'program & kelas', href: '/program' },
-  { label: 'rutinitas', href: '/#rutinitas' },
-  { label: 'pilar & sop', href: '/#standar' },
-  { label: 'faq', href: '/faq' },
-  { label: 'lokasi', href: '/#lokasi' },
+  { label: 'Tentang Kami', href: '/tentang-kami' },
+  { label: 'Program & Kelas', href: '/program' },
+  { label: 'Rutinitas', href: '/#rutinitas' },
+  { label: 'Pilar & SOP', href: '/#standar' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Lokasi', href: '/#lokasi' },
 ];
 
 export const heroSlides: HeroSlide[] = [
