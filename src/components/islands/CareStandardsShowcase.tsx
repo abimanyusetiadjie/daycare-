@@ -10,7 +10,7 @@ import {
 import type { CareStandardItem, SopId } from '../../data/types';
 import { activeSopStore, closeSopSheet, openSopSheet, openTourSheet } from '../../stores/uiStore';
 import ResponsiveSheet from '../ui/ResponsiveSheet';
-import type { OptimizedImageAsset } from './HeroCarousel';
+import type { OptimizedImageAsset } from '../../utils/images';
 
 export interface CareStandardsShowcaseProps {
   items: CareStandardItem[];
@@ -112,7 +112,7 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
 
       {/* Sentia Signature 3-Gold-Button Action Row */}
       <div className="mt-12 lg:mt-16 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 lg:gap-8">
-        <a href="#program" className="sentia-btn-gold sm:min-w-[230px]">
+        <a href="/program" className="sentia-btn-gold sm:min-w-[230px]">
           Lihat Ruang &amp; Kelas
         </a>
         <button

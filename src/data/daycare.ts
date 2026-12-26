@@ -1,5 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import type {
+  AboutPageContent,
+  AgeOptionSlim,
   AgeProgram,
   CareStandardItem,
   CoreValueItem,
@@ -104,12 +106,12 @@ export const siteConfig: SiteConfig = {
 };
 
 export const navLinks: NavLinkItem[] = [
-  { label: 'tentang kami', href: '#tentang' },
-  { label: 'pilar & sop', href: '#standar' },
-  { label: 'rutinitas', href: '#rutinitas' },
-  { label: 'ruang & kelas', href: '#program' },
-  { label: 'testimoni', href: '#testimoni' },
-  { label: 'faq & lokasi', href: '#lokasi' },
+  { label: 'tentang kami', href: '/tentang-kami' },
+  { label: 'program & kelas', href: '/program' },
+  { label: 'rutinitas', href: '/#rutinitas' },
+  { label: 'pilar & sop', href: '/#standar' },
+  { label: 'faq', href: '/faq' },
+  { label: 'lokasi', href: '/#lokasi' },
 ];
 
 export const heroSlides: HeroSlide[] = [
@@ -525,6 +527,70 @@ export const agePrograms: AgeProgram[] = [
   },
 ];
 
+export const ageOptionsSlim: AgeOptionSlim[] = agePrograms.map(
+  ({ id, tabLabel, ageBadge }) => ({ id, tabLabel, ageBadge })
+);
+
+export const aboutPageContent: AboutPageContent = {
+  heroEyebrow: 'TENTANG WATERMELON ISLAMIC DAYCARE',
+  heroTitle: 'Rumah kedua yang tenang, amanah, dan penuh kasih sayang di Graha Raya.',
+  heroSubtitle:
+    'Hadir dengan semangat "Hommy, Friendly, and Care!" untuk mendampingi tumbuh kembang anak usia 3 bulan hingga 6 tahun sekaligus menjadi support system tenang bagi orang tua bekerja.',
+  storyTitle: 'Selayang Pandang & Awal Perjalanan Kami',
+  storyParagraphs: [
+    'Watermelon Islamic Daycare lahir dari kepedulian nyata terhadap orang tua bekerja yang menginginkan tempat penitipan anak berskala rumah — bukan sekadar ruangan penitipan yang kaku, melainkan rumah kedua yang hangat, bersih, dan menanamkan adab Islami sejak dini dengan cara yang gembira.',
+    'Berlokasi di lingkungan perumahan asri Graha Raya (Unit 1 Dahlia Loka & Unit 2 Gardenia Loka, Serpong Utara, Tangerang Selatan), kami merancang setiap ruangan agar ramah anak, terang cahaya alami, dan terpisah antara Unit Khusus Bayi (WMD-1) dengan ruang aktivitas balita.',
+    'Sebagai layanan pengasuhan yang dekat dengan keluarga, kami terus bertumbuh bersama masukan Ayah & Bunda serta aktif dalam pembinaan resmi Program TAMASYA Kemendukbangga/BKKBN Banten, DP3AP2KB Kota Tangerang Selatan, dan Kader Posyandu RW 11 Paku Jaya.',
+  ],
+  visionTitle: 'Visi Kami',
+  visionText:
+    'Menjadi rumah kedua pilihan utama keluarga Muslim di Tangerang Selatan yang menghadirkan pengasuhan ramah anak, amanah, higienis, dan penuh cinta kasih.',
+  missionTitle: 'Misi Pengasuhan',
+  missionPoints: [
+    'Menyediakan lingkungan berskala rumah yang aman, bersih, rutin didisinfektan, dan terpantau CCTV selama jam kerja (07.00 – 19.00 WIB).',
+    'Mendukung penuh ibu menyusui melalui pengelolaan ASIP berlabel FIFO serta penyajian makanan segar halal tanpa MSG berlebih.',
+    'Menanamkan pembiasaan doa harian, mengaji ceria, dan adab mulia tanpa paksaan melalui bermain kreatif sesuai tahap usia.',
+    'Membangun kemitraan transparan bersama orang tua melalui laporan harian digital dan Rapor Tumbuh Kembang KKA berkala.',
+  ],
+  approachTitle: 'Pendekatan Tanpa Terburu-Buru (Unhurried & Ramah Anak)',
+  approachParagraphs: [
+    'Di tengah ritme kota yang serba cepat, kami meyakini bahwa masa usia dini membutuhkan ruang tumbuh yang tenang dan tidak terburu-buru. Setiap anak memiliki kecepatan adaptasi, kebiasaan makan, dan minat eksplorasi yang unik — dan tugas kami adalah mendampingi dengan sabar.',
+    'Pembelajaran berjalan lewat bermain bermakna: mengaji ceria, kolase sensorik, storytelling kisah teladan Nabi, hingga bermain playground. Setiap perkembangan dicatat secara hangat agar Ayah & Bunda tetap terhubung dengan momen kecil buah hati setiap harinya.',
+  ],
+  teamTitle: 'Tim Pengasuh & Pendamping Kami',
+  teamIntro:
+    'Kami memahami betapa besarnya keputusan orang tua saat menitipkan buah hati. Karena itu, aset terpenting Watermelon Islamic Daycare adalah tim pengasuh dan guru yang hangat, sabar, dan terus dibekali pelatihan rutin.',
+  teamChecksTitle: 'Standar Pembinaan & Kesiapsiagaan Tim',
+  teamChecks: [
+    'Mengikuti bimbingan teknis pengasuhan ramah anak & pembinaan berkala bersama instansi terkait.',
+    'Terlatih dalam manajemen penyimpanan & penghangatan ASIP (anti bingung puting) serta tahapan tekstur MPASI.',
+    'Siaga terhadap pertolongan pertama dasar, skrining suhu pagi, dan SOP penanganan anak kurang sehat.',
+    'Menjalin komunikasi harian yang terbuka dan empatik bersama Ayah & Bunda melalui laporan harian serta kegiatan keluarga.',
+  ],
+  teamProfiles: [
+    {
+      id: 'tim-wmd1',
+      name: 'Tim Pengasuh Unit WMD-1 (Baby)',
+      role: 'Pendamping Khusus Bayi Usia 3 – 12 Bulan',
+      badge: 'Pro-ASI & Bimbingan Teknis',
+      summary:
+        'Mendampingi rutinitas menyusu ASIP, tahapan MPASI, tummy time, tidur siang tenang, dan mandi sore air hangat di ruang khusus bayi yang terpisah.',
+      imageKey: 'tim-pengasuh-1',
+      imageAlt: 'Tim pengasuh unit bayi WMD-1 Watermelon Islamic Daycare',
+    },
+    {
+      id: 'tim-kka',
+      name: 'Tim Guru & Pendamping Tumbuh Kembang',
+      role: 'Kelas Toddler & Preschool (1 – 6 Tahun)',
+      badge: 'Program TAMASYA & KKA',
+      summary:
+        'Memandu mengaji ceria, pembiasaan adab & doa harian, proyek craft kreatif, storytelling, serta pencatatan Rapor Tumbuh Kembang KKA bersama Posyandu.',
+      imageKey: 'tim-pengasuh-2',
+      imageAlt: 'Tim guru dan pendamping tumbuh kembang Watermelon Islamic Daycare',
+    },
+  ],
+};
+
 export const enrichmentActivities: EnrichmentActivity[] = [
   {
     id: 'mengaji-doa',
@@ -791,6 +857,24 @@ export const faqItems: FaqItem[] = [
     question: 'Apakah tersedia masa adaptasi (penitipan harian) serta bagaimana laporan hariannya?',
     answer:
       'Ya, kami mendampingi proses adaptasi bertahap secara lembut tanpa buru-buru — orang tua juga dapat mengambil opsi penitipan harian sebelum paket bulanan agar si kecil nyaman mengenal pengasuh dan ruangannya. Setiap hari orang tua menerima laporan makan, ASIP, durasi tidur, mandi sore, dan kegiatan anak, dilengkapi pemantauan Rapor KKA berkala bersama Kader Posyandu.',
+  },
+  {
+    id: 'nilai-islami-bahasa',
+    question: 'Bagaimana pembiasaan nilai Islami dan bahasa yang digunakan sehari-hari?',
+    answer:
+      'Nilai Islami ditanamkan secara gembira tanpa paksaan melalui pembiasaan salam, doa sebelum-sesudah aktivitas, adab makan dan berteman, pengenalan huruf hijaiyah, mengaji ceria, serta kisah teladan Nabi. Komunikasi harian menggunakan Bahasa Indonesia yang santun dan hangat sebagai bahasa ibu utama (terutama bagi anak di bawah 2 tahun), diselingi pengenalan kosakata sederhana secara natural.',
+  },
+  {
+    id: 'makan-alergi',
+    question: 'Apakah makanan anak dan MPASI sudah disediakan, dan bagaimana jika anak memiliki alergi?',
+    answer:
+      'Ya, makanan sehat halal dan camilan buah disiapkan segar setiap hari tanpa tambahan MSG maupun gula-garam berlebih (khusus MPASI bayi sesuai tahapan tekstur). Daftar alergi atau pantangan makanan anak wajib dicatat saat pendaftaran agar tim dapur dan pengasuh melakukan verifikasi khusus di setiap sesi makan.',
+  },
+  {
+    id: 'pendaftaran-hari-pertama',
+    question: 'Bagaimana alur pendaftaran dan apa yang perlu disiapkan saat hari pertama masuk?',
+    answer:
+      'Langkah pertama cukup menjadwalkan kunjungan survey ke Unit Dahlia Loka atau Gardenia Loka melalui WhatsApp untuk melihat ruangan serta berdiskusi mengenai kuota dan rincian biaya. Setelah pendaftaran, orang tua menyiapkan tas perlengkapan pribadi berlabel nama (baju ganti, popok, botol minum/ASIP dalam cooler bag, alat mandi, serta catatan kebiasaan tidur/alergi anak).',
   },
 ];
 

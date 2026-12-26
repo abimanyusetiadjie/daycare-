@@ -214,6 +214,41 @@ export interface DaycareUnitOption {
   messageSuffix: string;
 }
 
+export interface AgeOptionSlim {
+  id: AgeGroupId;
+  tabLabel: string;
+  ageBadge: string;
+}
+
+export interface TeamProfileItem {
+  id: string;
+  name: string;
+  role: string;
+  badge: string;
+  summary: string;
+  imageKey: DaycareImageKey;
+  imageAlt: string;
+}
+
+export interface AboutPageContent {
+  heroEyebrow: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  storyTitle: string;
+  storyParagraphs: string[];
+  visionTitle: string;
+  visionText: string;
+  missionTitle: string;
+  missionPoints: string[];
+  approachTitle: string;
+  approachParagraphs: string[];
+  teamTitle: string;
+  teamIntro: string;
+  teamChecksTitle: string;
+  teamChecks: string[];
+  teamProfiles: TeamProfileItem[];
+}
+
 export interface FooterContent {
   closingNote: string;
   phoneDisplay: string;

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { ArrowRight, Check, Clock } from 'lucide-react';
 import type { AgeGroupId, AgeProgram } from '../../data/types';
 import { openTourSheet } from '../../stores/uiStore';
-import type { OptimizedImageAsset } from './HeroCarousel';
+import type { OptimizedImageAsset } from '../../utils/images';
 
 export interface RoomsAndProgramsProps {
   programs: AgeProgram[];
@@ -31,7 +31,8 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
           return (
             <article
               key={program.id}
-              className={`bg-white border flex flex-col transition-colors ${
+              id={program.id}
+              className={`scroll-mt-24 bg-white border flex flex-col transition-colors ${
                 isSelected ? 'border-emerald/60 shadow-[0_12px_32px_rgba(1,79,67,0.07)]' : 'border-hairline'
               }`}
             >

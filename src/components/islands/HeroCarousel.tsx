@@ -1,17 +1,17 @@
 import { useEffect, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight, MapPin, MessageCircle } from 'lucide-react';
-import type { HeroSlide } from '../../data/types';
 import { openTourSheet } from '../../stores/uiStore';
 
-export interface OptimizedImageAsset {
+export interface ResolvedHeroSlide {
+  id: string;
+  imageAlt: string;
   src: string;
   width: number;
   height: number;
 }
 
 export interface HeroCarouselProps {
-  slides: HeroSlide[];
-  images: Record<string, OptimizedImageAsset>;
+  slides: ResolvedHeroSlide[];
   trustBadges: string[];
   instagramUrl: string;
   googleMapsUrl: string;
@@ -20,7 +20,6 @@ export interface HeroCarouselProps {
 
 export default function HeroCarousel({
   slides,
-  images,
   trustBadges,
   instagramUrl,
   googleMapsUrl,
@@ -51,23 +50,18 @@ export default function HeroCarousel({
     setActiveIndex((prev) => (prev + 1) % slides.length);
   };
 
-  const activeSlide = slides[activeIndex] ?? slides[0];
-
   return (
-    <section id="beranda" aria-label="Sorotan Watermelon Islamic Daycare" className="bg-paper">
-      {/* Sentia-style Centered Framed Full-Bleed Hero Stage */}
+    <section id="beranda" aria-label="Galeri Sorotan Watermelon Islamic Daycare" className="bg-paper">
+      {/* 100% Pure Sentia Early Learning Uncluttered Full-Bleed Photo Stage */}
       <div className="max-w-[1240px] mx-auto px-0 sm:px-6 lg:px-8 pt-0 sm:pt-4">
         <div
-          className="relative overflow-hidden bg-emerald-dark h-[520px] sm:h-[560px] lg:h-[640px]"
+          className="relative overflow-hidden bg-emerald-dark aspect-[4/3] sm:aspect-[16/9] lg:h-[600px] lg:aspect-auto"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* Slide Photographs */}
+          {/* Pure Editorial Photographs — Zero Text Covering Faces */}
           {slides.map((slide, index) => {
-            const img = images[slide.imageKey];
             const isActive = index === activeIndex;
-            if (!img) return null;
-
             return (
               <div
                 key={slide.id}
@@ -77,19 +71,19 @@ export default function HeroCarousel({
                 }`}
               >
                 <img
-                  src={img.src}
+                  src={slide.src}
                   alt={slide.imageAlt}
-                  width={img.width}
-                  height={img.height}
+                  width={slide.width}
+                  height={slide.height}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   fetchPriority={index === 0 ? 'high' : 'auto'}
                   decoding={index === 0 ? 'sync' : 'async'}
-                  className="w-full h-full object-cover object-[50%_24%]"
+                  className="w-full h-full object-cover object-[50%_28%]"
                 />
-                {/* Soft Deep-Emerald Scrim: keeps faces bright above while grounding bottom typography */}
+                {/* Very subtle bottom edge vignette only for slide indicators & scroll cue */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#012922]/90 via-[#012922]/32 to-transparent"
+                  className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#012922]/45 to-transparent"
                 />
               </div>
             );
@@ -152,7 +146,7 @@ export default function HeroCarousel({
             type="button"
             onClick={goPrev}
             aria-label="Slide sebelumnya"
-            className="hidden sm:inline-flex items-center justify-center w-11 h-11 absolute left-4 top-1/2 -translate-y-1/2 z-20 text-white/85 hover:text-white bg-[#013B32]/30 hover:bg-[#013B32]/60 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 text-white/90 hover:text-white bg-[#013B32]/25 hover:bg-[#013B32]/55 transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
           </button>
@@ -160,88 +154,55 @@ export default function HeroCarousel({
             type="button"
             onClick={goNext}
             aria-label="Slide berikutnya"
-            className="hidden sm:inline-flex items-center justify-center w-11 h-11 absolute right-4 top-1/2 -translate-y-1/2 z-20 text-white/85 hover:text-white bg-[#013B32]/30 hover:bg-[#013B32]/60 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 text-white/90 hover:text-white bg-[#013B32]/25 hover:bg-[#013B32]/55 transition-colors cursor-pointer"
           >
             <ChevronRight className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
           </button>
 
-          {/* Editorial Headline & Lovely Sunshine "Rumah Kedua" Value Proposition */}
-          <div className="absolute inset-x-0 bottom-0 z-20 px-5 sm:px-10 lg:px-14 pb-8 sm:pb-11 pt-20">
-            <div className="max-w-2xl space-y-2.5 sm:space-y-3.5">
-              <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-blush">
-                {activeSlide.eyebrow}
-              </p>
-
-              <h1 className="font-serif text-[25px] sm:text-[36px] lg:text-[42px] font-medium leading-[1.16] tracking-[-0.015em] text-white">
-                {activeSlide.headline}
-              </h1>
-
-              <p className="text-[13.5px] sm:text-[15.5px] leading-relaxed text-white/90 max-w-xl tabular-nums">
-                {activeSlide.subheadline}
-              </p>
-
-              {/* Mobile shows primary Gold CTA here; Desktop uses Sentia's signature top-right Gold CTA + crisp bottom secondary links */}
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => openTourSheet(undefined, 'weekday-morning')}
-                  className="sentia-btn-gold md:hidden !px-6"
-                >
-                  Jadwalkan Kunjungan
-                </button>
-                <a
-                  href="#tentang"
-                  className="inline-flex items-center justify-center min-h-12 px-6 border border-white/80 text-white text-xs font-semibold uppercase tracking-[0.14em] hover:bg-white hover:text-emerald transition-colors"
-                >
-                  Kenali Rumah Kedua Kami
-                </a>
-                <button
-                  type="button"
-                  onClick={() => openTourSheet(undefined, 'ask-fee-only')}
-                  className="hidden sm:inline-flex items-center justify-center min-h-12 px-6 bg-white/15 hover:bg-white/25 text-white border border-white/35 text-xs font-semibold uppercase tracking-[0.14em] transition-colors cursor-pointer"
-                >
-                  Tanya Kuota &amp; Biaya
-                </button>
-              </div>
+          {/* Bottom Bar: Slide Indicators + Sentia Centered Scroll Chevron */}
+          <div className="absolute inset-x-0 bottom-3 sm:bottom-5 z-20 px-4 sm:px-8 flex items-center justify-between">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Pilih foto sorotan">
+              {slides.map((slide, index) => {
+                const isActive = index === activeIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Tampilkan slide ${index + 1}`}
+                    onClick={() => setActiveIndex(index)}
+                    className="inline-flex items-center justify-center min-h-11 px-1 cursor-pointer"
+                  >
+                    <span
+                      className={`block h-1.5 transition-all ${
+                        isActive ? 'w-7 bg-gold' : 'w-3 bg-white/60 hover:bg-white/90'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Slide Indicators + Scroll Cue */}
-            <div className="mt-6 flex items-center justify-between">
-              <div className="flex items-center gap-2" role="tablist" aria-label="Pilih foto sorotan">
-                {slides.map((slide, index) => {
-                  const isActive = index === activeIndex;
-                  return (
-                    <button
-                      key={slide.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`Tampilkan slide ${index + 1}`}
-                      onClick={() => setActiveIndex(index)}
-                      className="inline-flex items-center justify-center min-h-11 px-1 cursor-pointer"
-                    >
-                      <span
-                        className={`block h-1.5 transition-all ${
-                          isActive ? 'w-8 bg-gold' : 'w-3 bg-white/50 hover:bg-white/80'
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
+            <a
+              href="#tentang"
+              aria-label="Gulir ke pengantar Watermelon Islamic Daycare"
+              className="hidden sm:inline-flex items-center justify-center w-11 h-11 text-white/90 hover:text-white transition-colors"
+            >
+              <ChevronDown className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
+            </a>
 
-              <a
-                href="#tentang"
-                aria-label="Gulir ke cerita Watermelon Islamic Daycare"
-                className="hidden sm:inline-flex items-center justify-center w-11 h-11 text-white/80 hover:text-white transition-colors"
-              >
-                <ChevronDown className="w-6 h-6" strokeWidth={1.5} aria-hidden="true" />
-              </a>
-            </div>
+            <button
+              type="button"
+              onClick={() => openTourSheet(undefined, 'weekday-morning')}
+              className="sentia-btn-gold md:hidden !min-h-11 !py-2 !px-4 !text-[10.5px]"
+            >
+              Jadwalkan Kunjungan
+            </button>
           </div>
         </div>
 
-        {/* Calm Editorial Trust Ribbon (Lovely Sunshine Indonesian Parent Reassurance) */}
+        {/* Calm Editorial Trust Ribbon Directly Underneath Pure Hero Photo */}
         <div className="bg-cream border-x border-b border-hairline px-4 sm:px-8 py-4">
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-[13px] font-medium tracking-[0.04em] text-emerald">
             {trustBadges.map((badge, index) => (

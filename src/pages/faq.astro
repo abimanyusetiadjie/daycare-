@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/static/Navbar.astro';
+import Footer from '../components/static/Footer.astro';
+import FaqAccordion from '../components/islands/FaqAccordion';
+import InlineConsultationForm from '../components/islands/InlineConsultationForm';
+import {
+  ageOptionsSlim,
+  daycareUnitOptions,
+  faqItems,
+  footerContent,
+  siteConfig,
+  tourBookingOptions,
+} from '../data/daycare';
+---
+
+<BaseLayout
+  title={`FAQ & Panduan Orang Tua — ${siteConfig.brandName} Graha Raya`}
+  description="Jawaban lengkap atas pertanyaan penting orang tua di Watermelon Islamic Daycare Graha Raya: SOP anak demam, jam jemput 07.00–19.00 WIB, penitipan ASIP & MPASI, alergi, adaptasi, serta jadwal survey 2 unit."
+>
+  <Navbar />
+
+  <main>
+    <!-- Clean Editorial Subpage Header -->
+    <section id="beranda" class="bg-cream border-b border-hairline py-14 sm:py-20">
+      <div class="max-w-[920px] mx-auto px-5 sm:px-6 text-center space-y-4">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold">
+          PANDUAN OPERASIONAL &amp; TRANSPARANSI
+        </p>
+        <h1 class="font-serif text-[28px] sm:text-[38px] lg:text-[42px] leading-[1.2] text-emerald font-normal">
+          Pertanyaan yang Paling Sering Ditanyakan Orang Tua
+        </h1>
+        <p class="text-[15px] sm:text-[16px] leading-relaxed text-secondary max-w-2xl mx-auto">
+          Kami merangkum jawaban jujur atas hal-hal praktis yang paling diperhatikan Ayah &amp; Bunda — mulai dari protokol kesehatan, manajemen ASIP, hingga prosedur survey kedua unit Graha Raya.
+        </p>
+      </div>
+    </section>
+
+    <!-- Complete 8 Operational FAQs -->
+    <section class="py-14 sm:py-20 bg-paper">
+      <div class="max-w-[920px] mx-auto px-5 sm:px-6 space-y-10">
+        <FaqAccordion client:visible items={faqItems} />
+
+        <!-- Quick Practical Summary Strip -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+          <div class="bg-cream border border-hairline p-5 space-y-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+              JAM OPERASIONAL
+            </p>
+            <p class="text-sm font-semibold text-emerald tabular-nums">
+              {siteConfig.operatingHours.weekdays}
+            </p>
+            <p class="text-xs text-secondary">{siteConfig.operatingHours.saturday}</p>
+          </div>
+
+          <div class="bg-cream border border-hairline p-5 space-y-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+              UNIT 1 · DAHLIA LOKA
+            </p>
+            <p class="text-sm font-semibold text-emerald">{siteConfig.address.street}</p>
+            <p class="text-xs text-secondary tabular-nums">Admin: {footerContent.phoneDisplay}</p>
+          </div>
+
+          <div class="bg-cream border border-hairline p-5 space-y-1.5">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold">
+              {siteConfig.secondaryUnit.name}
+            </p>
+            <p class="text-sm font-semibold text-emerald">{siteConfig.secondaryUnit.street}</p>
+            <p class="text-xs text-secondary tabular-nums">
+              Admin Unit 2: {siteConfig.secondaryUnit.phoneDisplay}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Still Have Questions? Direct Consultation Form -->
+    <section class="py-14 sm:py-20 bg-cream border-t border-hairline">
+      <div class="max-w-[760px] mx-auto px-5 sm:px-6 space-y-6">
+        <header class="text-center space-y-2">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+            MASIH ADA PERTANYAAN KHUSUS?
+          </p>
+          <h2 class="sentia-section-heading text-[22px] sm:text-[28px]">
+            DISKUSIKAN LANGSUNG DENGAN ADMIN KAMI
+          </h2>
+        </header>
+
+        <InlineConsultationForm
+          client:visible
+          brandName={siteConfig.brandName}
+          whatsappNumber={siteConfig.whatsappNumber}
+          ageOptions={ageOptionsSlim}
+          bookingOptions={tourBookingOptions}
+          unitOptions={daycareUnitOptions}
+        />
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

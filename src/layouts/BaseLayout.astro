@@ -7,7 +7,7 @@ import JsonLd from '../components/static/JsonLd.astro';
 import TourBookingSheet from '../components/islands/TourBookingSheet';
 import FloatingConsultPill from '../components/islands/FloatingConsultPill';
 import {
-  agePrograms,
+  ageOptionsSlim,
   daycareUnitOptions,
   siteConfig,
   tourBookingOptions,
@@ -60,7 +60,7 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
       client:idle
       brandName={siteConfig.brandName}
       whatsappNumber={siteConfig.whatsappNumber}
-      programs={agePrograms}
+      ageOptions={ageOptionsSlim}
       bookingOptions={tourBookingOptions}
       unitOptions={daycareUnitOptions}
     />

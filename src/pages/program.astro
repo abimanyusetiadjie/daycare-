@@ -1,0 +1,188 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/static/Navbar.astro';
+import Footer from '../components/static/Footer.astro';
+import RoomsAndPrograms from '../components/islands/RoomsAndPrograms';
+import InlineConsultationForm from '../components/islands/InlineConsultationForm';
+import {
+  ageOptionsSlim,
+  agePrograms,
+  careStandards,
+  daycareImages,
+  daycareUnitOptions,
+  enrichmentActivities,
+  siteConfig,
+  tourBookingOptions,
+} from '../data/daycare';
+import { optimizeImagesForKeys } from '../utils/images';
+
+const programImgMap = await optimizeImagesForKeys(
+  agePrograms.map((p) => p.imageKey),
+  { maxWidth: 680, quality: 78 }
+);
+
+const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
+---
+
+<BaseLayout
+  title={`Program & Ruang Kelas — ${siteConfig.brandName} Graha Raya`}
+  description="Program pengasuhan usia 3 bulan hingga 6 tahun (Unit Bayi WMD-1, Toddler, Preschool), jadwal harian spesifik usia, program pengayaan Islami, serta contoh menu sehat non-MSG & protokol ASIP."
+>
+  <Navbar />
+
+  <main>
+    <!-- Sentia /ourrooms Subpage Hero Banner -->
+    <section id="beranda" class="bg-paper px-0 sm:px-6 lg:px-8 pt-0 sm:pt-4">
+      <div class="max-w-[1240px] mx-auto relative overflow-hidden h-[320px] sm:h-[400px] flex items-end bg-emerald-dark">
+        <Image
+          src={daycareImages['hero-slide-2']}
+          alt="Aktivitas belajar sambil bermain, kolase kreatif, dan cerita di kelas Watermelon Islamic Daycare"
+          width={1200}
+          format="webp"
+          quality={78}
+          loading="eager"
+          fetchpriority="high"
+          class="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          class="absolute inset-0 bg-gradient-to-t from-[#012922]/85 via-[#012922]/35 to-transparent"
+        />
+
+        <div class="hidden md:block absolute top-6 right-8 z-20">
+          <button
+            type="button"
+            data-open-tour
+            data-visit-slot="ask-fee-only"
+            class="sentia-btn-gold !min-h-[44px] !py-2.5 !px-6"
+          >
+            Tanya Kuota &amp; Biaya
+          </button>
+        </div>
+
+        <div class="relative z-10 max-w-3xl px-6 sm:px-10 lg:px-14 pb-10 sm:pb-12 text-white space-y-3">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-blush tabular-nums">
+            RUANG &amp; PROGRAM · USIA 3 BULAN – 6 TAHUN
+          </p>
+          <h1 class="font-serif text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.2] font-normal">
+            Pendampingan terukur di setiap tahap tumbuh kembang si kecil.
+          </h1>
+          <p class="text-sm sm:text-[15.5px] leading-relaxed text-white/90 max-w-2xl">
+            Ruang terpisah antara Unit Bayi WMD-1, Toddler, dan Preschool — dilengkapi jadwal harian spesifik usia, pilihan Full Day / Half Day / Harian, serta pembiasaan Islami ceria.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full 3 Rooms + Interactive Age-Specific Circadian Daily Schedule Explorer -->
+    <section class="py-14 sm:py-20 bg-paper">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 space-y-12">
+        <header class="text-center max-w-2xl mx-auto space-y-2.5">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+            PILIH KELAS SESUAI USIA ANAK
+          </p>
+          <h2 class="sentia-section-heading text-[24px] sm:text-[30px]">
+            UNIT BAYI WMD-1, TODDLER &amp; PRESCHOOL
+          </h2>
+          <p class="text-[15px] leading-relaxed text-secondary">
+            Bandingkan fokus stimulasi tiap kelas lalu jelajahi alur ritme harian dari pagi hingga pulang di bagian bawah kartu.
+          </p>
+        </header>
+
+        <RoomsAndPrograms client:visible programs={agePrograms} images={programImgMap} />
+      </div>
+    </section>
+
+    <!-- 6 Program Pengayaan & Pembiasaan Islami -->
+    <section class="py-14 sm:py-20 bg-cream border-y border-hairline">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8 space-y-10">
+        <header class="text-center max-w-2xl mx-auto space-y-2.5">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+            BELAJAR SAMBIL BERMAIN TANPA PAKSAAN
+          </p>
+          <h2 class="sentia-section-heading text-[24px] sm:text-[30px]">
+            PROGRAM PENGAYAAN &amp; PEMBIASAAN ISLAMI
+          </h2>
+        </header>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {
+            enrichmentActivities.map((activity, idx) => (
+              <div class="bg-white border border-hairline p-6 space-y-2.5">
+                <span class="inline-block text-xs font-semibold tracking-[0.14em] text-gold tabular-nums">
+                  0{idx + 1}
+                </span>
+                <h3 class="font-serif text-[20px] text-emerald leading-snug">{activity.title}</h3>
+                <p class="text-[14px] leading-relaxed text-secondary">{activity.description}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Nutrisi, Contoh Menu 3 Hari & Protokol ASIP + Inline Consultation Form -->
+    <section class="py-14 sm:py-20 bg-paper">
+      <div class="max-w-[1160px] mx-auto px-5 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+          {
+            nutritionStandard && (
+              <div class="space-y-6">
+                <div class="space-y-2">
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+                    NUTRISI HARIAN &amp; DUKUNGAN IBU MENYUSUI
+                  </p>
+                  <h2 class="sentia-section-heading text-[24px] sm:text-[28px] leading-snug">
+                    {nutritionStandard.sheetTitle}
+                  </h2>
+                  <p class="text-[15px] leading-relaxed text-secondary">
+                    {nutritionStandard.sheetIntro}
+                  </p>
+                </div>
+
+                <div class="space-y-3">
+                  {nutritionStandard.sopHighlights.map((item) => (
+                    <div class="bg-cream border border-hairline p-5 space-y-1.5">
+                      <h3 class="font-sans text-sm font-semibold text-emerald">{item.label}</h3>
+                      <p class="text-[13.5px] leading-relaxed text-secondary tabular-nums">
+                        {item.detail}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                {nutritionStandard.sampleBox && (
+                  <div class="bg-emerald-soft border border-emerald/20 p-5 space-y-3">
+                    <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald">
+                      {nutritionStandard.sampleBox.title}
+                    </p>
+                    <ul class="space-y-2 text-[13.5px] leading-relaxed text-primary">
+                      {nutritionStandard.sampleBox.items.map((sample) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="text-gold font-bold" aria-hidden="true">•</span>
+                          <span>{sample}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )
+          }
+
+          <InlineConsultationForm
+            client:visible
+            brandName={siteConfig.brandName}
+            whatsappNumber={siteConfig.whatsappNumber}
+            ageOptions={ageOptionsSlim}
+            bookingOptions={tourBookingOptions}
+            unitOptions={daycareUnitOptions}
+          />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>

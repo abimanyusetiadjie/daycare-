@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CheckCircle2, ClipboardCheck, Heart, Sparkles } from 'lucide-react';
 import type { DailyReportPreview, DailyTimelineStep } from '../../data/types';
-import type { OptimizedImageAsset } from './HeroCarousel';
+import type { OptimizedImageAsset } from '../../utils/images';
 
 export interface DailyJourneySectionProps {
   steps: DailyTimelineStep[];

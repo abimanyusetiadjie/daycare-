@@ -3,7 +3,7 @@ import { useStore } from '@nanostores/react';
 import { MessageCircle } from 'lucide-react';
 import type {
   AgeGroupId,
-  AgeProgram,
+  AgeOptionSlim,
   DaycareUnitOption,
   TourBookingOption,
   VisitSlotId,
@@ -15,7 +15,7 @@ import ResponsiveSheet from '../ui/ResponsiveSheet';
 export interface TourBookingSheetProps {
   brandName: string;
   whatsappNumber: string;
-  programs: AgeProgram[];
+  ageOptions: AgeOptionSlim[];
   bookingOptions: TourBookingOption[];
   unitOptions: DaycareUnitOption[];
 }
@@ -23,7 +23,7 @@ export interface TourBookingSheetProps {
 export default function TourBookingSheet({
   brandName,
   whatsappNumber,
-  programs,
+  ageOptions,
   bookingOptions,
   unitOptions,
 }: TourBookingSheetProps) {
@@ -39,7 +39,7 @@ export default function TourBookingSheet({
     }
   }, [isOpen, preselectedAge, preselectedVisitSlot]);
 
-  const activeProgram = programs.find((p) => p.id === selectedAge) ?? programs[0];
+  const activeProgram = ageOptions.find((p) => p.id === selectedAge) ?? ageOptions[0];
   const activeOption =
     bookingOptions.find((o) => o.id === selectedVisitSlot) ?? bookingOptions[0];
   const activeUnit = unitOptions.find((u) => u.id === selectedUnitId) ?? unitOptions[0];
@@ -94,7 +94,7 @@ export default function TourBookingSheet({
             1. Usia Buah Hati
           </legend>
           <div className="grid grid-cols-3 gap-2">
-            {programs.map((program) => {
+            {ageOptions.map((program) => {
               const active = program.id === selectedAge;
               return (
                 <button
