@@ -32,10 +32,10 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
   <Navbar />
 
   <main>
-    <!-- Full-Bleed Subpage Hero (Under Transparent Header) -->
+    <!-- Full-Bleed Subpage Hero (Photo Clear & Unobstructed on Mobile) -->
     <section
       id="beranda"
-      class="relative w-full min-h-[58dvh] sm:min-h-[64dvh] flex items-end overflow-hidden bg-cream"
+      class="relative w-full min-h-[64dvh] sm:min-h-[64dvh] flex items-end overflow-hidden bg-cream"
     >
       <Image
         src={daycareImages['hero-slide-2']}
@@ -45,25 +45,25 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
         quality={80}
         loading="eager"
         fetchpriority="high"
-        class="absolute inset-0 w-full h-full object-cover object-center"
+        class="absolute inset-0 w-full h-full object-cover object-[50%_20%] sm:object-center"
       />
       <div
         aria-hidden="true"
-        class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/32 to-transparent"
+        class="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/32 to-transparent"
       />
       <div
         aria-hidden="true"
-        class="absolute inset-0 bg-gradient-to-t from-[#1F3A2E]/72 via-[#1F3A2E]/24 to-transparent"
+        class="absolute inset-x-0 bottom-0 h-[46%] sm:h-[58%] bg-gradient-to-t from-[#1D352A]/80 via-[#1D352A]/30 to-transparent"
       />
 
-      <div class="relative z-10 w-full max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 pt-32 pb-12 sm:pb-16 text-white space-y-4">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/75 tabular-nums">
-          RUANG &amp; PROGRAM · USIA 3 BULAN – 6 TAHUN
+      <div class="relative z-10 w-full max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 pt-28 pb-7 sm:pb-14 text-white space-y-2.5 sm:space-y-4">
+        <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80 tabular-nums">
+          RUANG &amp; PROGRAM · USIA 3 BLN – 6 THN
         </p>
-        <h1 class="font-serif text-[32px] sm:text-[46px] lg:text-[52px] leading-[1.12] font-light max-w-3xl">
+        <h1 class="font-serif text-[26px] sm:text-[44px] lg:text-[50px] leading-[1.14] font-light max-w-3xl">
           Pendampingan terukur di setiap tahap tumbuh kembang ananda.
         </h1>
-        <p class="text-[15px] sm:text-[16.5px] leading-relaxed text-white/85 max-w-2xl">
+        <p class="hidden sm:block text-[16px] leading-relaxed text-white/88 max-w-2xl">
           Terpisah antara Unit Bayi WMD-1, Toddler, dan Preschool — lengkap dengan jadwal harian spesifik usia serta 6 pengayaan Islami &amp; Montessori.
         </p>
       </div>
