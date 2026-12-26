@@ -150,7 +150,10 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div
+          key={selectedProgram.id}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 animate-tab-enter"
+        >
           {selectedProgram.dailyRhythm.map((step) => (
             <div
               key={`${selectedProgram.id}-${step.time}`}

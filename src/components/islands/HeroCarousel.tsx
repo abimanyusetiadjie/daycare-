@@ -40,9 +40,11 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
 
   const handleTouchStart = (event: TouchEvent<HTMLElement>) => {
     touchStartXRef.current = event.touches[0]?.clientX ?? null;
+    setIsPaused(true);
   };
 
   const handleTouchEnd = (event: TouchEvent<HTMLElement>) => {
+    setIsPaused(false);
     if (touchStartXRef.current === null) return;
     const endX = event.changedTouches[0]?.clientX ?? touchStartXRef.current;
     const deltaX = endX - touchStartXRef.current;
@@ -172,13 +174,23 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
                       aria-selected={active}
                       aria-label={`Tampilkan foto ${index + 1}`}
                       onClick={() => setActiveIndex(index)}
-                      className="py-1.5 cursor-pointer"
+                      className="py-2 cursor-pointer"
                     >
                       <span
-                        className={`block h-[2px] rounded-full transition-all duration-300 ${
-                          active ? 'w-8 sm:w-10 bg-white' : 'w-4 sm:w-5 bg-white/40 hover:bg-white/70'
+                        className={`block h-[2.5px] rounded-full overflow-hidden transition-all duration-300 ${
+                          active
+                            ? 'w-10 sm:w-12 bg-white/30'
+                            : 'w-4 sm:w-5 bg-white/35 hover:bg-white/65'
                         }`}
-                      />
+                      >
+                        {active && (
+                          <span
+                            key={`progress-${activeIndex}`}
+                            className="block w-full h-full rounded-full bg-white animate-hero-progress"
+                            style={{ animationPlayState: isPaused ? 'paused' : 'running' }}
+                          />
+                        )}
+                      </span>
                     </button>
                   );
                 })}

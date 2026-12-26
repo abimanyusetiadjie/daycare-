@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import type { FaqItem } from '../../data/types';
 
 export interface FaqAccordionProps {
@@ -31,34 +31,47 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
                 onClick={() => toggleItem(item.id)}
                 className="w-full min-h-[64px] py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
               >
-                <span className="flex items-baseline gap-4">
+                <span className="flex items-baseline gap-3.5 sm:gap-4">
                   <span className="text-[11px] font-semibold tracking-[0.14em] text-muted tabular-nums shrink-0">
                     0{index + 1}
                   </span>
-                  <span className="font-serif text-[18px] sm:text-[20px] font-normal leading-snug text-primary group-hover:text-emerald transition-colors">
+                  <span className="font-serif text-[17.5px] sm:text-[20px] font-normal leading-snug text-primary group-hover:text-emerald transition-colors">
                     {item.question}
                   </span>
                 </span>
-                <span className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-hairline text-emerald shrink-0 transition-colors group-hover:border-emerald">
-                  {isOpen ? (
-                    <Minus className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-                  ) : (
-                    <Plus className="w-4 h-4" strokeWidth={1.6} aria-hidden="true" />
-                  )}
+                <span
+                  className={`inline-flex items-center justify-center w-9 h-9 rounded-full border shrink-0 transition-all duration-300 ${
+                    isOpen
+                      ? 'border-emerald bg-mint text-emerald'
+                      : 'border-hairline text-emerald group-hover:border-emerald'
+                  }`}
+                >
+                  <Plus
+                    className={`w-4 h-4 transition-transform duration-300 ease-out ${
+                      isOpen ? 'rotate-45' : 'rotate-0'
+                    }`}
+                    strokeWidth={1.7}
+                    aria-hidden="true"
+                  />
                 </span>
               </button>
             </h3>
 
+            {/* Silky Smooth CSS Grid Accordion Expand/Collapse */}
             <div
               id={panelId}
               role="region"
               aria-labelledby={triggerId}
-              hidden={!isOpen}
-              className="pb-6 pl-8 sm:pl-9 pr-4"
+              aria-hidden={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+              }`}
             >
-              <p className="text-[14.5px] leading-[1.8] text-secondary tabular-nums max-w-2xl">
-                {item.answer}
-              </p>
+              <div className="overflow-hidden">
+                <p className="pb-6 pl-8 sm:pl-9 pr-4 text-[14.5px] leading-[1.8] text-secondary tabular-nums max-w-2xl">
+                  {item.answer}
+                </p>
+              </div>
             </div>
           </div>
         );

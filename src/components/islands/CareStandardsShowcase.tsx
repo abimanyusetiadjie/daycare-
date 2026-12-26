@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react';
 import { useStore } from '@nanostores/react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import type { CareStandardItem, SopId } from '../../data/types';
@@ -14,12 +15,56 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
   const activeSopId = useStore(activeSopStore);
   const activeItem = items.find((item) => item.id === activeSopId) ?? null;
 
+  const trackRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef(false);
+  const [activeCardIdx, setActiveCardIdx] = useState(0);
+
   const handleOpen = (id: SopId) => openSopSheet(id);
+
+  const handleTrackScroll = () => {
+    if (rafRef.current) return;
+    rafRef.current = true;
+    window.requestAnimationFrame(() => {
+      rafRef.current = false;
+      const track = trackRef.current;
+      if (!track) return;
+      const children = Array.from(track.children).filter(
+        (el): el is HTMLElement => el instanceof HTMLElement
+      );
+      if (children.length === 0) return;
+      const trackCenter = track.scrollLeft + track.clientWidth * 0.5;
+      let closest = 0;
+      let minDist = Infinity;
+      for (let i = 0; i < children.length; i++) {
+        const child = children[i];
+        const center = child.offsetLeft + child.offsetWidth * 0.5;
+        const dist = Math.abs(center - trackCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closest = i;
+        }
+      }
+      setActiveCardIdx(closest);
+    });
+  };
+
+  const scrollToCard = (idx: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const child = track.children[idx];
+    if (!(child instanceof HTMLElement)) return;
+    const left = child.offsetLeft - (track.clientWidth - child.offsetWidth) * 0.5;
+    track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  };
 
   return (
     <>
       {/* Mobile: Edge-to-Edge Full-Image Swipe Lookbook | Desktop: Large 2x2 Architectural Gallery */}
-      <div className="-mx-5 px-5 sm:mx-0 sm:px-0 flex md:grid md:grid-cols-2 gap-4 md:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0">
+      <div
+        ref={trackRef}
+        onScroll={handleTrackScroll}
+        className="-mx-5 px-5 sm:mx-0 sm:px-0 flex md:grid md:grid-cols-2 gap-4 md:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0"
+      >
         {items.map((item, idx) => {
           const img = images[item.imageKey];
           const isPortrait =
@@ -31,7 +76,7 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
               type="button"
               onClick={() => handleOpen(item.id)}
               aria-haspopup="dialog"
-              className="group relative shrink-0 w-[85vw] max-w-[360px] md:w-auto md:max-w-none snap-center text-left overflow-hidden rounded-2xl bg-cream aspect-[4/5] md:aspect-[4/3] cursor-pointer focus-visible:outline-offset-2"
+              className="group relative shrink-0 w-[85vw] max-w-[360px] md:w-auto md:max-w-none snap-center text-left overflow-hidden rounded-2xl bg-cream aspect-[4/5] md:aspect-[4/3] active:scale-[0.99] transition-transform duration-200 cursor-pointer focus-visible:outline-offset-2"
             >
               {img && (
                 <img
@@ -54,16 +99,16 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
               />
 
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white space-y-2.5">
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white/75 tabular-nums">
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white/80 tabular-nums">
                   0{idx + 1} · {item.editorialTag}
                 </p>
                 <h3 className="font-serif text-[23px] sm:text-[27px] font-light leading-[1.2] text-white">
                   {item.title}
                 </h3>
-                <p className="text-[13.5px] sm:text-[14.5px] leading-relaxed text-white/85 max-w-md">
+                <p className="text-[13.5px] sm:text-[14.5px] leading-relaxed text-white/88 max-w-md">
                   {item.cardSummary}
                 </p>
-                <span className="inline-flex items-center gap-2 pt-2 text-xs font-semibold tracking-[0.04em] text-white border-b border-white/45 group-hover:border-white pb-0.5 transition-colors">
+                <span className="inline-flex items-center gap-2 pt-2 text-xs font-semibold tracking-[0.04em] text-white border-b border-white/50 group-hover:border-white pb-0.5 transition-colors">
                   <span>Baca SOP &amp; Rincian</span>
                   <ArrowRight
                     className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1"
@@ -77,13 +122,32 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
         })}
       </div>
 
-      {/* Subtle Mobile Swipe Cue */}
-      <p className="md:hidden text-center text-[11px] font-medium tracking-[0.12em] uppercase text-muted mt-3">
-        Geser untuk melihat 4 pilar &rarr;
-      </p>
+      {/* Live Interactive Mobile Dot Indicator */}
+      <div className="md:hidden mt-3 flex items-center justify-center gap-2.5">
+        <div className="flex items-center gap-1.5" role="group" aria-label="Indikator kartu pilar SOP">
+          {items.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => scrollToCard(idx)}
+              aria-label={`Tampilkan pilar ${idx + 1}: ${item.title}`}
+              aria-current={idx === activeCardIdx ? 'true' : 'false'}
+              className="py-2 px-0.5 cursor-pointer"
+            >
+              <span
+                className="block carousel-dot"
+                data-active={idx === activeCardIdx ? 'true' : 'false'}
+              />
+            </button>
+          ))}
+        </div>
+        <span className="text-[11px] font-medium text-muted tabular-nums">
+          0{activeCardIdx + 1} / 0{items.length}
+        </span>
+      </div>
 
       {/* Quiet Editorial Action Row */}
-      <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-3.5">
+      <div className="mt-9 sm:mt-12 flex flex-wrap items-center justify-center gap-3.5">
         <button
           type="button"
           onClick={() => openTourSheet(undefined, 'weekday-morning')}

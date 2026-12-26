@@ -125,6 +125,14 @@
     transform: translateY(-1px);
   }
 
+  .btn-coral:active,
+  .btn-emerald:active,
+  .btn-light-hero:active,
+  .btn-ghost-hero:active,
+  .btn-soft:active {
+    transform: scale(0.975);
+  }
+
   .btn-emerald {
     display: inline-flex;
     align-items: center;
@@ -329,6 +337,26 @@ html.js-reveal [data-reveal="visible"] {
   }
 }
 
+@keyframes hero-progress-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tab-fade-lift {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-sheet-backdrop {
   animation: sheet-backdrop-in 220ms var(--ease-editorial) both;
 }
@@ -341,6 +369,46 @@ html.js-reveal [data-reveal="visible"] {
   animation: menu-pop-in 220ms var(--ease-editorial) both;
 }
 
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: hero-progress-fill 6500ms linear forwards;
+}
+
+.animate-tab-enter {
+  animation: tab-fade-lift 300ms var(--ease-editorial) both;
+}
+
+/* Subtle Image Scale-Settle inside Revealed Sections */
+html.js-reveal [data-reveal] [data-img-settle] {
+  transform: scale(1.035);
+  transition: transform 850ms var(--ease-editorial);
+}
+
+html.js-reveal [data-reveal="visible"] [data-img-settle] {
+  transform: scale(1);
+}
+
+/* Carousel Dot States with Expanded Touch Hit-Area */
+.carousel-dot {
+  position: relative;
+  height: 6px;
+  width: 6px;
+  border-radius: 9999px;
+  background-color: rgba(45, 98, 76, 0.24);
+  transition: width 260ms var(--ease-editorial), background-color 260ms ease;
+}
+
+.carousel-dot::after {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
+
+.carousel-dot[data-active="true"] {
+  width: 24px;
+  background-color: var(--color-emerald);
+}
+
 @media (min-width: 768px) {
   .animate-sheet-panel {
     animation: sheet-slide-left 260ms var(--ease-editorial) both;
@@ -350,7 +418,14 @@ html.js-reveal [data-reveal="visible"] {
 @media (prefers-reduced-motion: reduce) {
   .animate-sheet-backdrop,
   .animate-sheet-panel,
-  .animate-menu-card {
+  .animate-menu-card,
+  .animate-hero-progress,
+  .animate-tab-enter {
     animation: none;
+  }
+
+  html.js-reveal [data-reveal] [data-img-settle] {
+    transform: none !important;
+    transition: none !important;
   }
 }

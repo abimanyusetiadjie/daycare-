@@ -58,6 +58,13 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
     </script>
   </head>
   <body class="bg-paper text-primary antialiased selection:bg-emerald/15 selection:text-emerald">
+    <!-- Ultra-Light Hairline Scroll Progress Bar (GPU scaleX only) -->
+    <div
+      id="scroll-progress-bar"
+      aria-hidden="true"
+      class="fixed top-0 inset-x-0 z-50 h-[2.5px] origin-left scale-x-0 pointer-events-none bg-gradient-to-r from-emerald via-lime to-coral will-change-transform"
+    ></div>
+
     <slot />
 
     <FloatingConsultPill client:idle />
@@ -143,6 +150,110 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toStri
         for (const el of revealEls) {
           el.setAttribute('data-reveal', 'visible');
         }
+      }
+
+      // 1. Hairline Scroll Progress Bar + Subtle GPU Parallax on Full-Bleed Photos
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progressBar = document.getElementById('scroll-progress-bar');
+      const parallaxEls = prefersReduced
+        ? []
+        : Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+
+      let rafPending = false;
+      const updateScrollEffects = () => {
+        rafPending = false;
+
+        if (progressBar) {
+          const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+          progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+
+        if (parallaxEls.length > 0) {
+          const vh = window.innerHeight || 800;
+          for (const img of parallaxEls) {
+            const parent = img.parentElement;
+            if (!parent) continue;
+            const rect = parent.getBoundingClientRect();
+            if (rect.bottom < -80 || rect.top > vh + 80) continue;
+            const progress = (rect.top + rect.height * 0.5 - vh * 0.5) / (vh + rect.height);
+            const offset = Math.max(-24, Math.min(24, progress * -44));
+            img.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.07)`;
+          }
+        }
+      };
+
+      const scheduleScrollEffects = () => {
+        if (rafPending) return;
+        rafPending = true;
+        window.requestAnimationFrame(updateScrollEffects);
+      };
+
+      if (progressBar || parallaxEls.length > 0) {
+        updateScrollEffects();
+        window.addEventListener('scroll', scheduleScrollEffects, { passive: true });
+        window.addEventListener('resize', scheduleScrollEffects, { passive: true });
+      }
+
+      // 2. Zero-React Live Active Dot Sync for All Static Mobile Swipe Carousels
+      const carouselTracks = Array.from(
+        document.querySelectorAll<HTMLElement>('[data-carousel-track]')
+      );
+      for (const track of carouselTracks) {
+        const groupId = track.getAttribute('data-carousel-track');
+        if (!groupId) continue;
+        const dotsWrap = document.querySelector<HTMLElement>(
+          `[data-carousel-dots="${groupId}"]`
+        );
+        if (!dotsWrap) continue;
+
+        const dots = Array.from(dotsWrap.querySelectorAll<HTMLButtonElement>('button[data-dot-index]'));
+        const cards = Array.from(track.children).filter(
+          (el): el is HTMLElement => el instanceof HTMLElement
+        );
+        if (cards.length === 0 || dots.length === 0) continue;
+
+        let trackRaf = false;
+        const syncActiveDot = () => {
+          trackRaf = false;
+          const trackCenter = track.scrollLeft + track.clientWidth * 0.5;
+          let closestIdx = 0;
+          let minDist = Infinity;
+          for (let i = 0; i < cards.length; i++) {
+            const card = cards[i];
+            const cardCenter = card.offsetLeft + card.offsetWidth * 0.5;
+            const dist = Math.abs(cardCenter - trackCenter);
+            if (dist < minDist) {
+              minDist = dist;
+              closestIdx = i;
+            }
+          }
+          dots.forEach((dot, idx) => {
+            const isActive = idx === closestIdx;
+            dot.setAttribute('data-active', String(isActive));
+            dot.setAttribute('aria-current', isActive ? 'true' : 'false');
+          });
+        };
+
+        track.addEventListener(
+          'scroll',
+          () => {
+            if (trackRaf) return;
+            trackRaf = true;
+            window.requestAnimationFrame(syncActiveDot);
+          },
+          { passive: true }
+        );
+
+        dots.forEach((dot, idx) => {
+          dot.addEventListener('click', () => {
+            const targetCard = cards[idx];
+            if (!targetCard) return;
+            const targetLeft =
+              targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) * 0.5;
+            track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          });
+        });
       }
     </script>
   </body>

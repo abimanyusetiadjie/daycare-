@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, ClipboardCheck, Heart } from 'lucide-react';
+import { ArrowRight, Camera, Check, ClipboardCheck, Heart } from 'lucide-react';
 import type { DailyReportPreview, DailyTimelineStep } from '../../data/types';
 import type { OptimizedImageAsset } from '../../utils/images';
 
@@ -15,16 +15,57 @@ export default function DailyJourneySection({
   images,
 }: DailyJourneySectionProps) {
   const [activeId, setActiveId] = useState<DailyTimelineStep['id']>(steps[0]?.id ?? 'sambut');
+  const [mobilePanel, setMobilePanel] = useState<'moments' | 'report'>('moments');
+
   const activeStep = steps.find((step) => step.id === activeId) ?? steps[0];
   const activeImg = images[activeStep.imageKey];
 
   return (
-    <div className="space-y-9">
-      {/* Clean N Family Club Hairline Underline Time Tabs */}
+    <div className="space-y-7 sm:space-y-9">
+      {/* Mobile-Only 1-Tap Switcher: Momen Harian vs Pratinjau Laporan Harian */}
+      <div
+        role="tablist"
+        aria-label="Pilih tampilan rutinitas atau laporan harian"
+        className="lg:hidden grid grid-cols-2 gap-1.5 rounded-full bg-cream p-1 border border-hairline"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobilePanel === 'moments'}
+          onClick={() => setMobilePanel('moments')}
+          className={`inline-flex items-center justify-center gap-2 min-h-11 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+            mobilePanel === 'moments'
+              ? 'bg-white text-emerald shadow-xs'
+              : 'text-secondary hover:text-emerald'
+          }`}
+        >
+          <Camera className="w-3.5 h-3.5" strokeWidth={1.9} aria-hidden="true" />
+          <span>Momen Harian</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={mobilePanel === 'report'}
+          onClick={() => setMobilePanel('report')}
+          className={`inline-flex items-center justify-center gap-2 min-h-11 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+            mobilePanel === 'report'
+              ? 'bg-emerald text-white shadow-xs'
+              : 'text-secondary hover:text-emerald'
+          }`}
+        >
+          <ClipboardCheck className="w-3.5 h-3.5" strokeWidth={1.9} aria-hidden="true" />
+          <span>Laporan Harian</span>
+        </button>
+      </div>
+
+      {/* Hairline Underline Time Tabs (Always Visible on Desktop; Shown in Moments Mode on Mobile) */}
       <div
         role="tablist"
         aria-label="Tahapan rutinitas harian"
-        className="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar border-b border-hairline"
+        className={`${
+          mobilePanel === 'moments' ? 'flex' : 'hidden lg:flex'
+        } items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar border-b border-hairline`}
       >
         {steps.map((step, index) => {
           const isActive = step.id === activeStep.id;
@@ -56,10 +97,15 @@ export default function DailyJourneySection({
         })}
       </div>
 
-      {/* Photo-First Editorial Story (58%) + Serene Parent Report Card (42%) */}
+      {/* Desktop: 2-Column Split | Mobile: Focused Active Panel (Cuts Vertical Scroll in Half) */}
       <div className="grid grid-cols-1 lg:grid-cols-[58%_1fr] gap-8 lg:gap-12 items-start">
-        {/* Left: Large Borderless Full-Bleed-Style Photo + Quiet Narrative Directly Below */}
-        <article className="space-y-6">
+        {/* Left: Active Story Moment with Smooth Crossfade-Lift */}
+        <article
+          key={activeStep.id}
+          className={`${
+            mobilePanel === 'moments' ? 'block' : 'hidden lg:block'
+          } space-y-6 animate-tab-enter`}
+        >
           {activeImg && (
             <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl bg-cream">
               <img
@@ -78,7 +124,7 @@ export default function DailyJourneySection({
           )}
 
           <div className="space-y-4">
-            <h3 className="font-serif text-[25px] sm:text-[30px] font-light leading-[1.22] text-primary">
+            <h3 className="font-serif text-[24px] sm:text-[30px] font-light leading-[1.22] text-primary">
               {activeStep.headline}
             </h3>
             <p className="text-[15px] leading-[1.78] text-secondary">{activeStep.narrative}</p>
@@ -98,13 +144,24 @@ export default function DailyJourneySection({
                 </li>
               ))}
             </ul>
+
+            <button
+              type="button"
+              onClick={() => setMobilePanel('report')}
+              className="lg:hidden inline-flex items-center gap-2 min-h-11 pt-2 text-xs font-semibold text-emerald hover:text-coral transition-colors cursor-pointer"
+            >
+              <span>Intip Contoh Laporan Harian Orang Tua</span>
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
+            </button>
           </div>
         </article>
 
-        {/* Right: Quiet Luxury Parent-Portal Report Preview */}
+        {/* Right: Quiet Daylight Parent-Portal Report Preview */}
         <aside
           aria-label="Ilustrasi Laporan Harian Digital Orang Tua"
-          className="rounded-2xl bg-white border border-hairline shadow-[var(--shadow-card)] overflow-hidden"
+          className={`${
+            mobilePanel === 'report' ? 'block animate-tab-enter' : 'hidden lg:block'
+          } rounded-2xl bg-white border border-hairline shadow-[var(--shadow-card)] overflow-hidden`}
         >
           <div className="bg-mint text-primary px-6 py-5 border-b border-emerald/12 space-y-2">
             <div className="flex items-center justify-between gap-2">
@@ -112,7 +169,7 @@ export default function DailyJourneySection({
                 <ClipboardCheck className="w-3.5 h-3.5" strokeWidth={1.9} aria-hidden="true" />
                 <span>{reportPreview.dateLabel}</span>
               </p>
-              <span className="rounded-full bg-white px-3 py-0.5 text-[11px] font-medium text-emerald border border-emerald/12">
+              <span className="rounded-full bg-white px-3 py-0.5 text-[11px] font-medium text-emerald border border-emerald/12 shrink-0">
                 {reportPreview.moodLabel}
               </span>
             </div>
