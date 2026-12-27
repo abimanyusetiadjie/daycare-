@@ -183,10 +183,9 @@ export const careStandards: CareStandardItem[] = [
   {
     id: 'pro-asi-gizi',
     iconName: 'milk',
-    title: 'Gizi Seimbang & Dukungan Bayi WMD-1',
+    title: 'Gizi & Pro-ASI',
     editorialTag: 'GIZI & PRO-ASI',
-    cardSummary:
-      'Jadwal makan terstruktur dengan menu gizi seimbang sesuai usia, catatan alergi, serta pendampingan ASIP & MPASI di Unit Bayi WMD-1.',
+    cardSummary: 'Menu gizi seimbang, MPASI & Unit Bayi WMD-1.',
     imageKey: 'timeline-nutrisi',
     imageAlt: 'Jadwal makan terstruktur bergizi seimbang di Watermelon Islamic Daycare',
     sheetTitle: 'Standar Pemenuhan Gizi, MPASI & Penanganan ASIP',
@@ -226,10 +225,9 @@ export const careStandards: CareStandardItem[] = [
   {
     id: 'keamanan-cctv',
     iconName: 'shield-check',
-    title: 'Keamanan CCTV & Binaan Resmi Dinas',
+    title: 'CCTV & Keamanan',
     editorialTag: 'KEAMANAN & CCTV',
-    cardSummary:
-      'Akses CCTV yang dapat dipantau orang tua, lingkungan klaster aman Graha Raya, serta binaan TAMASYA, DP3AP2KB & Kemendikdasmen.',
+    cardSummary: 'Akses CCTV orang tua & binaan resmi dinas.',
     imageKey: 'hero-daycare',
     imageAlt: 'Lingkungan ramah anak aman dengan pantauan CCTV di Watermelon Islamic Daycare Graha Raya',
     sheetTitle: 'Akses CCTV, Keamanan Unit & Kredibilitas Resmi',
@@ -269,10 +267,9 @@ export const careStandards: CareStandardItem[] = [
   {
     id: 'pengasuh-terlatih',
     iconName: 'heart-handshake',
-    title: 'Miss-Miss Sabar, Terlatih & Beradab',
+    title: 'Tim Miss Islami',
     editorialTag: 'TIM MISS ISLAMI',
-    cardSummary:
-      'Didampingi Miss-miss sabar dan ramah berlatar PG-PAUD/PGTK, rutin Bimbingan Teknis, dan menanamkan nilai Islami tanpa paksaan.',
+    cardSummary: 'Miss sabar berlatar PG-PAUD & adab lembut.',
     imageKey: 'tim-pengasuh-1',
     imageAlt: 'Miss pendamping Watermelon Islamic Daycare mendampingi ananda dengan penuh kesabaran',
     sheetTitle: 'Tim Miss-Miss, Bimbingan Teknis & Pembiasaan Islami',
@@ -312,10 +309,9 @@ export const careStandards: CareStandardItem[] = [
   {
     id: 'kesehatan-kebersihan',
     iconName: 'sparkles',
-    title: 'Disinfektan Rutin, Imunisasi & Rapor KKA',
+    title: 'Higienis & KKA',
     editorialTag: 'SEHAT & HIGIENIS',
-    cardSummary:
-      'Disinfektan ruang & mainan rutin, dukungan imunisasi, pengukuran BB/TB & KKA bersama Posyandu RW 11, serta SOP anak kurang sehat.',
+    cardSummary: 'Disinfektan rutin & Rapor KKA Posyandu.',
     imageKey: 'ruang-tidur',
     imageAlt: 'Ruang istirahat higienis dan area main rutin didisinfektan di Watermelon Islamic Daycare',
     sheetTitle: 'Protokol Disinfektan, Posyandu KKA, Imunisasi & Anak Demam',
@@ -359,27 +355,19 @@ export const dailyTimelineSteps: DailyTimelineStep[] = [
     id: 'sambut',
     timeLabel: '07.00 – 08.30',
     shortTitle: 'Sambut Pagi',
-    headline: 'Disambut ramah oleh Miss-miss dengan salam, doa pagi & cek kondisi',
-    narrative:
-      'Setiap pagi dimulai dengan sambutan hangat dan pembiasaan salam agar ananda berpisah dengan tenang. Miss mencatat pesan orang tua, kondisi tidur malam, serta perlengkapan harian ananda.',
-    practicalPoints: [
-      'Pembiasaan salam ramah, cuci tangan, doa pagi, dan pengecekan kondisi kebugaran ananda',
-      'Serah terima tas perlengkapan pribadi berlabel nama serta catatan khusus dari Ayah/Bunda',
-    ],
+    headline: 'Disambut hangat dengan salam, doa & cek kondisi',
+    narrative: 'Sambutan lembut Miss-miss agar ananda berpisah dengan tenang.',
+    practicalPoints: ['Salam & doa pagi', 'Cek kondisi & serah terima tas'],
     imageKey: 'timeline-sambut',
     imageAlt: 'Penyambutan pagi ramah anak oleh Miss Watermelon Islamic Daycare',
   },
   {
     id: 'stimulasi',
     timeLabel: '09.00 – 11.00',
-    shortTitle: 'Mengaji & Aktivitas',
-    headline: 'Mengaji ceria, kolase sensorik, Cooking Class & halang rintang',
-    narrative:
-      'Ananda menikmati variasi aktivitas edukatif tanpa paksaan — mulai dari mengaji & mengenal huruf hijaiyah, kolase bunga matahari, latihan life skills (zipper, velcro, melipat baju), hingga bermain di playground & rumput sintetis.',
-    practicalPoints: [
-      'Aktivitas terprogram harian: mengaji, craft kuaci/pom-pom ring, Cooking Class Day & halang rintang',
-      'Camilan sehat dan waktu minum di sela sesi bermain aktif untuk menjaga energi ananda',
-    ],
+    shortTitle: 'Mengaji & Main',
+    headline: 'Mengaji ceria, craft, Cooking Class & playground',
+    narrative: 'Eksplorasi motorik & pembiasaan Islami tanpa paksaan.',
+    practicalPoints: ['Mengaji & hijaiyah', 'Craft, Cooking Class & halang rintang'],
     imageKey: 'hero-slide-2',
     imageAlt: 'Kegiatan mengaji ceria, kolase kreatif, dan bermain edukatif di Watermelon Islamic Daycare',
   },
@@ -387,41 +375,29 @@ export const dailyTimelineSteps: DailyTimelineStep[] = [
     id: 'nutrisi',
     timeLabel: '11.30 – 12.30',
     shortTitle: 'Makan Bergizi',
-    headline: 'Jadwal makan terstruktur dengan menu gizi seimbang & adab makan',
-    narrative:
-      'Usai mencuci tangan dan membaca doa bersama Miss-miss, ananda menyantap hidangan halal bergizi seimbang sesuai tahapan usia — melatih kemandirian makan sekaligus adab yang lembut.',
-    practicalPoints: [
-      'Menu gizi seimbang sesuai usia dengan perhatian khusus pada catatan alergi & tahapan MPASI',
-      'Pembiasaan doa sebelum-sesudah makan, duduk tertib, dan melatih makan mandiri tanpa terburu-buru',
-    ],
+    headline: 'Menu gizi seimbang sesuai usia & adab makan',
+    narrative: 'Jadwal makan terstruktur memperhatikan alergi & tekstur MPASI.',
+    practicalPoints: ['Gizi seimbang & catatan alergi', 'Cuci tangan, doa & makan mandiri'],
     imageKey: 'timeline-nutrisi',
     imageAlt: 'Suasana jadwal makan terstruktur bergizi seimbang di Watermelon Islamic Daycare',
   },
   {
     id: 'mandi-tidur',
     timeLabel: '13.00 – 16.00',
-    shortTitle: 'Istirahat & Segar Sore',
-    headline: 'Tidur siang tenang di ruang higienis, lalu bersih-bersih sore',
-    narrative:
-      'Ananda beristirahat siang di ruang bersih yang rutin didisinfektan, dengan area khusus bagi bayi di Unit WMD-1 (Baby). Menjelang sore, ananda bersiap mandi/bersih badan dan ganti baju rapi.',
-    practicalPoints: [
-      'Unit istirahat terpisah termasuk Unit Bayi WMD-1 agar tidur siang lebih nyaman dan nyenyak',
-      'Persiapan sore, ganti baju bersih, serta aktivitas tenang (storytelling / bernyanyi ceria)',
-    ],
+    shortTitle: 'Tidur & Segar',
+    headline: 'Tidur siang tenang & bersih-bersih sore',
+    narrative: 'Istirahat di ruang higienis termasuk Unit Bayi WMD-1 terpisah.',
+    practicalPoints: ['Unit Bayi WMD-1 terpisah', 'Ganti baju rapi & storytelling'],
     imageKey: 'timeline-tidur',
     imageAlt: 'Ruang istirahat siang yang tenang dan bersih di Watermelon Islamic Daycare',
   },
   {
     id: 'laporan',
     timeLabel: '16.30 – 19.00',
-    shortTitle: 'Laporan & Pulang',
-    headline: 'Laporan harian untuk orang tua & pemantauan berkala Rapor KKA',
-    narrative:
-      'Menjelang penjemputan hingga pukul 19.00 WIB, orang tua menerima laporan harian makan, tidur, dan aktivitas ananda. Secara berkala tersedia Rapor Tumbuh Kembang "Jejak Cinta Si Kecil untuk Bunda".',
-    practicalPoints: [
-      'Laporan harian teratur tentang makan, istirahat, suasana hati, serta aktivitas hari itu',
-      'Pemantauan BB/TB & Rapor KKA TAMASYA bersama Kader Posyandu Matahari RW 11 Paku Jaya',
-    ],
+    shortTitle: 'Laporan',
+    headline: 'Laporan harian & Rapor KKA berkala',
+    narrative: 'Info makan, tidur & suasana hati ananda hingga pukul 19.00 WIB.',
+    practicalPoints: ['Rekap makan, tidur & aktivitas', 'Rapor KKA Posyandu RW 11'],
     imageKey: 'ruang-main',
     imageAlt: 'Ananda bermain tenang menunggu penjemputan sore bersama Miss Watermelon Islamic Daycare',
   },
@@ -472,9 +448,9 @@ export const agePrograms: AgeProgram[] = [
     roomTitle: 'Unit Bayi · WMD-1 (Baby)',
     ageBadge: '3 – 12 Bulan',
     // OWNER_TODO: isi angka rasio spesifik (mis. 1:2) setelah konfirmasi pengelola
-    caregiverRatio: 'Unit WMD-1 (Baby) · Pendamping Khusus',
+    caregiverRatio: 'Unit Khusus Bayi · WMD-1',
     shortPhilosophy:
-      'Pengasuhan penuh kelembutan di Unit WMD-1 (Baby) yang terpisah, mengikuti ritme menyusu, jadwal MPASI, tidur, dan rasa aman pribadi setiap bayi.',
+      'Ruang bayi terpisah untuk ritme ASIP, MPASI & tidur siang tenang.',
     imageKey: 'ruang-tidur',
     imageAlt: 'Unit bayi WMD-1 dan ruang tidur tenang di Watermelon Islamic Daycare',
     focusPoints: [
@@ -498,9 +474,9 @@ export const agePrograms: AgeProgram[] = [
     tabLabel: 'Kelas Toddler',
     roomTitle: 'Ruang Eksplorasi · Toddler',
     ageBadge: '1 – 3 Tahun',
-    caregiverRatio: 'Pendampingan Miss Terpantau',
+    caregiverRatio: 'Eksplorasi & Motorik',
     shortPhilosophy:
-      'Ruang bermain dan belajar aman bagi langkah awal kemandirian, motorik halus-kasar, kosakata, serta pembiasaan salam dan doa pendek.',
+      'Sensory play, Cooking Class, halang rintang & pembiasaan doa.',
     imageKey: 'ruang-main',
     imageAlt: 'Area playground, halang rintang dan bermain sensorik kelas Toddler Watermelon Islamic Daycare',
     focusPoints: [
@@ -524,9 +500,9 @@ export const agePrograms: AgeProgram[] = [
     tabLabel: 'Kelas Preschool',
     roomTitle: 'Ruang Tumbuh · Preschool',
     ageBadge: '3 – 6 Tahun',
-    caregiverRatio: 'Guru PG-PAUD / Pendamping Terarah',
+    caregiverRatio: 'Guru PG-PAUD / Islami',
     shortPhilosophy:
-      'Menumbuhkan kecintaan pada nilai Islami, rasa percaya diri, kemandirian praktis, dan kesiapan sosial sebelum jenjang sekolah dasar tanpa paksaan.',
+      'Mengaji ceria, huruf hijaiyah, life skills & siap sosial tanpa paksaan.',
     imageKey: 'ruang-makan',
     imageAlt: 'Ruang mengaji, pembiasaan adab dan kegiatan belajar kreatif Preschool Watermelon Islamic Daycare',
     focusPoints: [

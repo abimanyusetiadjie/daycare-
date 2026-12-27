@@ -123,9 +123,9 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
               <span className="hidden sm:inline"> untuk tumbuh kembang ananda</span>.
             </h1>
 
-            {/* Subtitle shown on tablet/desktop only so mobile keeps photo 70%+ open */}
-            <p className="hidden sm:block text-[16px] leading-relaxed text-white/88 max-w-xl font-normal">
-              Hommy, Friendly, and Care! — Binaan Program TAMASYA &amp; DP3AP2KB Tangsel.
+            {/* Concise 1-line subtitle on tablet/desktop only */}
+            <p className="hidden sm:block text-[15.5px] leading-relaxed text-white/88 max-w-lg font-normal">
+              Hommy, Friendly, and Care! · Binaan TAMASYA &amp; DP3AP2KB Tangsel.
             </p>
 
             {/* Single-Row Compact CTA Strip on Mobile, Full Pill Actions on Desktop */}

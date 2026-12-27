@@ -59,11 +59,11 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
 
   return (
     <>
-      {/* Mobile: Edge-to-Edge Full-Image Swipe Lookbook | Desktop: Large 2x2 Architectural Gallery */}
+      {/* Photo-First Lookbook: Top 65% of Every Photo Completely Unobstructed */}
       <div
         ref={trackRef}
         onScroll={handleTrackScroll}
-        className="-mx-5 px-5 sm:mx-0 sm:px-0 flex md:grid md:grid-cols-2 gap-4 md:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0"
+        className="-mx-5 px-5 sm:mx-0 sm:px-0 flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0"
       >
         {items.map((item, idx) => {
           const img = images[item.imageKey];
@@ -76,7 +76,7 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
               type="button"
               onClick={() => handleOpen(item.id)}
               aria-haspopup="dialog"
-              className="group relative shrink-0 w-[85vw] max-w-[360px] md:w-auto md:max-w-none snap-center text-left overflow-hidden rounded-2xl bg-cream aspect-[4/5] md:aspect-[4/3] active:scale-[0.99] transition-transform duration-200 cursor-pointer focus-visible:outline-offset-2"
+              className="group relative shrink-0 w-[80vw] max-w-[320px] md:w-auto md:max-w-none snap-center text-left overflow-hidden rounded-2xl bg-cream aspect-[4/5] active:scale-[0.99] transition-transform duration-200 cursor-pointer focus-visible:outline-offset-2"
             >
               {img && (
                 <img
@@ -92,30 +92,20 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
                 />
               )}
 
-              {/* Soft Daylight Bottom Scrim Only — Photo Stays Bright & Airy */}
+              {/* Low Bottom-Only Scrim — Photo Stays 100% Open & Bright Above */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#1F3A2E]/78 via-[#1F3A2E]/20 to-transparent"
+                className="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#1D352A]/86 via-[#1D352A]/36 to-transparent"
               />
 
-              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white space-y-2.5">
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white/80 tabular-nums">
-                  0{idx + 1} · {item.editorialTag}
+              <div className="absolute inset-x-0 bottom-0 p-5 text-white space-y-1.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/75 tabular-nums">
+                  0{idx + 1} · Ketuk untuk SOP
                 </p>
-                <h3 className="font-serif text-[23px] sm:text-[27px] font-light leading-[1.2] text-white">
+                <h3 className="font-serif text-[22px] font-light leading-tight text-white">
                   {item.title}
                 </h3>
-                <p className="text-[13.5px] sm:text-[14.5px] leading-relaxed text-white/88 max-w-md">
-                  {item.cardSummary}
-                </p>
-                <span className="inline-flex items-center gap-2 pt-2 text-xs font-semibold tracking-[0.04em] text-white border-b border-white/50 group-hover:border-white pb-0.5 transition-colors">
-                  <span>Baca SOP &amp; Rincian</span>
-                  <ArrowRight
-                    className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
-                </span>
+                <p className="text-[12.5px] leading-snug text-white/85">{item.cardSummary}</p>
               </div>
             </button>
           );
@@ -146,22 +136,7 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
         </span>
       </div>
 
-      {/* Quiet Editorial Action Row */}
-      <div className="mt-9 sm:mt-12 flex flex-wrap items-center justify-center gap-3.5">
-        <button
-          type="button"
-          onClick={() => openTourSheet(undefined, 'weekday-morning')}
-          className="btn-emerald"
-        >
-          <span>Jadwalkan Kunjungan Lokasi</span>
-          <ArrowRight className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
-        </button>
-        <a href="/program" className="btn-soft">
-          Lihat Program &amp; Jadwal
-        </a>
-      </div>
-
-      {/* Clean iOS-Native Feeling SOP Drawer */}
+      {/* Deep SOP Details Live Cleanly Inside Tap-to-Open Sheet */}
       <ResponsiveSheet
         isOpen={activeItem !== null}
         onClose={closeSopSheet}
@@ -169,19 +144,14 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
         title={activeItem?.sheetTitle ?? ''}
         footer={
           activeItem ? (
-            <div className="space-y-2.5">
-              <p className="text-xs leading-relaxed text-secondary">
-                Ingin melihat langsung fasilitas &amp; berdiskusi bersama Miss di Graha Raya?
-              </p>
-              <button
-                type="button"
-                onClick={() => openTourSheet(undefined, 'weekday-morning')}
-                className="btn-coral w-full"
-              >
-                <span>Jadwalkan Kunjungan Lokasi</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => openTourSheet(undefined, 'weekday-morning')}
+              className="btn-coral w-full"
+            >
+              <span>Jadwalkan Kunjungan Lokasi</span>
+              <ArrowRight className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
+            </button>
           ) : undefined
         }
       >
