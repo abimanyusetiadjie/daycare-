@@ -9,7 +9,7 @@ import type {
   VisitSlotId,
 } from '../../data/types';
 import { closeTourSheet, tourSheetStore } from '../../stores/uiStore';
-import { buildWhatsappMessage, buildWhatsappUrl } from '../../utils/whatsapp';
+import { buildWhatsappUrl } from '../../utils/whatsapp';
 import ResponsiveSheet from '../ui/ResponsiveSheet';
 
 export interface TourBookingSheetProps {
@@ -50,13 +50,6 @@ export default function TourBookingSheet({
       ? ''
       : [activeOption?.messagePhrase, activeUnit?.messageSuffix].filter(Boolean).join(' ');
 
-  const previewMessage = buildWhatsappMessage({
-    brandName,
-    ageLabel,
-    visitSlotId: selectedVisitSlot,
-    visitPhrase: resolvedVisitPhrase,
-  });
-
   const whatsappUrl = buildWhatsappUrl({
     whatsappNumber,
     brandName,
@@ -69,8 +62,8 @@ export default function TourBookingSheet({
     <ResponsiveSheet
       isOpen={isOpen}
       onClose={closeTourSheet}
-      eyebrow="BOOK A VISIT · GRAHA RAYA"
-      title="Jadwalkan Kunjungan atau Tanya Brosur"
+      eyebrow="KUNJUNGAN & INFO BIAYA · TANPA KETIK"
+      title="Jadwalkan Kunjungan atau Tanya Biaya"
       footer={
         <a
           href={whatsappUrl}
@@ -83,12 +76,8 @@ export default function TourBookingSheet({
         </a>
       }
     >
-      <div className="space-y-6">
-        <p className="text-sm leading-relaxed text-secondary">
-          Pilih usia ananda &amp; rencana kunjungan — kami siapkan draf pesan otomatis agar admin segera membantu.
-        </p>
-
-        <fieldset className="space-y-2.5">
+      <div className="space-y-5">
+        <fieldset className="space-y-2">
           <legend className="text-xs font-semibold text-primary">1. Usia Ananda</legend>
           <div className="grid grid-cols-3 gap-2">
             {ageOptions.map((program) => {
@@ -99,9 +88,9 @@ export default function TourBookingSheet({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedAge(program.id)}
-                  className={`min-h-12 px-2.5 py-2 rounded-xl border text-center transition-colors cursor-pointer ${
+                  className={`min-h-12 px-2.5 py-2 rounded-xl border text-center active:scale-[0.98] transition-all cursor-pointer ${
                     active
-                      ? 'bg-emerald text-white border-emerald'
+                      ? 'bg-emerald text-white border-emerald shadow-xs'
                       : 'bg-white text-primary border-hairline hover:border-emerald/50'
                   }`}
                 >
@@ -110,7 +99,7 @@ export default function TourBookingSheet({
                   </span>
                   <span
                     className={`block text-[10.5px] tabular-nums mt-0.5 ${
-                      active ? 'text-white/75' : 'text-muted'
+                      active ? 'text-white/80' : 'text-muted'
                     }`}
                   >
                     {program.ageBadge}
@@ -121,8 +110,8 @@ export default function TourBookingSheet({
           </div>
         </fieldset>
 
-        <fieldset className="space-y-2.5">
-          <legend className="text-xs font-semibold text-primary">2. Waktu Kunjungan / Kebutuhan</legend>
+        <fieldset className="space-y-2">
+          <legend className="text-xs font-semibold text-primary">2. Kebutuhan</legend>
           <div className="grid grid-cols-2 gap-2">
             {bookingOptions.map((option) => {
               const active = option.id === selectedVisitSlot;
@@ -132,9 +121,9 @@ export default function TourBookingSheet({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedVisitSlot(option.id)}
-                  className={`min-h-11 px-3 py-2 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                  className={`min-h-11 px-3 py-2 rounded-xl border text-xs font-medium active:scale-[0.98] transition-all cursor-pointer ${
                     active
-                      ? 'bg-emerald text-white border-emerald'
+                      ? 'bg-emerald text-white border-emerald shadow-xs'
                       : 'bg-white text-primary border-hairline hover:border-emerald/50'
                   }`}
                 >
@@ -146,8 +135,8 @@ export default function TourBookingSheet({
         </fieldset>
 
         {selectedVisitSlot !== 'ask-fee-only' && unitOptions.length > 0 && (
-          <fieldset className="space-y-2.5">
-            <legend className="text-xs font-semibold text-primary">3. Pilihan Unit Graha Raya</legend>
+          <fieldset className="space-y-2">
+            <legend className="text-xs font-semibold text-primary">3. Unit Graha Raya</legend>
             <div className="grid grid-cols-2 gap-2">
               {unitOptions.map((unit) => {
                 const active = unit.id === selectedUnitId;
@@ -157,16 +146,16 @@ export default function TourBookingSheet({
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedUnitId(unit.id)}
-                    className={`min-h-12 px-3.5 py-2 rounded-xl border text-left transition-colors cursor-pointer ${
+                    className={`min-h-12 px-3.5 py-2 rounded-xl border text-left active:scale-[0.98] transition-all cursor-pointer ${
                       active
-                        ? 'bg-emerald text-white border-emerald'
+                        ? 'bg-emerald text-white border-emerald shadow-xs'
                         : 'bg-white text-primary border-hairline hover:border-emerald/50'
                     }`}
                   >
                     <span className="block text-xs font-semibold">{unit.label}</span>
                     <span
                       className={`block text-[10.5px] tabular-nums mt-0.5 ${
-                        active ? 'text-white/75' : 'text-muted'
+                        active ? 'text-white/80' : 'text-muted'
                       }`}
                     >
                       {unit.shortArea}
@@ -178,14 +167,9 @@ export default function TourBookingSheet({
           </fieldset>
         )}
 
-        <div className="rounded-xl bg-cream/85 border border-hairline p-4 space-y-1.5">
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-emerald">
-            Pratinjau Pesan WhatsApp
-          </p>
-          <p className="text-[13px] leading-relaxed text-secondary tabular-nums">
-            {previewMessage}
-          </p>
-        </div>
+        <p className="text-xs text-muted leading-relaxed pt-1">
+          Pesan otomatis tersusun rapi — Anda tinggal kirim di WhatsApp admin kami.
+        </p>
       </div>
     </ResponsiveSheet>
   );

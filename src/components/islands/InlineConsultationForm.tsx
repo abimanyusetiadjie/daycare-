@@ -59,9 +59,9 @@ export default function InlineConsultationForm({
       aria-label="Formulir cepat kunjungan dan tanya biaya WhatsApp"
     >
       <div className="space-y-1.5">
-        <span className="editorial-kicker">BOOK A VISIT · TANPA KETIK</span>
+        <span className="editorial-kicker">KUNJUNGAN &amp; INFO BIAYA · TANPA KETIK</span>
         <h3 className="font-serif text-[24px] sm:text-[27px] font-light text-primary leading-snug">
-          Cek Kuota &amp; Jadwalkan Survey
+          Jadwalkan Kunjungan atau Tanya Biaya
         </h3>
       </div>
 

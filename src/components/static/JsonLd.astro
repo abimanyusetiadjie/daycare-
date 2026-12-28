@@ -1,7 +1,7 @@
 ---
 import { footerContent, siteConfig } from '../../data/daycare';
 
-const siteUrl = Astro.site?.toString() ?? 'https://daycare-six-kohl.vercel.app';
+const siteUrl = (Astro.site?.toString() ?? 'https://daycare-six-kohl.vercel.app').replace(/\/+$/, '');
 const formattedPhone = `+${siteConfig.whatsappNumber}`;
 
 const jsonLd = {
@@ -10,6 +10,8 @@ const jsonLd = {
   name: siteConfig.brandName,
   description: siteConfig.tagline,
   url: siteUrl,
+  logo: `${siteUrl}/apple-touch-icon.png`,
+  image: `${siteUrl}/og-watermelon.jpg`,
   telephone: formattedPhone,
   sameAs: [footerContent.instagramUrl, ...(footerContent.threadsUrl ? [footerContent.threadsUrl] : [])],
   address: {

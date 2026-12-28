@@ -76,9 +76,9 @@ export default function FloatingConsultPill() {
           <button
             type="button"
             onClick={() => openTourSheet(undefined, 'weekday-morning')}
-            className="inline-flex items-center justify-center min-h-11 px-5 rounded-full bg-coral hover:bg-coral-hover active:scale-95 text-white text-xs font-semibold transition-all cursor-pointer"
+            className="inline-flex items-center justify-center min-h-11 px-4 rounded-full bg-coral hover:bg-coral-hover active:scale-95 text-white text-xs font-semibold whitespace-nowrap transition-all cursor-pointer"
           >
-            Jadwalkan Survey
+            Jadwalkan Kunjungan
           </button>
 
           <button
@@ -104,7 +104,7 @@ export default function FloatingConsultPill() {
           className="inline-flex items-center gap-2.5 min-h-12 pl-4 pr-5 rounded-full bg-white/95 hover:bg-coral active:scale-95 text-emerald hover:text-white text-xs font-semibold tracking-[0.015em] shadow-[0_12px_30px_rgba(45,98,76,0.16)] border border-emerald/15 hover:border-coral backdrop-blur-md transition-all cursor-pointer"
         >
           <MessageCircle className="w-4 h-4" strokeWidth={1.9} aria-hidden="true" />
-          <span>Jadwalkan Survey</span>
+          <span>Jadwalkan Kunjungan</span>
         </button>
       </div>
     </>

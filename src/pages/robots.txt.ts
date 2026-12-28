@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {
-  const sitemapUrl = new URL('sitemap-index.xml', site ?? 'https://daycare.example.com').href;
+  const sitemapUrl = new URL('sitemap-index.xml', site ?? 'https://daycare-six-kohl.vercel.app').href;
   const body = `User-agent: *\nAllow: /\n\nSitemap: ${sitemapUrl}\n`;
 
   return new Response(body, {

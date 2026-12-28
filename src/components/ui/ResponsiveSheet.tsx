@@ -1,4 +1,4 @@
-import { useEffect, useId, type ReactNode } from 'react';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 
@@ -11,6 +11,8 @@ export interface ResponsiveSheetProps {
   footer?: ReactNode;
 }
 
+const EXIT_DURATION_MS = 210;
+
 export default function ResponsiveSheet({
   isOpen,
   onClose,
@@ -20,6 +22,25 @@ export default function ResponsiveSheet({
   footer,
 }: ResponsiveSheetProps) {
   const titleId = useId();
+  const [rendered, setRendered] = useState(isOpen);
+  const [closing, setClosing] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setRendered(true);
+      setClosing(false);
+      return;
+    }
+
+    if (!rendered) return;
+    setClosing(true);
+    const timer = window.setTimeout(() => {
+      setRendered(false);
+      setClosing(false);
+    }, EXIT_DURATION_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [isOpen, rendered]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -38,7 +59,7 @@ export default function ResponsiveSheet({
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen || typeof document === 'undefined') return null;
+  if (!rendered || typeof document === 'undefined') return null;
 
   return createPortal(
     <div
@@ -48,12 +69,18 @@ export default function ResponsiveSheet({
       aria-labelledby={titleId}
     >
       <div
-        className="fixed inset-0 bg-[#22312A]/30 backdrop-blur-xs animate-sheet-backdrop"
+        className={`fixed inset-0 bg-[#22312A]/30 backdrop-blur-xs ${
+          closing ? 'animate-sheet-backdrop-out' : 'animate-sheet-backdrop'
+        }`}
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="fixed inset-x-0 bottom-0 max-h-[86dvh] rounded-t-[28px] md:inset-x-auto md:inset-y-0 md:right-0 md:max-h-none md:w-full md:max-w-[460px] md:rounded-t-none md:rounded-l-[24px] bg-paper shadow-[var(--shadow-sheet)] flex flex-col overflow-hidden animate-sheet-panel">
+      <div
+        className={`fixed inset-x-0 bottom-0 max-h-[86dvh] rounded-t-[28px] md:inset-x-auto md:inset-y-0 md:right-0 md:max-h-none md:w-full md:max-w-[460px] md:rounded-t-none md:rounded-l-[24px] bg-paper shadow-[var(--shadow-sheet)] flex flex-col overflow-hidden ${
+          closing ? 'animate-sheet-panel-out' : 'animate-sheet-panel'
+        }`}
+      >
         <div className="md:hidden pt-3 pb-1 flex justify-center shrink-0">
           <span className="w-10 h-1 rounded-full bg-handle" aria-hidden="true" />
         </div>
@@ -77,7 +104,7 @@ export default function ResponsiveSheet({
             type="button"
             onClick={onClose}
             aria-label="Tutup panel"
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-hairline bg-white hover:bg-emerald hover:border-emerald hover:text-white text-primary transition-colors shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-hairline bg-white hover:bg-emerald hover:border-emerald hover:text-white active:scale-95 text-primary transition-all shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
           </button>

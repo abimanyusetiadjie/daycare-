@@ -116,13 +116,14 @@
     font-size: 0.84rem;
     font-weight: 600;
     letter-spacing: 0.01em;
-    transition: background-color 200ms ease, transform 220ms var(--ease-editorial);
+    transition: background-color 200ms ease, transform 220ms var(--ease-editorial), box-shadow 220ms ease;
     cursor: pointer;
   }
 
   .btn-coral:hover {
     background-color: #C24B41;
     transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(217, 93, 82, 0.24);
   }
 
   .btn-coral:active,
@@ -130,7 +131,7 @@
   .btn-light-hero:active,
   .btn-ghost-hero:active,
   .btn-soft:active {
-    transform: scale(0.975);
+    transform: scale(0.97);
   }
 
   .btn-emerald {
@@ -147,13 +148,14 @@
     font-size: 0.84rem;
     font-weight: 600;
     letter-spacing: 0.01em;
-    transition: background-color 200ms ease, transform 220ms var(--ease-editorial);
+    transition: background-color 200ms ease, transform 220ms var(--ease-editorial), box-shadow 220ms ease;
     cursor: pointer;
   }
 
   .btn-emerald:hover {
     background-color: #234E3C;
     transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(45, 98, 76, 0.22);
   }
 
   .btn-light-hero {
@@ -195,7 +197,7 @@
     font-family: var(--font-sans);
     font-size: 0.84rem;
     font-weight: 500;
-    transition: background-color 200ms ease, border-color 200ms ease;
+    transition: background-color 200ms ease, border-color 200ms ease, transform 220ms var(--ease-editorial);
     cursor: pointer;
   }
 
@@ -218,7 +220,7 @@
     font-family: var(--font-sans);
     font-size: 0.84rem;
     font-weight: 600;
-    transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+    transition: border-color 200ms ease, background-color 200ms ease, color 200ms ease, transform 220ms var(--ease-editorial);
     cursor: pointer;
   }
 
@@ -236,7 +238,7 @@
 
   /* Transparent-to-Daylight Frosted Header */
   .site-header {
-    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
   }
 
   .site-header[data-scrolled="false"] {
@@ -252,25 +254,77 @@
     border-bottom-color: rgba(230, 226, 216, 0.92);
     color: #22312A;
   }
+
+  /* Floating Mobile Menu Smooth Enter & Exit */
+  .floating-nav-overlay {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 220ms var(--ease-editorial), visibility 220ms ease;
+  }
+
+  .floating-nav-overlay[data-open="true"] {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .floating-nav-card {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.96);
+    transition: opacity 240ms var(--ease-editorial), transform 260ms var(--ease-editorial);
+  }
+
+  .floating-nav-overlay[data-open="true"] .floating-nav-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Subtle Warm Diagonal Light Sheen on Desktop Media Hover */
+  .card-sheen {
+    position: relative;
+  }
+
+  .card-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.16) 50%,
+      transparent 62%
+    );
+    transform: translateX(-120%);
+    transition: transform 760ms var(--ease-editorial);
+    pointer-events: none;
+    z-index: 15;
+  }
+
+  @media (hover: hover) {
+    .card-sheen:hover::after {
+      transform: translateX(120%);
+    }
+  }
 }
 
-/* Progressive Smooth Scroll-Reveal (Clears transform once visible) */
+/* 1. Progressive Scroll-Reveal (Clears transform once visible so fixed portals never trap) */
 html.js-reveal [data-reveal] {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 420ms var(--ease-editorial), transform 420ms var(--ease-editorial);
+  transition: opacity 460ms var(--ease-editorial), transform 460ms var(--ease-editorial);
 }
 
 html.js-reveal [data-reveal][data-reveal-delay="1"] {
-  transition-delay: 60ms;
+  transition-delay: 70ms;
 }
 
 html.js-reveal [data-reveal][data-reveal-delay="2"] {
-  transition-delay: 120ms;
+  transition-delay: 140ms;
 }
 
 html.js-reveal [data-reveal][data-reveal-delay="3"] {
-  transition-delay: 180ms;
+  transition-delay: 210ms;
 }
 
 html.js-reveal [data-reveal="visible"] {
@@ -278,105 +332,25 @@ html.js-reveal [data-reveal="visible"] {
   transform: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html.js-reveal [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+/* 2. Staggered Cascade Reveal for Photo & Card Grids */
+html.js-reveal [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms var(--ease-editorial), transform 520ms var(--ease-editorial);
 }
 
-@utility tabular-nums {
-  font-variant-numeric: tabular-nums;
+html.js-reveal [data-stagger="visible"] > * {
+  opacity: 1;
+  transform: none;
 }
 
-@utility no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-@keyframes sheet-backdrop-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes sheet-slide-up {
-  from {
-    transform: translateY(100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-@keyframes sheet-slide-left {
-  from {
-    transform: translateX(100%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-@keyframes menu-pop-in {
-  from {
-    opacity: 0;
-    transform: translateY(-10px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes hero-progress-fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes tab-fade-lift {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-sheet-backdrop {
-  animation: sheet-backdrop-in 220ms var(--ease-editorial) both;
-}
-
-.animate-sheet-panel {
-  animation: sheet-slide-up 260ms var(--ease-editorial) both;
-}
-
-.animate-menu-card {
-  animation: menu-pop-in 220ms var(--ease-editorial) both;
-}
-
-.animate-hero-progress {
-  transform-origin: left center;
-  animation: hero-progress-fill 6500ms linear forwards;
-}
-
-.animate-tab-enter {
-  animation: tab-fade-lift 300ms var(--ease-editorial) both;
-}
+html.js-reveal [data-stagger="visible"] > *:nth-child(2) { transition-delay: 60ms; }
+html.js-reveal [data-stagger="visible"] > *:nth-child(3) { transition-delay: 120ms; }
+html.js-reveal [data-stagger="visible"] > *:nth-child(4) { transition-delay: 180ms; }
+html.js-reveal [data-stagger="visible"] > *:nth-child(5) { transition-delay: 220ms; }
+html.js-reveal [data-stagger="visible"] > *:nth-child(6) { transition-delay: 260ms; }
+html.js-reveal [data-stagger="visible"] > *:nth-child(7) { transition-delay: 300ms; }
+html.js-reveal [data-stagger="visible"] > *:nth-child(8) { transition-delay: 340ms; }
 
 /* Subtle Image Scale-Settle inside Revealed Sections */
 html.js-reveal [data-reveal] [data-img-settle] {
@@ -409,23 +383,179 @@ html.js-reveal [data-reveal="visible"] [data-img-settle] {
   background-color: var(--color-emerald);
 }
 
+@utility tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 3. Hero Staggered Entrance Choreography */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-enter-1 { animation: hero-rise 620ms var(--ease-editorial) 40ms both; }
+.hero-enter-2 { animation: hero-rise 680ms var(--ease-editorial) 130ms both; }
+.hero-enter-3 { animation: hero-rise 680ms var(--ease-editorial) 220ms both; }
+.hero-enter-4 { animation: hero-rise 680ms var(--ease-editorial) 310ms both; }
+
+/* 4. Soft Positive Breathing Pulse Ring for Video Reels Play Buttons */
+@keyframes play-breathe {
+  0% {
+    transform: scale(1);
+    opacity: 0.58;
+  }
+  70% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.play-breathe-ring {
+  animation: play-breathe 2.6s var(--ease-editorial) infinite;
+}
+
+/* 5. Gentle Scroll-Down Cue on Desktop Hero */
+@keyframes scroll-float {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+}
+
+.animate-scroll-cue {
+  animation: scroll-float 2.4s ease-in-out infinite;
+}
+
+/* 6. Live Story Progress & Smooth Tab / Sheet Enter+Exit */
+@keyframes hero-progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes tab-fade-lift {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheet-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes sheet-slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes sheet-slide-down {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes sheet-slide-left {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes sheet-slide-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.animate-hero-progress {
+  transform-origin: left center;
+  animation: hero-progress-fill 6500ms linear forwards;
+}
+
+.animate-tab-enter {
+  animation: tab-fade-lift 300ms var(--ease-editorial) both;
+}
+
+.animate-sheet-backdrop {
+  animation: sheet-backdrop-in 220ms var(--ease-editorial) both;
+}
+
+.animate-sheet-backdrop-out {
+  animation: sheet-backdrop-out 200ms ease both;
+}
+
+.animate-sheet-panel {
+  animation: sheet-slide-up 280ms var(--ease-editorial) both;
+}
+
+.animate-sheet-panel-out {
+  animation: sheet-slide-down 200ms ease both;
+}
+
 @media (min-width: 768px) {
   .animate-sheet-panel {
-    animation: sheet-slide-left 260ms var(--ease-editorial) both;
+    animation: sheet-slide-left 280ms var(--ease-editorial) both;
+  }
+
+  .animate-sheet-panel-out {
+    animation: sheet-slide-right 200ms ease both;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-sheet-backdrop,
-  .animate-sheet-panel,
-  .animate-menu-card,
-  .animate-hero-progress,
-  .animate-tab-enter {
-    animation: none;
-  }
-
+  html.js-reveal [data-reveal],
+  html.js-reveal [data-stagger] > *,
   html.js-reveal [data-reveal] [data-img-settle] {
+    opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  .hero-enter-1,
+  .hero-enter-2,
+  .hero-enter-3,
+  .hero-enter-4,
+  .play-breathe-ring,
+  .animate-scroll-cue,
+  .animate-hero-progress,
+  .animate-tab-enter,
+  .animate-sheet-backdrop,
+  .animate-sheet-backdrop-out,
+  .animate-sheet-panel,
+  .animate-sheet-panel-out {
+    animation: none !important;
+  }
+
+  .card-sheen::after {
+    display: none;
   }
 }

@@ -3,13 +3,19 @@ import { Image } from 'astro:assets';
 import logoWatermelon from '../../assets/images/logo-watermelon.webp';
 import { footerContent, navLinks, siteConfig } from '../../data/daycare';
 
+export interface Props {
+  solidHeader?: boolean;
+}
+
+const { solidHeader = false } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const mobileMenuLinks = [{ label: 'Beranda', href: '/' }, ...navLinks];
 ---
 
 <header
   id="site-header"
-  data-scrolled="false"
+  data-scrolled={solidHeader ? 'true' : 'false'}
+  data-always-solid={solidHeader ? 'true' : 'false'}
   class="site-header group/header fixed top-0 inset-x-0 z-40 border-b"
 >
   <div class="max-w-[1340px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] lg:h-[82px] flex items-center justify-between gap-4">
@@ -70,7 +76,7 @@ const mobileMenuLinks = [{ label: 'Beranda', href: '/' }, ...navLinks];
       <button
         type="button"
         data-open-tour
-        class="inline-flex items-center justify-center min-h-11 px-5 rounded-full text-[13px] font-semibold tracking-[0.01em] transition-all cursor-pointer bg-white/92 hover:bg-white text-emerald shadow-xs group-data-[scrolled=true]/header:bg-emerald group-data-[scrolled=true]/header:text-white group-data-[scrolled=true]/header:hover:bg-emerald-dark"
+        class="inline-flex items-center justify-center min-h-11 px-5 rounded-full text-[13px] font-semibold tracking-[0.01em] active:scale-[0.97] transition-all cursor-pointer bg-white/92 hover:bg-white text-emerald shadow-xs group-data-[scrolled=true]/header:bg-emerald group-data-[scrolled=true]/header:text-white group-data-[scrolled=true]/header:hover:bg-emerald-dark"
       >
         Jadwalkan Kunjungan
       </button>
@@ -83,7 +89,7 @@ const mobileMenuLinks = [{ label: 'Beranda', href: '/' }, ...navLinks];
       aria-expanded="false"
       aria-controls="floating-nav-menu"
       aria-label="Buka menu navigasi"
-      class="lg:hidden inline-flex items-center justify-center gap-2 min-h-11 min-w-11 px-4 rounded-full text-xs font-semibold tracking-[0.06em] uppercase transition-all cursor-pointer bg-white/22 border border-white/45 text-white backdrop-blur-md group-data-[scrolled=true]/header:bg-white group-data-[scrolled=true]/header:border-hairline group-data-[scrolled=true]/header:text-emerald group-data-[scrolled=true]/header:shadow-xs"
+      class="lg:hidden inline-flex items-center justify-center gap-2 min-h-11 min-w-11 px-4 rounded-full text-xs font-semibold tracking-[0.06em] uppercase active:scale-[0.97] transition-all cursor-pointer bg-white/22 border border-white/45 text-white backdrop-blur-md group-data-[scrolled=true]/header:bg-white group-data-[scrolled=true]/header:border-hairline group-data-[scrolled=true]/header:text-emerald group-data-[scrolled=true]/header:shadow-xs"
     >
       <span>Menu</span>
       <svg
@@ -104,25 +110,23 @@ const mobileMenuLinks = [{ label: 'Beranda', href: '/' }, ...navLinks];
   </div>
 </header>
 
-<!-- Compact Bright Floating Rounded Card Menu (~55% Screen Height, Soft Backdrop Blur) -->
+<!-- Compact Bright Floating Rounded Card Menu (Smooth Enter & Exit Animation) -->
 <div
   id="floating-nav-menu"
-  hidden
+  data-open="false"
   aria-hidden="true"
   role="dialog"
   aria-modal="true"
   aria-label="Menu navigasi Watermelon Islamic Daycare"
-  class="fixed inset-0 z-[70] p-3.5 sm:p-5 flex items-start justify-center"
+  class="floating-nav-overlay fixed inset-0 z-[70] p-3.5 sm:p-5 flex items-start justify-center"
 >
-  <!-- Soft Daylight Blur Backdrop (Click Outside to Close) -->
   <div
     id="floating-nav-backdrop"
-    class="fixed inset-0 bg-[#22312A]/28 backdrop-blur-sm animate-sheet-backdrop"
+    class="fixed inset-0 bg-[#22312A]/28 backdrop-blur-sm"
     aria-hidden="true"
   ></div>
 
-  <!-- Bright Floating Ivory Menu Card -->
-  <div class="relative z-10 w-full max-w-[400px] mt-1 rounded-[28px] bg-paper text-primary border border-white shadow-[0_24px_60px_rgba(34,49,42,0.18)] overflow-hidden animate-menu-card">
+  <div class="floating-nav-card relative z-10 w-full max-w-[400px] mt-1 rounded-[28px] bg-paper text-primary border border-white shadow-[0_24px_60px_rgba(34,49,42,0.18)] overflow-hidden">
     <!-- Compact Single-Line Card Header -->
     <div class="px-5 py-4 border-b border-hairline bg-white/80 flex items-center justify-between gap-3">
       <a href="/" data-mobile-nav-link class="inline-flex items-center gap-2.5 min-w-0">
@@ -147,7 +151,7 @@ const mobileMenuLinks = [{ label: 'Beranda', href: '/' }, ...navLinks];
         id="mobile-menu-close"
         type="button"
         aria-label="Tutup menu navigasi"
-        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-mint-soft hover:bg-emerald text-emerald hover:text-white transition-colors shrink-0 cursor-pointer"
+        class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-mint-soft hover:bg-emerald text-emerald hover:text-white active:scale-95 transition-all shrink-0 cursor-pointer"
       >
         <svg
           width="17"
@@ -204,7 +208,7 @@ const mobileMenuLinks = [{ label: 'Beranda', href: '/' }, ...navLinks];
           data-mobile-nav-link
           class="btn-coral w-full !min-h-11 !px-3 !text-xs"
         >
-          Jadwalkan Survey
+          Jadwalkan Kunjungan
         </button>
         <button
           type="button"
@@ -225,46 +229,64 @@ const mobileMenuLinks = [{ label: 'Beranda', href: '/' }, ...navLinks];
 
 <script is:inline>
   (() => {
-    const header = document.getElementById('site-header');
-    const toggle = document.getElementById('mobile-menu-toggle');
-    const closeBtn = document.getElementById('mobile-menu-close');
-    const backdrop = document.getElementById('floating-nav-backdrop');
-    const menu = document.getElementById('floating-nav-menu');
+    const key = '__wmdNavBound';
+    if (window[key]) return;
+    window[key] = true;
 
-    const syncScroll = () => {
-      if (!header) return;
-      header.setAttribute('data-scrolled', window.scrollY > 48 ? 'true' : 'false');
-    };
-    syncScroll();
-    window.addEventListener('scroll', syncScroll, { passive: true });
+    let navAbort = null;
 
-    if (!toggle || !menu) return;
+    const bindNavbar = () => {
+      if (navAbort) navAbort.abort();
+      navAbort = new AbortController();
+      const { signal } = navAbort;
 
-    const setOpen = (isOpen) => {
-      toggle.setAttribute('aria-expanded', String(isOpen));
-      menu.hidden = !isOpen;
-      menu.setAttribute('aria-hidden', String(!isOpen));
-      document.body.style.overflow = isOpen ? 'hidden' : '';
-      if (!isOpen) toggle.focus();
-    };
+      const header = document.getElementById('site-header');
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const backdrop = document.getElementById('floating-nav-backdrop');
+      const menu = document.getElementById('floating-nav-menu');
 
-    toggle.addEventListener('click', () => setOpen(true));
-    closeBtn?.addEventListener('click', () => setOpen(false));
-    backdrop?.addEventListener('click', () => setOpen(false));
+      const syncScroll = () => {
+        if (!header) return;
+        const alwaysSolid = header.getAttribute('data-always-solid') === 'true';
+        header.setAttribute('data-scrolled', alwaysSolid || window.scrollY > 48 ? 'true' : 'false');
+      };
+      syncScroll();
+      window.addEventListener('scroll', syncScroll, { passive: true, signal });
 
-    menu.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
-      el.addEventListener('click', () => {
-        menu.hidden = true;
-        menu.setAttribute('aria-hidden', 'true');
-        toggle.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
+      if (!toggle || !menu) return;
+
+      const setOpen = (isOpen, restoreFocus = true) => {
+        toggle.setAttribute('aria-expanded', String(isOpen));
+        menu.setAttribute('data-open', String(isOpen));
+        menu.setAttribute('aria-hidden', String(!isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+        if (!isOpen && restoreFocus) toggle.focus();
+      };
+
+      toggle.addEventListener('click', () => setOpen(true), { signal });
+      closeBtn?.addEventListener('click', () => setOpen(false), { signal });
+      backdrop?.addEventListener('click', () => setOpen(false), { signal });
+
+      menu.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
+        el.addEventListener('click', () => setOpen(false, false), { signal });
       });
-    });
 
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !menu.hidden) {
-        setOpen(false);
-      }
+      document.addEventListener(
+        'keydown',
+        (event) => {
+          if (event.key === 'Escape' && menu.getAttribute('data-open') === 'true') {
+            setOpen(false);
+          }
+        },
+        { signal }
+      );
+    };
+
+    document.addEventListener('astro:page-load', bindNavbar);
+    document.addEventListener('astro:before-swap', () => {
+      if (navAbort) navAbort.abort();
+      navAbort = null;
     });
   })();
 </script>

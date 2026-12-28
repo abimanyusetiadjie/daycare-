@@ -11,6 +11,9 @@ export interface RoomsAndProgramsProps {
 
 export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsProps) {
   const [selectedRhythmId, setSelectedRhythmId] = useState<AgeGroupId>(programs[0]?.id ?? 'bayi');
+  const [activeCardIdx, setActiveCardIdx] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const rafRef = useRef(false);
   const rhythmRef = useRef<HTMLDivElement>(null);
 
   const selectedProgram = programs.find((p) => p.id === selectedRhythmId) ?? programs[0];
@@ -20,80 +23,120 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
     rhythmRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
 
-  return (
-    <div className="space-y-16">
-      {/* Tall Full-Image Editorial Age Rooms */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-9 lg:gap-8">
-        {programs.map((program) => {
-          const img = images[program.imageKey];
+  const handleTrackScroll = () => {
+    if (rafRef.current) return;
+    rafRef.current = true;
+    window.requestAnimationFrame(() => {
+      rafRef.current = false;
+      const track = trackRef.current;
+      if (!track) return;
+      const children = Array.from(track.children).filter(
+        (el): el is HTMLElement => el instanceof HTMLElement
+      );
+      if (children.length === 0) return;
+      const trackCenter = track.scrollLeft + track.clientWidth * 0.5;
+      let closest = 0;
+      let minDist = Infinity;
+      for (let i = 0; i < children.length; i++) {
+        const child = children[i];
+        const center = child.offsetLeft + child.offsetWidth * 0.5;
+        const dist = Math.abs(center - trackCenter);
+        if (dist < minDist) {
+          minDist = dist;
+          closest = i;
+        }
+      }
+      setActiveCardIdx(closest);
+    });
+  };
 
-          return (
-            <article key={program.id} id={program.id} className="scroll-mt-28 flex flex-col">
-              {/* Large Unobstructed Editorial Photograph */}
-              <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-[4/5] w-full overflow-hidden rounded-2xl bg-cream">
-                {img && (
-                  <img
-                    src={img.src}
-                    alt={program.imageAlt}
-                    width={img.width}
-                    height={img.height}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover"
+  const scrollToCard = (idx: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const child = track.children[idx];
+    if (!(child instanceof HTMLElement)) return;
+    const left = child.offsetLeft - (track.clientWidth - child.offsetWidth) * 0.5;
+    track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  };
+
+  return (
+    <div className="space-y-12 sm:space-y-16">
+      {/* Mobile: Edge-to-Edge Swipe Lookbook + Dots | Desktop: 3 Tall Editorial Portraits */}
+      <div>
+        <div
+          ref={trackRef}
+          onScroll={handleTrackScroll}
+          className="-mx-5 px-5 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-3 gap-5 lg:gap-8 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
+        >
+          {programs.map((program) => {
+            const img = images[program.imageKey];
+
+            return (
+              <article
+                key={program.id}
+                id={program.id}
+                className="scroll-mt-28 shrink-0 w-[84vw] max-w-[360px] lg:w-auto lg:max-w-none snap-center flex flex-col"
+              >
+                <div className="card-sheen relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-cream">
+                  {img && (
+                    <img
+                      src={img.src}
+                      alt={program.imageAlt}
+                      width={img.width}
+                      height={img.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  )}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1D352A]/68 to-transparent"
                   />
-                )}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1F3A2E]/62 to-transparent"
-                />
-                <div className="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between gap-2">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.16em] tabular-nums">
+                  <span className="absolute bottom-3.5 left-3.5 rounded-full bg-white/92 text-emerald px-3 py-1 text-[11px] font-semibold tabular-nums">
                     {program.ageBadge}
                   </span>
-                  <span className="text-[11px] text-white/80">{program.caregiverRatio}</span>
-                </div>
-              </div>
-
-              {/* Clean Open Editorial Copy Below Photo */}
-              <div className="pt-6 flex-1 flex flex-col justify-between space-y-5">
-                <div className="space-y-3.5">
-                  <h3 className="font-serif text-[25px] font-light leading-snug text-primary">
-                    {program.roomTitle}
-                  </h3>
-
-                  <p className="text-[14.5px] leading-[1.75] text-secondary">
-                    {program.shortPhilosophy}
-                  </p>
-
-                  <ul className="space-y-2 pt-2 border-t border-hairline">
-                    {program.focusPoints.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-primary"
-                      >
-                        <Check
-                          className="w-4 h-4 shrink-0 mt-0.5 text-emerald"
-                          strokeWidth={1.9}
-                          aria-hidden="true"
-                        />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
-                <div className="pt-4 border-t border-hairline space-y-3">
-                  <p className="text-xs text-muted tabular-nums">
-                    {program.scheduleOptions.join(' · ')}
-                  </p>
+                <div className="pt-5 flex-1 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div>
+                      <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-coral">
+                        {program.caregiverRatio}
+                      </p>
+                      <h3 className="font-serif text-[23px] font-light leading-snug text-primary mt-0.5">
+                        {program.roomTitle}
+                      </h3>
+                    </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                    <p className="text-[14px] leading-relaxed text-secondary">
+                      {program.shortPhilosophy}
+                    </p>
+
+                    <ul className="space-y-1.5 pt-2 border-t border-hairline">
+                      {program.focusPoints.map((point) => (
+                        <li
+                          key={point}
+                          className="flex items-start gap-2 text-[13px] leading-relaxed text-primary"
+                        >
+                          <Check
+                            className="w-3.5 h-3.5 shrink-0 mt-1 text-emerald"
+                            strokeWidth={2}
+                            aria-hidden="true"
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => openTourSheet(program.id, 'ask-fee-only')}
-                      className="btn-emerald !min-h-11 !py-2 !px-5 !text-xs"
+                      className="btn-emerald !min-h-11 !py-2 !px-4 !text-xs"
                     >
-                      <span>{program.ctaLabel}</span>
+                      <span>Tanya Biaya</span>
                       <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden="true" />
                     </button>
 
@@ -107,19 +150,46 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
                     </button>
                   </div>
                 </div>
-              </div>
-            </article>
-          );
-        })}
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Mobile Live Dot Indicator */}
+        <div className="lg:hidden mt-3 flex items-center justify-center gap-2.5">
+          <div className="flex items-center gap-1.5" role="group" aria-label="Indikator kelas usia">
+            {programs.map((program, idx) => (
+              <button
+                key={program.id}
+                type="button"
+                onClick={() => scrollToCard(idx)}
+                aria-label={`Tampilkan kelas ${idx + 1}: ${program.roomTitle}`}
+                aria-current={idx === activeCardIdx ? 'true' : 'false'}
+                className="py-2 px-0.5 cursor-pointer"
+              >
+                <span
+                  className="block carousel-dot"
+                  data-active={idx === activeCardIdx ? 'true' : 'false'}
+                />
+              </button>
+            ))}
+          </div>
+          <span className="text-[11px] font-medium text-muted tabular-nums">
+            0{activeCardIdx + 1} / 0{programs.length}
+          </span>
+        </div>
       </div>
 
       {/* Serene Age-Specific Daily Rhythm Explorer */}
-      <div ref={rhythmRef} className="rounded-2xl bg-cream/80 border border-hairline p-6 sm:p-10 space-y-7">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-5">
-          <div className="space-y-2">
-            <span className="editorial-kicker">ALUR RITME HARIAN SPESIFIK USIA</span>
-            <h3 className="font-serif text-[25px] sm:text-[30px] font-light text-primary leading-snug">
-              Gambaran Jadwal — {selectedProgram.roomTitle}
+      <div
+        ref={rhythmRef}
+        className="rounded-2xl bg-cream/80 border border-hairline p-5 sm:p-9 space-y-6"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-4">
+          <div className="space-y-1.5">
+            <span className="editorial-kicker">JADWAL HARIAN PER USIA</span>
+            <h3 className="font-serif text-[23px] sm:text-[28px] font-light text-primary leading-snug">
+              {selectedProgram.roomTitle}
             </h3>
           </div>
 
@@ -137,7 +207,7 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedRhythmId(program.id)}
-                  className={`min-h-11 px-4 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+                  className={`min-h-11 px-4 rounded-full text-xs font-semibold border active:scale-[0.98] transition-all cursor-pointer ${
                     active
                       ? 'bg-emerald text-white border-emerald'
                       : 'bg-white text-emerald border-hairline hover:border-emerald/50'
@@ -152,17 +222,17 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
 
         <div
           key={selectedProgram.id}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 animate-tab-enter"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 animate-tab-enter"
         >
           {selectedProgram.dailyRhythm.map((step) => (
             <div
               key={`${selectedProgram.id}-${step.time}`}
-              className="rounded-xl bg-white border border-hairline p-4 space-y-1.5"
+              className="rounded-xl bg-white border border-hairline p-4 space-y-1"
             >
-              <span className="block text-[11px] font-semibold tracking-[0.08em] text-coral tabular-nums">
+              <span className="block text-[11px] font-semibold tracking-[0.06em] text-coral tabular-nums">
                 {step.time} WIB
               </span>
-              <h4 className="font-sans text-sm font-semibold text-primary leading-snug pt-0.5">
+              <h4 className="font-sans text-sm font-semibold text-primary leading-snug">
                 {step.label}
               </h4>
               <p className="text-xs leading-relaxed text-secondary">{step.detail}</p>
@@ -171,17 +241,23 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-hairline">
-          <p className="text-xs text-secondary leading-relaxed">
-            <strong className="font-semibold text-emerald">Termasuk Setiap Hari:</strong>{' '}
-            {selectedProgram.dailyInclusions.join(' · ')}
-          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {selectedProgram.dailyInclusions.map((inc) => (
+              <span
+                key={inc}
+                className="rounded-full bg-white border border-emerald/12 px-3 py-1 text-xs font-medium text-emerald"
+              >
+                ✓ {inc}
+              </span>
+            ))}
+          </div>
 
           <button
             type="button"
             onClick={() => openTourSheet(selectedProgram.id, 'weekday-morning')}
             className="btn-coral shrink-0 !min-h-11 !py-2 !px-5 !text-xs"
           >
-            Jadwalkan Survey {selectedProgram.tabLabel}
+            Jadwalkan Kunjungan
           </button>
         </div>
       </div>

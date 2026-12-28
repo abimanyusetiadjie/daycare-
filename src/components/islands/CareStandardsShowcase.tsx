@@ -76,7 +76,7 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
               type="button"
               onClick={() => handleOpen(item.id)}
               aria-haspopup="dialog"
-              className="group relative shrink-0 w-[80vw] max-w-[320px] md:w-auto md:max-w-none snap-center text-left overflow-hidden rounded-2xl bg-cream aspect-[4/5] active:scale-[0.99] transition-transform duration-200 cursor-pointer focus-visible:outline-offset-2"
+              className="card-sheen group relative shrink-0 w-[80vw] max-w-[320px] md:w-auto md:max-w-none snap-center text-left overflow-hidden rounded-2xl bg-cream aspect-[4/5] active:scale-[0.99] transition-transform duration-200 cursor-pointer focus-visible:outline-offset-2"
             >
               {img && (
                 <img
