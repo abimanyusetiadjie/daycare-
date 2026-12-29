@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '@nanostores/react';
-import { MessageCircle } from 'lucide-react';
 import type {
   AgeGroupId,
   AgeOptionSlim,
@@ -11,6 +10,7 @@ import type {
 import { closeTourSheet, tourSheetStore } from '../../stores/uiStore';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
 import ResponsiveSheet from '../ui/ResponsiveSheet';
+import WhatsAppIcon from '../ui/WhatsAppIcon';
 
 export interface TourBookingSheetProps {
   brandName: string;
@@ -71,7 +71,7 @@ export default function TourBookingSheet({
           rel="noopener noreferrer"
           className="btn-coral w-full"
         >
-          <MessageCircle className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
+          <WhatsAppIcon className="w-[18px] h-[18px] shrink-0" />
           <span>Lanjut ke WhatsApp Admin</span>
         </a>
       }

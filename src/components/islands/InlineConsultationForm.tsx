@@ -1,5 +1,4 @@
 import { useState, type SyntheticEvent } from 'react';
-import { MessageCircle } from 'lucide-react';
 import type {
   AgeGroupId,
   AgeOptionSlim,
@@ -8,6 +7,7 @@ import type {
   VisitSlotId,
 } from '../../data/types';
 import { buildWhatsappUrl } from '../../utils/whatsapp';
+import WhatsAppIcon from '../ui/WhatsAppIcon';
 
 export interface InlineConsultationFormProps {
   brandName: string;
@@ -151,7 +151,7 @@ export default function InlineConsultationForm({
       )}
 
       <button type="submit" className="btn-coral w-full">
-        <MessageCircle className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
+        <WhatsAppIcon className="w-[18px] h-[18px] shrink-0" />
         <span>Lanjut ke WhatsApp Admin</span>
       </button>
     </form>

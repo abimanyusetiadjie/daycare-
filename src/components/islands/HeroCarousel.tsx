@@ -109,8 +109,8 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
       />
 
       {/* Compact Bottom Editorial Anchor with Soft Staggered Entrance Choreography */}
-      <div className="relative z-30 h-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 pb-6 sm:pb-12 lg:pb-16 pt-24 flex flex-col justify-end">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-8">
+      <div className="relative z-30 h-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 pb-10 sm:pb-12 lg:pb-16 pt-24 flex flex-col justify-end">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-8 sm:pr-44 lg:pr-44">
           <div className="max-w-[700px] space-y-2.5 sm:space-y-4">
             <p className="hero-enter-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 tabular-nums">
               Graha Raya · Usia 3 Bln – 6 Thn
@@ -203,10 +203,6 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
                 </span>
               </div>
             </div>
-
-            <span className="sm:hidden text-[10px] font-medium tracking-[0.1em] uppercase text-white/65">
-              Geser foto &rarr;
-            </span>
 
             <div className="hidden sm:flex items-center gap-2 shrink-0">
               <button
