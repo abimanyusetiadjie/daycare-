@@ -8,10 +8,10 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
 ---
 
 <footer class="bg-mint border-t border-emerald/12 text-primary">
-  <div class="max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 pt-16 sm:pt-20 pb-24 lg:pb-12">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_1.15fr_1fr] gap-10 lg:gap-12 pb-12 border-b border-emerald/12">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 pt-20 sm:pt-24 pb-28 lg:pb-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_1.15fr_1fr] gap-12 lg:gap-14 pb-14 border-b border-emerald/12">
       <!-- Brand Identity -->
-      <div class="space-y-5">
+      <div class="space-y-6">
         <a href="/" class="inline-flex items-center gap-3.5 group">
           <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white p-0.5 ring-1 ring-emerald/15 shadow-xs overflow-hidden shrink-0">
             <Image
@@ -26,20 +26,20 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
             />
           </span>
           <span class="flex flex-col">
-            <span class="font-serif text-xl font-medium text-emerald">
+            <span class="font-serif text-[22px] font-medium text-emerald leading-tight">
               Watermelon Daycare
             </span>
-            <span class="text-[10.5px] font-semibold tracking-[0.12em] uppercase text-coral">
+            <span class="text-[11px] font-medium tracking-[0.13em] uppercase text-coral mt-0.5">
               Hommy, Friendly, and Care!
             </span>
           </span>
         </a>
 
-        <p class="text-sm leading-[1.75] text-secondary max-w-sm">
+        <p class="text-[15px] leading-[1.8] text-secondary max-w-sm">
           {footerContent.closingNote}
         </p>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-3">
           <a
             href={footerContent.instagramUrl}
             target="_blank"
@@ -92,18 +92,18 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
       </div>
 
       <!-- Navigation -->
-      <div class="space-y-3.5">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald">Jelajahi</p>
-        <ul class="space-y-1">
+      <div class="space-y-4">
+        <p class="text-xs font-medium uppercase tracking-[0.15em] text-emerald">Jelajahi</p>
+        <ul class="space-y-1.5">
           <li>
-            <a href="/" class="inline-flex items-center min-h-10 text-sm text-secondary hover:text-emerald transition-colors">
+            <a href="/" class="inline-flex items-center min-h-11 text-[15px] text-secondary hover:text-emerald transition-colors">
               Beranda
             </a>
           </li>
           {
             navLinks.map((link) => (
               <li>
-                <a href={link.href} class="inline-flex items-center min-h-10 text-sm text-secondary hover:text-emerald transition-colors">
+                <a href={link.href} class="inline-flex items-center min-h-11 text-[15px] text-secondary hover:text-emerald transition-colors">
                   {link.label}
                 </a>
               </li>
@@ -113,18 +113,18 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
       </div>
 
       <!-- 2 Units -->
-      <div class="space-y-3.5">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald">Lokasi Graha Raya</p>
-        <div class="space-y-4 text-sm text-secondary">
+      <div class="space-y-4">
+        <p class="text-xs font-medium uppercase tracking-[0.15em] text-emerald">Lokasi Graha Raya</p>
+        <div class="space-y-5 text-[15px] text-secondary">
           <div>
-            <p class="font-semibold text-primary">WMD 1 · Dahlia Loka</p>
-            <p class="text-xs leading-relaxed text-secondary mt-1">
+            <p class="font-medium text-primary">WMD 1 · Dahlia Loka</p>
+            <p class="text-[14px] leading-[1.75] text-secondary mt-1.5">
               {siteConfig.address.street}, {siteConfig.address.district}, {siteConfig.address.city}
             </p>
           </div>
           <div>
-            <p class="font-semibold text-primary">{siteConfig.secondaryUnit.name}</p>
-            <p class="text-xs leading-relaxed text-secondary mt-1">
+            <p class="font-medium text-primary">{siteConfig.secondaryUnit.name}</p>
+            <p class="text-[14px] leading-[1.75] text-secondary mt-1.5">
               {siteConfig.secondaryUnit.street}, {siteConfig.secondaryUnit.district}
             </p>
           </div>
@@ -132,27 +132,27 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
       </div>
 
       <!-- Hours & Contact -->
-      <div class="space-y-3.5">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald">Jam Layanan</p>
-        <div class="space-y-2 text-sm text-secondary tabular-nums">
-          <p class="font-semibold text-primary">{siteConfig.operatingHours.weekdays}</p>
-          <p class="text-xs leading-relaxed text-secondary">{siteConfig.operatingHours.saturday}</p>
-          <div class="pt-2 space-y-1">
+      <div class="space-y-4">
+        <p class="text-xs font-medium uppercase tracking-[0.15em] text-emerald">Jam Layanan</p>
+        <div class="space-y-3 text-[15px] text-secondary tabular-nums">
+          <p class="font-medium text-primary">{siteConfig.operatingHours.weekdays}</p>
+          <p class="text-[14px] leading-[1.7] text-secondary">{siteConfig.operatingHours.saturday}</p>
+          <div class="pt-2 space-y-1.5">
             <a
               href={`tel:+${siteConfig.whatsappNumber}`}
-              class="inline-flex items-center min-h-10 text-sm font-semibold text-emerald hover:text-coral transition-colors"
+              class="inline-flex items-center min-h-10 text-[15px] font-medium text-emerald hover:text-coral transition-colors"
             >
               Admin Utama: {footerContent.phoneDisplay}
             </a>
             <a
               href={`tel:+${siteConfig.secondaryWhatsappNumber}`}
-              class="block text-xs text-secondary hover:text-emerald transition-colors"
+              class="block text-[14px] text-secondary hover:text-emerald transition-colors"
             >
               Unit 2: {footerContent.secondaryPhoneDisplay}
             </a>
           </div>
-          <div class="pt-2.5">
-            <button type="button" data-open-tour class="btn-coral !min-h-11 !py-2 !px-5 !text-xs">
+          <div class="pt-3">
+            <button type="button" data-open-tour class="btn-coral !min-h-11 !py-2.5 !px-6 !text-[14px]">
               Jadwalkan Kunjungan
             </button>
           </div>
@@ -160,7 +160,7 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
       </div>
     </div>
 
-    <div class="pt-6 lg:pr-44 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-muted tabular-nums">
+    <div class="pt-8 lg:pr-44 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[13.5px] text-muted tabular-nums">
       <p>&copy; {currentYear} {siteConfig.brandName}. Seluruh hak cipta dilindungi.</p>
       <p>{siteConfig.ageRangeLabel} · {footerContent.instagramHandle}</p>
     </div>

@@ -55,20 +55,20 @@ export default function InlineConsultationForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="editorial-panel p-6 sm:p-8 space-y-5"
+      className="editorial-panel p-7 sm:p-10 space-y-7"
       aria-label="Formulir cepat kunjungan dan tanya biaya WhatsApp"
     >
-      <div className="space-y-1.5">
+      <div className="space-y-2.5">
         <span className="editorial-kicker">KUNJUNGAN &amp; INFO BIAYA · TANPA KETIK</span>
-        <h3 className="font-serif text-[24px] sm:text-[27px] font-light text-primary leading-snug">
+        <h3 className="font-serif text-[26px] sm:text-[30px] font-normal text-primary leading-snug">
           Jadwalkan Kunjungan atau Tanya Biaya
         </h3>
       </div>
 
       {/* Tap 1: Age Group */}
-      <fieldset className="space-y-2">
-        <legend className="text-xs font-semibold text-primary">1. Usia Ananda</legend>
-        <div className="grid grid-cols-3 gap-2">
+      <fieldset className="space-y-3">
+        <legend className="text-[14px] font-medium text-primary">1. Usia Ananda</legend>
+        <div className="grid grid-cols-3 gap-3">
           {ageOptions.map((program) => {
             const active = program.id === selectedAge;
             return (
@@ -77,16 +77,16 @@ export default function InlineConsultationForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedAge(program.id)}
-                className={`min-h-12 px-2 py-2 rounded-xl border text-center active:scale-[0.98] transition-all cursor-pointer ${
+                className={`min-h-[56px] px-2.5 py-2.5 rounded-2xl border text-center active:scale-[0.98] transition-all cursor-pointer ${
                   active
                     ? 'bg-emerald text-white border-emerald'
                     : 'bg-paper text-primary border-hairline hover:border-emerald/50'
                 }`}
               >
-                <span className="block text-xs font-semibold">
+                <span className="block text-[14px] font-medium">
                   {program.tabLabel.replace('Kelas ', '')}
                 </span>
-                <span className={`block text-[10.5px] tabular-nums ${active ? 'text-white/80' : 'text-muted'}`}>
+                <span className={`block text-[11.5px] tabular-nums mt-0.5 ${active ? 'text-white/85' : 'text-muted'}`}>
                   {program.ageBadge}
                 </span>
               </button>
@@ -96,9 +96,9 @@ export default function InlineConsultationForm({
       </fieldset>
 
       {/* Tap 2: Need / Slot */}
-      <fieldset className="space-y-2">
-        <legend className="text-xs font-semibold text-primary">2. Kebutuhan</legend>
-        <div className="grid grid-cols-2 gap-2">
+      <fieldset className="space-y-3">
+        <legend className="text-[14px] font-medium text-primary">2. Kebutuhan</legend>
+        <div className="grid grid-cols-2 gap-3">
           {bookingOptions.map((option) => {
             const active = option.id === selectedVisitSlot;
             return (
@@ -107,7 +107,7 @@ export default function InlineConsultationForm({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedVisitSlot(option.id)}
-                className={`min-h-11 px-3 py-2 rounded-xl border text-xs font-medium active:scale-[0.98] transition-all cursor-pointer ${
+                className={`min-h-[50px] px-4 py-2.5 rounded-2xl border text-[14px] font-medium active:scale-[0.98] transition-all cursor-pointer ${
                   active
                     ? 'bg-emerald text-white border-emerald'
                     : 'bg-paper text-primary border-hairline hover:border-emerald/50'
@@ -122,9 +122,9 @@ export default function InlineConsultationForm({
 
       {/* Tap 3: Unit */}
       {selectedVisitSlot !== 'ask-fee-only' && unitOptions.length > 0 && (
-        <fieldset className="space-y-2">
-          <legend className="text-xs font-semibold text-primary">3. Unit Graha Raya</legend>
-          <div className="grid grid-cols-2 gap-2">
+        <fieldset className="space-y-3">
+          <legend className="text-[14px] font-medium text-primary">3. Unit Graha Raya</legend>
+          <div className="grid grid-cols-2 gap-3">
             {unitOptions.map((unit) => {
               const active = unit.id === selectedUnitId;
               return (
@@ -133,14 +133,14 @@ export default function InlineConsultationForm({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setSelectedUnitId(unit.id)}
-                  className={`min-h-12 px-3.5 py-2 rounded-xl border text-left active:scale-[0.98] transition-all cursor-pointer ${
+                  className={`min-h-[56px] px-4 py-2.5 rounded-2xl border text-left active:scale-[0.98] transition-all cursor-pointer ${
                     active
                       ? 'bg-emerald text-white border-emerald'
                       : 'bg-paper text-primary border-hairline hover:border-emerald/50'
                   }`}
                 >
-                  <span className="block text-xs font-semibold">{unit.label}</span>
-                  <span className={`block text-[10.5px] tabular-nums ${active ? 'text-white/80' : 'text-muted'}`}>
+                  <span className="block text-[14px] font-medium">{unit.label}</span>
+                  <span className={`block text-[11.5px] tabular-nums mt-0.5 ${active ? 'text-white/85' : 'text-muted'}`}>
                     {unit.shortArea}
                   </span>
                 </button>
@@ -151,7 +151,7 @@ export default function InlineConsultationForm({
       )}
 
       <button type="submit" className="btn-coral w-full">
-        <WhatsAppIcon className="w-[18px] h-[18px] shrink-0" />
+        <WhatsAppIcon className="w-5 h-5 shrink-0" />
         <span>Lanjut ke WhatsApp Admin</span>
       </button>
     </form>

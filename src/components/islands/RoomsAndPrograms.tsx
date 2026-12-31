@@ -60,13 +60,13 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
   };
 
   return (
-    <div className="space-y-12 sm:space-y-16">
+    <div className="space-y-16 sm:space-y-20">
       {/* Mobile: Edge-to-Edge Swipe Lookbook + Dots | Desktop: 3 Tall Editorial Portraits */}
       <div>
         <div
           ref={trackRef}
           onScroll={handleTrackScroll}
-          className="-mx-5 px-5 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-3 gap-5 lg:gap-8 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
+          className="-mx-6 px-6 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-3 gap-6 lg:gap-9 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
         >
           {programs.map((program) => {
             const img = images[program.imageKey];
@@ -77,7 +77,7 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
                 id={program.id}
                 className="scroll-mt-28 shrink-0 w-[84vw] max-w-[360px] lg:w-auto lg:max-w-none snap-center flex flex-col"
               >
-                <div className="card-sheen relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-cream">
+                <div className="card-sheen relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-cream">
                   {img && (
                     <img
                       src={img.src}
@@ -91,36 +91,36 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
                   )}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#1D352A]/68 to-transparent"
+                    className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1D352A]/68 to-transparent"
                   />
-                  <span className="absolute bottom-3.5 left-3.5 rounded-full bg-white/92 text-emerald px-3 py-1 text-[11px] font-semibold tabular-nums">
+                  <span className="absolute bottom-4 left-4 rounded-full bg-white/94 text-emerald px-3.5 py-1.5 text-xs font-medium tabular-nums">
                     {program.ageBadge}
                   </span>
                 </div>
 
-                <div className="pt-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div>
-                      <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-coral">
+                <div className="pt-6 flex-1 flex flex-col justify-between space-y-6">
+                  <div className="space-y-4">
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-medium uppercase tracking-[0.13em] text-coral">
                         {program.caregiverRatio}
                       </p>
-                      <h3 className="font-serif text-[23px] font-light leading-snug text-primary mt-0.5">
+                      <h3 className="font-serif text-[24px] sm:text-[26px] font-normal leading-snug text-primary">
                         {program.roomTitle}
                       </h3>
                     </div>
 
-                    <p className="text-[14px] leading-relaxed text-secondary">
+                    <p className="text-[15px] leading-[1.75] text-secondary">
                       {program.shortPhilosophy}
                     </p>
 
-                    <ul className="space-y-1.5 pt-2 border-t border-hairline">
+                    <ul className="space-y-2.5 pt-3 border-t border-hairline">
                       {program.focusPoints.map((point) => (
                         <li
                           key={point}
-                          className="flex items-start gap-2 text-[13px] leading-relaxed text-primary"
+                          className="flex items-start gap-2.5 text-[14.5px] leading-[1.65] text-primary"
                         >
                           <Check
-                            className="w-3.5 h-3.5 shrink-0 mt-1 text-emerald"
+                            className="w-4 h-4 shrink-0 mt-1 text-emerald"
                             strokeWidth={2}
                             aria-hidden="true"
                           />
@@ -130,22 +130,22 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
                     </ul>
                   </div>
 
-                  <div className="pt-3 border-t border-hairline flex flex-wrap items-center justify-between gap-2">
+                  <div className="pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => openTourSheet(program.id, 'ask-fee-only')}
-                      className="btn-emerald !min-h-11 !py-2 !px-4 !text-xs"
+                      className="btn-emerald !min-h-11 !py-2.5 !px-5 !text-[14px]"
                     >
                       <span>Tanya Biaya</span>
-                      <ArrowRight className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleInspectRhythm(program.id)}
-                      className="inline-flex items-center gap-1.5 min-h-11 text-xs font-semibold text-emerald hover:text-coral transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 min-h-11 text-[14px] font-medium text-emerald hover:text-coral transition-colors cursor-pointer"
                     >
-                      <Clock className="w-3.5 h-3.5" strokeWidth={1.8} aria-hidden="true" />
+                      <Clock className="w-4 h-4" strokeWidth={1.8} aria-hidden="true" />
                       <span>Lihat Jadwal</span>
                     </button>
                   </div>
@@ -156,8 +156,8 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
         </div>
 
         {/* Mobile Live Dot Indicator */}
-        <div className="lg:hidden mt-3 flex items-center justify-center gap-2.5">
-          <div className="flex items-center gap-1.5" role="group" aria-label="Indikator kelas usia">
+        <div className="lg:hidden mt-5 flex items-center justify-center gap-3">
+          <div className="flex items-center gap-2" role="group" aria-label="Indikator kelas usia">
             {programs.map((program, idx) => (
               <button
                 key={program.id}
@@ -174,7 +174,7 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
               </button>
             ))}
           </div>
-          <span className="text-[11px] font-medium text-muted tabular-nums">
+          <span className="text-xs font-medium text-muted tabular-nums">
             0{activeCardIdx + 1} / 0{programs.length}
           </span>
         </div>
@@ -183,12 +183,12 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
       {/* Serene Age-Specific Daily Rhythm Explorer */}
       <div
         ref={rhythmRef}
-        className="rounded-2xl bg-cream/80 border border-hairline p-5 sm:p-9 space-y-6"
+        className="rounded-3xl bg-cream/80 border border-hairline p-6 sm:p-10 space-y-8"
       >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-4">
-          <div className="space-y-1.5">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 border-b border-hairline pb-6">
+          <div className="space-y-2">
             <span className="editorial-kicker">JADWAL HARIAN PER USIA</span>
-            <h3 className="font-serif text-[23px] sm:text-[28px] font-light text-primary leading-snug">
+            <h3 className="font-serif text-[26px] sm:text-[32px] font-normal text-primary leading-snug">
               {selectedProgram.roomTitle}
             </h3>
           </div>
@@ -196,7 +196,7 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
           <div
             role="tablist"
             aria-label="Pilih jadwal berdasarkan kelompok usia"
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap gap-2.5"
           >
             {programs.map((program) => {
               const active = program.id === selectedProgram.id;
@@ -207,7 +207,7 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedRhythmId(program.id)}
-                  className={`min-h-11 px-4 rounded-full text-xs font-semibold border active:scale-[0.98] transition-all cursor-pointer ${
+                  className={`min-h-11 px-5 rounded-full text-[13.5px] font-medium border active:scale-[0.98] transition-all cursor-pointer ${
                     active
                       ? 'bg-emerald text-white border-emerald'
                       : 'bg-white text-emerald border-hairline hover:border-emerald/50'
@@ -222,30 +222,30 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
 
         <div
           key={selectedProgram.id}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 animate-tab-enter"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 animate-tab-enter"
         >
           {selectedProgram.dailyRhythm.map((step) => (
             <div
               key={`${selectedProgram.id}-${step.time}`}
-              className="rounded-xl bg-white border border-hairline p-4 space-y-1"
+              className="rounded-2xl bg-white border border-hairline p-5 space-y-2"
             >
-              <span className="block text-[11px] font-semibold tracking-[0.06em] text-coral tabular-nums">
+              <span className="block text-xs font-medium tracking-[0.05em] text-coral tabular-nums">
                 {step.time} WIB
               </span>
-              <h4 className="font-sans text-sm font-semibold text-primary leading-snug">
+              <h4 className="font-sans text-[15px] font-semibold text-primary leading-snug">
                 {step.label}
               </h4>
-              <p className="text-xs leading-relaxed text-secondary">{step.detail}</p>
+              <p className="text-[13.5px] leading-[1.68] text-secondary">{step.detail}</p>
             </div>
           ))}
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 border-t border-hairline">
-          <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-4 border-t border-hairline">
+          <div className="flex flex-wrap gap-2">
             {selectedProgram.dailyInclusions.map((inc) => (
               <span
                 key={inc}
-                className="rounded-full bg-white border border-emerald/12 px-3 py-1 text-xs font-medium text-emerald"
+                className="rounded-full bg-white border border-emerald/12 px-3.5 py-1.5 text-[13.5px] font-medium text-emerald"
               >
                 ✓ {inc}
               </span>
@@ -255,7 +255,7 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
           <button
             type="button"
             onClick={() => openTourSheet(selectedProgram.id, 'weekday-morning')}
-            className="btn-coral shrink-0 !min-h-11 !py-2 !px-5 !text-xs"
+            className="btn-coral shrink-0 !min-h-12 !py-2.5 !px-6 !text-[14px]"
           >
             Jadwalkan Kunjungan
           </button>

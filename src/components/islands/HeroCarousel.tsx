@@ -109,35 +109,35 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
       />
 
       {/* Compact Bottom Editorial Anchor with Soft Staggered Entrance Choreography */}
-      <div className="relative z-30 h-full max-w-[1340px] mx-auto px-5 sm:px-8 lg:px-10 pb-10 sm:pb-12 lg:pb-16 pt-24 flex flex-col justify-end">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-8 sm:pr-44 lg:pr-44">
-          <div className="max-w-[700px] space-y-2.5 sm:space-y-4">
-            <p className="hero-enter-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 tabular-nums">
+      <div className="relative z-30 h-full max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 pb-11 sm:pb-14 lg:pb-18 pt-24 flex flex-col justify-end">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 sm:pr-44 lg:pr-44">
+          <div className="max-w-[700px] space-y-3 sm:space-y-4">
+            <p className="hero-enter-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-white/88 tabular-nums">
               Graha Raya · Usia 3 Bln – 6 Thn
               <span className="hidden sm:inline"> · Tangerang Selatan</span>
             </p>
 
-            <h1 className="hero-enter-2 font-serif text-[27px] sm:text-[46px] lg:text-[56px] font-light leading-[1.12] tracking-[-0.015em] text-white">
+            <h1 className="hero-enter-2 font-serif text-[30px] sm:text-[48px] lg:text-[58px] font-normal leading-[1.12] tracking-[-0.02em] text-white">
               Rumah kedua yang{' '}
-              <em className="italic font-normal text-[#FBECE5]">hangat &amp; Islami</em>
+              <em className="italic text-[#FBECE5]">hangat &amp; Islami</em>
               <span className="hidden sm:inline"> untuk tumbuh kembang ananda</span>.
             </h1>
 
             {/* Concise 1-line subtitle on tablet/desktop only */}
-            <p className="hero-enter-3 hidden sm:block text-[15.5px] leading-relaxed text-white/88 max-w-lg font-normal">
+            <p className="hero-enter-3 hidden sm:block text-[16px] leading-relaxed text-white/88 max-w-lg font-normal">
               Hommy, Friendly, and Care! · Binaan TAMASYA &amp; DP3AP2KB Tangsel.
             </p>
 
             {/* Single-Row Compact CTA Strip on Mobile, Full Pill Actions on Desktop */}
-            <div className="hero-enter-3 pt-1 sm:pt-2 flex items-center gap-2.5 sm:gap-3">
+            <div className="hero-enter-3 pt-1.5 sm:pt-2 flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => openTourSheet(undefined, 'weekday-morning')}
-                className="btn-light-hero !min-h-11 sm:!min-h-12 !px-4 sm:!px-7 !py-2.5 !text-[12.5px] sm:!text-[13.5px] whitespace-nowrap group"
+                className="btn-light-hero !min-h-12 !px-5 sm:!px-7 !py-2.5 !text-[13.5px] sm:!text-[14.5px] whitespace-nowrap group"
               >
                 <span>Jadwalkan Kunjungan</span>
                 <ArrowRight
-                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
+                  className="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
                   strokeWidth={1.9}
                   aria-hidden="true"
                 />
@@ -148,9 +148,9 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Tonton Reels 27,9K tayangan di Instagram"
-                className="btn-ghost-hero !min-h-11 sm:!min-h-12 !px-3.5 sm:!px-6 !py-2.5 !text-[12.5px] sm:!text-[13.5px] whitespace-nowrap"
+                className="btn-ghost-hero !min-h-12 !px-4 sm:!px-6 !py-2.5 !text-[13.5px] sm:!text-[14.5px] whitespace-nowrap"
               >
-                <Play className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-current shrink-0" aria-hidden="true" />
+                <Play className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
                 <span className="sm:hidden">Reels</span>
                 <span className="hidden sm:inline">Tonton Reels 27,9K</span>
               </a>

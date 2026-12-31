@@ -19,7 +19,7 @@ export default function FloatingConsultPill() {
 
         <WhatsAppIcon className="relative w-7 h-7 sm:w-6 sm:h-6 shrink-0" />
 
-        <span className="relative hidden sm:inline text-[13px] font-semibold tracking-[0.01em] whitespace-nowrap">
+        <span className="relative hidden sm:inline text-[14px] font-medium tracking-[0.005em] whitespace-nowrap">
           Chat WhatsApp
         </span>
       </button>

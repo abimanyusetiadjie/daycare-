@@ -56,25 +56,25 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
         class="absolute inset-x-0 bottom-0 h-[48%] sm:h-[58%] bg-gradient-to-t from-[#1D352A]/80 via-[#1D352A]/30 to-transparent"
       />
 
-      <div class="relative z-10 w-full max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 pt-28 pb-7 sm:pb-14 text-white space-y-2.5 sm:space-y-4">
-        <p class="hero-enter-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85 tabular-nums">
+      <div class="relative z-10 w-full max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 pt-28 pb-10 sm:pb-16 text-white space-y-3 sm:space-y-4">
+        <p class="hero-enter-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-white/85 tabular-nums">
           RUANG &amp; PROGRAM · USIA 3 BLN – 6 THN
         </p>
-        <h1 class="hero-enter-2 font-serif text-[26px] sm:text-[44px] lg:text-[50px] leading-[1.14] font-light max-w-3xl">
+        <h1 class="hero-enter-2 font-serif text-[30px] sm:text-[46px] lg:text-[54px] leading-[1.14] font-normal max-w-3xl">
           Pendampingan hangat di setiap tahap tumbuh ananda.
         </h1>
-        <p class="hero-enter-3 hidden sm:block text-[15.5px] leading-relaxed text-white/88 max-w-xl">
+        <p class="hero-enter-3 hidden sm:block text-[16px] leading-relaxed text-white/88 max-w-xl">
           Unit Bayi WMD-1, Kelas Toddler, dan Preschool lengkap dengan jadwal harian &amp; 6 video kegiatan.
         </p>
       </div>
     </section>
 
     <!-- Full 3 Rooms (Mobile Swipe + Live Dots) + Age-Specific Daily Rhythm -->
-    <section class="py-14 sm:py-20 bg-paper">
-      <div class="max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
-        <header data-reveal class="space-y-1.5">
+    <section class="py-20 sm:py-28 lg:py-32 bg-paper">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-12 sm:space-y-14">
+        <header data-reveal class="space-y-3">
           <span class="editorial-kicker">PILIH KELAS SESUAI USIA ANANDA</span>
-          <h2 class="font-serif text-[28px] sm:text-[36px] font-light text-primary">
+          <h2 class="font-serif text-[30px] sm:text-[42px] font-normal leading-[1.16] text-primary">
             Unit Bayi WMD-1, Toddler &amp; Preschool
           </h2>
         </header>
@@ -86,34 +86,34 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
     </section>
 
     <!-- 6 Program Pengayaan & Video Reels Dokumentasi -->
-    <section class="py-14 sm:py-20 bg-cream/65 border-y border-hairline">
-      <div class="max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10 space-y-9">
-        <header data-reveal class="space-y-1.5">
+    <section class="py-20 sm:py-28 lg:py-32 bg-cream/65 border-y border-hairline">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-12 sm:space-y-14">
+        <header data-reveal class="space-y-3">
           <span class="editorial-kicker">BELAJAR SAMBIL BERMAIN · VIDEO REELS ASLI</span>
-          <h2 class="font-serif text-[28px] sm:text-[36px] font-light text-primary">
-            6 Program Pengayaan &amp; <em class="italic font-normal text-emerald">Pembiasaan Islami</em>
+          <h2 class="font-serif text-[30px] sm:text-[42px] font-normal leading-[1.16] text-primary">
+            6 Program Pengayaan &amp; <em class="italic text-emerald">Pembiasaan Islami</em>
           </h2>
         </header>
 
-        <div data-stagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <div data-stagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {
             enrichmentActivities.map((activity, idx) => (
-              <div class="rounded-2xl bg-white border border-hairline p-5 flex flex-col justify-between space-y-3.5 shadow-[var(--shadow-card)]">
-                <div class="space-y-1.5">
-                  <span class="text-[10.5px] font-semibold tracking-[0.14em] text-muted tabular-nums">
+              <div class="rounded-3xl bg-white border border-hairline p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-[var(--shadow-card)]">
+                <div class="space-y-2.5">
+                  <span class="text-xs font-medium tracking-[0.14em] text-muted tabular-nums">
                     0{idx + 1}
                   </span>
-                  <h3 class="font-serif text-[20px] font-light text-primary leading-snug">
+                  <h3 class="font-serif text-[22px] font-normal text-primary leading-snug">
                     {activity.title}
                   </h3>
-                  <p class="text-[13.5px] leading-relaxed text-secondary">{activity.description}</p>
+                  <p class="text-[15px] leading-[1.75] text-secondary">{activity.description}</p>
                 </div>
                 {activity.reelUrl && (
                   <a
                     href={activity.reelUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 min-h-10 w-fit rounded-full bg-mint-soft hover:bg-emerald text-emerald hover:text-white px-3.5 py-1.5 text-xs font-semibold transition-colors"
+                    class="inline-flex items-center gap-2 min-h-11 w-fit rounded-full bg-mint-soft hover:bg-emerald text-emerald hover:text-white px-4 py-2 text-[13.5px] font-medium transition-colors"
                   >
                     <span>▶ {activity.reelLabel ?? 'Tonton Reels'}</span>
                   </a>
@@ -125,21 +125,21 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
       </div>
     </section>
 
-    <!-- Compact Menu Gizi Highlight + Tap-Only WhatsApp Form -->
-    <section class="py-14 sm:py-20 bg-paper">
-      <div class="max-w-[1300px] mx-auto px-5 sm:px-8 lg:px-10">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-9 lg:gap-12 items-start">
+    <!-- Menu Gizi Highlight + Tap-Only WhatsApp Form -->
+    <section class="py-20 sm:py-28 lg:py-32 bg-paper">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           {
             nutritionStandard && (
-              <div data-reveal class="space-y-6">
-                <div class="space-y-2">
+              <div data-reveal class="space-y-7">
+                <div class="space-y-3">
                   <span class="editorial-kicker">GIZI SEIMBANG &amp; UNIT BAYI WMD-1</span>
-                  <h2 class="font-serif text-[26px] sm:text-[34px] font-light leading-tight text-primary">
+                  <h2 class="font-serif text-[30px] sm:text-[40px] font-normal leading-[1.16] text-primary">
                     Menu Sehat &amp; Penanganan ASIP
                   </h2>
                 </div>
 
-                <div class="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-cream">
+                <div class="aspect-[16/10] w-full overflow-hidden rounded-3xl bg-cream">
                   <Image
                     src={daycareImages['timeline-nutrisi']}
                     alt="Menu gizi seimbang di Watermelon Islamic Daycare"
@@ -152,14 +152,14 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
                 </div>
 
                 {nutritionStandard.sampleBox && (
-                  <div class="rounded-2xl bg-cream/75 border border-hairline p-5 space-y-2.5">
-                    <p class="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-emerald">
+                  <div class="rounded-3xl bg-cream/75 border border-hairline p-6 sm:p-7 space-y-3.5">
+                    <p class="text-xs font-medium uppercase tracking-[0.14em] text-emerald">
                       {nutritionStandard.sampleBox.title}
                     </p>
-                    <ul class="space-y-2 text-[13.5px] leading-relaxed text-primary">
+                    <ul class="space-y-3 text-[15px] leading-[1.75] text-primary">
                       {nutritionStandard.sampleBox.items.map((sample) => (
-                        <li class="flex items-start gap-2.5">
-                          <span class="text-coral font-bold" aria-hidden="true">•</span>
+                        <li class="flex items-start gap-3">
+                          <span class="text-coral font-bold mt-0.5" aria-hidden="true">•</span>
                           <span>{sample}</span>
                         </li>
                       ))}
@@ -169,7 +169,7 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
 
                 <a
                   href="/faq#pilar-sop"
-                  class="inline-flex items-center min-h-10 text-xs font-semibold text-emerald hover:text-coral transition-colors"
+                  class="inline-flex items-center min-h-11 text-[14.5px] font-medium text-emerald hover:text-coral transition-colors"
                 >
                   Baca Seluruh 4 Pilar SOP Lengkap &rarr;
                 </a>
