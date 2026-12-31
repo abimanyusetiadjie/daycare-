@@ -199,14 +199,14 @@ const mobileMenuLinks = [{ label: 'Beranda', href: '/' }, ...navLinks];
       </ul>
     </nav>
 
-    <!-- Compact Daylight Actions Footer -->
-    <div class="px-6 pt-4 pb-6 border-t border-hairline bg-mint-soft/75 space-y-3.5">
-      <div class="grid grid-cols-2 gap-3">
+    <!-- Compact Daylight Actions Footer (Zero Multi-Line Pill Bloat) -->
+    <div class="px-5 pt-4 pb-5 border-t border-hairline bg-mint-soft/75 space-y-3">
+      <div class="flex flex-col gap-2.5">
         <button
           type="button"
           data-open-tour
           data-mobile-nav-link
-          class="btn-coral w-full !min-h-12 !px-3.5 !text-[13.5px]"
+          class="btn-coral w-full !min-h-12 !px-4 !text-[14px]"
         >
           Jadwalkan Kunjungan
         </button>
@@ -215,12 +215,12 @@ const mobileMenuLinks = [{ label: 'Beranda', href: '/' }, ...navLinks];
           data-open-tour
           data-visit-slot="ask-fee-only"
           data-mobile-nav-link
-          class="btn-soft w-full !min-h-12 !px-3.5 !text-[13.5px]"
+          class="btn-soft w-full !min-h-11 !px-4 !text-[14px]"
         >
-          Tanya Biaya
+          Tanya Brosur &amp; Biaya
         </button>
       </div>
-      <p class="text-xs text-secondary tabular-nums text-center">
+      <p class="text-xs text-secondary tabular-nums text-center pt-0.5">
         {siteConfig.operatingHours.weekdays} · {footerContent.instagramHandle}
       </p>
     </div>

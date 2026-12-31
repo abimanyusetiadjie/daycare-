@@ -85,16 +85,16 @@ export default function ResponsiveSheet({
           <span className="w-10 h-1 rounded-full bg-handle" aria-hidden="true" />
         </div>
 
-        <div className="px-7 pt-5 pb-5 md:pt-8 border-b border-hairline bg-paper flex items-start justify-between gap-4 shrink-0">
+        <div className="px-5 sm:px-7 pt-4 pb-4 md:pt-7 border-b border-hairline bg-paper flex items-start justify-between gap-4 shrink-0">
           <div className="min-w-0">
             {eyebrow && (
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-emerald mb-2">
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-emerald mb-1.5">
                 {eyebrow}
               </p>
             )}
             <h3
               id={titleId}
-              className="font-serif text-[24px] sm:text-[26px] font-normal leading-snug text-primary"
+              className="font-serif text-[22px] sm:text-[26px] font-normal leading-snug text-primary"
             >
               {title}
             </h3>
@@ -110,10 +110,10 @@ export default function ResponsiveSheet({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-7 py-7 bg-paper">{children}</div>
+        <div className="flex-1 overflow-y-auto px-5 sm:px-7 py-5 sm:py-7 bg-paper">{children}</div>
 
         {footer && (
-          <div className="px-7 pt-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-hairline bg-white shrink-0">
+          <div className="px-5 sm:px-7 pt-4 pb-[calc(1.1rem+env(safe-area-inset-bottom))] border-t border-hairline bg-white shrink-0">
             {footer}
           </div>
         )}

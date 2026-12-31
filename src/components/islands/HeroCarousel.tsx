@@ -109,31 +109,31 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
       />
 
       {/* Compact Bottom Editorial Anchor with Soft Staggered Entrance Choreography */}
-      <div className="relative z-30 h-full max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 pb-11 sm:pb-14 lg:pb-18 pt-24 flex flex-col justify-end">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 sm:pr-44 lg:pr-44">
-          <div className="max-w-[700px] space-y-3 sm:space-y-4">
+      <div className="relative z-30 h-full max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 pb-9 sm:pb-14 lg:pb-20 pt-24 flex flex-col justify-end">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8">
+          <div className="max-w-[600px] space-y-3 sm:space-y-4">
             <p className="hero-enter-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-white/88 tabular-nums">
               Graha Raya · Usia 3 Bln – 6 Thn
               <span className="hidden sm:inline"> · Tangerang Selatan</span>
             </p>
 
-            <h1 className="hero-enter-2 font-serif text-[30px] sm:text-[48px] lg:text-[58px] font-normal leading-[1.12] tracking-[-0.02em] text-white">
+            <h1 className="hero-enter-2 font-serif text-[29px] sm:text-[46px] lg:text-[56px] font-normal leading-[1.12] tracking-[-0.02em] text-white">
               Rumah kedua yang{' '}
               <em className="italic text-[#FBECE5]">hangat &amp; Islami</em>
               <span className="hidden sm:inline"> untuk tumbuh kembang ananda</span>.
             </h1>
 
             {/* Concise 1-line subtitle on tablet/desktop only */}
-            <p className="hero-enter-3 hidden sm:block text-[16px] leading-relaxed text-white/88 max-w-lg font-normal">
+            <p className="hero-enter-3 hidden sm:block text-[15.5px] leading-relaxed text-white/88 max-w-lg font-normal">
               Hommy, Friendly, and Care! · Binaan TAMASYA &amp; DP3AP2KB Tangsel.
             </p>
 
             {/* Single-Row Compact CTA Strip on Mobile, Full Pill Actions on Desktop */}
-            <div className="hero-enter-3 pt-1.5 sm:pt-2 flex items-center gap-3">
+            <div className="hero-enter-3 pt-1.5 sm:pt-2 flex items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => openTourSheet(undefined, 'weekday-morning')}
-                className="btn-light-hero !min-h-12 !px-5 sm:!px-7 !py-2.5 !text-[13.5px] sm:!text-[14.5px] whitespace-nowrap group"
+                className="btn-light-hero !min-h-11 sm:!min-h-12 !px-4.5 sm:!px-7 !py-2.5 !text-[13px] sm:!text-[14.5px] whitespace-nowrap group"
               >
                 <span>Jadwalkan Kunjungan</span>
                 <ArrowRight
@@ -148,7 +148,7 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Tonton Reels 27,9K tayangan di Instagram"
-                className="btn-ghost-hero !min-h-12 !px-4 sm:!px-6 !py-2.5 !text-[13.5px] sm:!text-[14.5px] whitespace-nowrap"
+                className="btn-ghost-hero !min-h-11 sm:!min-h-12 !px-4 sm:!px-6 !py-2.5 !text-[13px] sm:!text-[14.5px] whitespace-nowrap"
               >
                 <Play className="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true" />
                 <span className="sm:hidden">Reels</span>
@@ -157,14 +157,14 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
             </div>
           </div>
 
-          {/* Ultra-Slim Live Story Progress Bar + Gentle Desktop Scroll Cue */}
-          <div className="hero-enter-4 flex items-center justify-between lg:justify-end gap-4 pt-1 sm:pt-0">
-            <div className="space-y-1">
-              <p className="hidden sm:block text-[11px] font-medium tracking-[0.06em] text-white/80">
+          {/* Ultra-Slim Live Story Progress Bar (Shrink-0 & Single-Line Counter, Zero Crushing!) */}
+          <div className="hero-enter-4 shrink-0 flex items-center justify-between lg:justify-end gap-4 pt-1 lg:pt-0 lg:mb-1">
+            <div className="space-y-1.5 min-w-0">
+              <p className="hidden sm:block text-xs font-medium tracking-[0.04em] text-white/85 whitespace-nowrap">
                 {slides[activeIndex]?.captionTag}
               </p>
               <div
-                className="flex items-center gap-2"
+                className="flex items-center gap-2 whitespace-nowrap"
                 role="tablist"
                 aria-label="Pilih foto sorotan"
               >
@@ -178,7 +178,7 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
                       aria-selected={active}
                       aria-label={`Tampilkan foto ${index + 1}`}
                       onClick={() => setActiveIndex(index)}
-                      className="py-2 cursor-pointer"
+                      className="py-2 cursor-pointer shrink-0"
                     >
                       <span
                         className={`block h-[2.5px] rounded-full overflow-hidden transition-all duration-300 ${
@@ -198,7 +198,7 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
                     </button>
                   );
                 })}
-                <span className="ml-1.5 text-[10.5px] sm:text-[11px] font-medium text-white/75 tabular-nums">
+                <span className="ml-1.5 text-[11px] sm:text-xs font-medium text-white/85 tabular-nums whitespace-nowrap shrink-0">
                   0{activeIndex + 1} / 0{slides.length}
                 </span>
               </div>

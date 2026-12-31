@@ -59,13 +59,13 @@ export default function DailyJourneySection({
         </button>
       </div>
 
-      {/* Airy Time Tabs */}
+      {/* Airy Time Tabs (Full-Bleed Scrollable Track on Mobile so Tabs Never Clip Abruptly) */}
       <div
         role="tablist"
         aria-label="Tahapan rutinitas harian"
         className={`${
           mobilePanel === 'moments' ? 'flex' : 'hidden lg:flex'
-        } items-center gap-7 sm:gap-10 overflow-x-auto no-scrollbar border-b border-hairline`}
+        } -mx-6 px-6 sm:mx-0 sm:px-0 items-center gap-6 sm:gap-10 overflow-x-auto no-scrollbar border-b border-hairline`}
       >
         {steps.map((step) => {
           const isActive = step.id === activeStep.id;
@@ -149,16 +149,16 @@ export default function DailyJourneySection({
             mobilePanel === 'report' ? 'block animate-tab-enter' : 'hidden lg:block'
           } rounded-3xl bg-white border border-hairline shadow-[var(--shadow-card)] overflow-hidden`}
         >
-          <div className="bg-mint text-primary px-6 py-5 border-b border-emerald/12 flex items-center justify-between gap-3">
-            <div>
+          <div className="bg-mint text-primary px-5 sm:px-6 py-4 sm:py-5 border-b border-emerald/12 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="min-w-0">
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-emerald">
                 Contoh Laporan Harian
               </p>
-              <h3 className="font-serif text-[20px] font-medium text-primary tabular-nums mt-1">
+              <h3 className="font-serif text-[19px] sm:text-[20px] font-medium leading-snug text-primary tabular-nums mt-1">
                 {reportPreview.childLabel}
               </h3>
             </div>
-            <span className="rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-emerald border border-emerald/12 shrink-0">
+            <span className="w-fit rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-emerald border border-emerald/12 shrink-0 whitespace-nowrap">
               {reportPreview.moodLabel}
             </span>
           </div>
