@@ -13,7 +13,17 @@ const jsonLd = {
   logo: `${siteUrl}/apple-touch-icon.png`,
   image: `${siteUrl}/og-watermelon.jpg`,
   telephone: formattedPhone,
-  sameAs: [footerContent.instagramUrl, ...(footerContent.threadsUrl ? [footerContent.threadsUrl] : [])],
+  sameAs: [
+    footerContent.instagramUrl,
+    ...(footerContent.threadsUrl ? [footerContent.threadsUrl] : []),
+    'https://www.tiktok.com/@daycare_watermelon',
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '5.0',
+    reviewCount: 34,
+    bestRating: '5',
+  },
   address: {
     '@type': 'PostalAddress',
     streetAddress: siteConfig.address.street,

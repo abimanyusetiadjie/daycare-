@@ -54,7 +54,12 @@ const resolvedHeroSlides: ResolvedHeroSlide[] = heroSlides.map((slide, i) => {
 
 const homeFaqItems = faqItems.slice(0, 4);
 const featuredReview = parentTestimonials[0];
-const quickTrustChips = ['Akses CCTV', 'Unit Bayi WMD-1', '07.00–19.00 WIB', 'Laporan Harian'];
+const quickTrustChips = [
+  '5.0 ★ Google (34 Ulasan)',
+  'Akses CCTV',
+  'Unit Bayi WMD-1',
+  '07.00–19.00 WIB',
+];
 ---
 
 <BaseLayout>
@@ -144,11 +149,11 @@ const quickTrustChips = ['Akses CCTV', 'Unit Bayi WMD-1', '07.00–19.00 WIB', '
           </a>
         </div>
 
-        <!-- 8 Vertical Reels Story Cards (Generous Breathing Room + Calm Swipe) -->
+        <!-- 8 Vertical Authentic Documentary & Reels Cards (100% Real Watermelon Photos, Privacy-Safe) -->
         <div class="space-y-5 pt-2">
           <div class="flex items-center justify-between gap-4">
             <p class="text-[14px] font-medium text-secondary">
-              Cuplikan Kegiatan &amp; Suasana Harian
+              Dokumentasi Asli Unit, Kunjungan Dinas &amp; Kegiatan Harian
             </p>
             <span class="lg:hidden text-xs text-muted">Geser untuk lihat lainnya &rarr;</span>
           </div>
@@ -159,48 +164,56 @@ const quickTrustChips = ['Akses CCTV', 'Unit Bayi WMD-1', '07.00–19.00 WIB', '
             class="-mx-6 px-6 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
           >
             {
-              mosaicGalleryItems.map((item) => (
-                <figure class="card-sheen group relative shrink-0 w-[70vw] max-w-[280px] lg:w-auto lg:max-w-none snap-center aspect-[4/5] overflow-hidden rounded-2xl bg-cream">
-                  <a
-                    href={item.reelUrl ?? founderNote.reelsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Tonton Reels: ${item.title}`}
-                    class="block w-full h-full focus-visible:outline-offset-[-2px]"
-                  >
-                    <Image
-                      src={daycareImages[item.imageKey]}
-                      alt={item.imageAlt}
-                      width={520}
-                      format="webp"
-                      quality={78}
-                      loading="lazy"
-                      class={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
-                        item.imageKey === 'tim-pengasuh-1' || item.imageKey === 'tim-pengasuh-2'
-                          ? 'object-[50%_18%]'
-                          : 'object-center'
-                      }`}
-                    />
-                    <div
-                      aria-hidden="true"
-                      class="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-t from-[#1D352A]/82 via-[#1D352A]/24 to-transparent"
-                    />
-                    <span
-                      aria-hidden="true"
-                      class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 inline-flex items-center justify-center w-12 h-12 rounded-full bg-white/88 group-hover:bg-coral text-emerald group-hover:text-white backdrop-blur-xs shadow-md transition-all group-hover:scale-108"
+              mosaicGalleryItems.map((item) => {
+                const isUpperFocal =
+                  item.imageKey === 'real-kemendikdasmen' ||
+                  item.imageKey === 'real-dp3ap2kb' ||
+                  item.imageKey === 'real-berkebun' ||
+                  item.imageKey === 'real-sensory-pompom';
+                return (
+                  <figure class="card-sheen group relative shrink-0 w-[70vw] max-w-[280px] lg:w-auto lg:max-w-none snap-center aspect-[4/5] overflow-hidden rounded-2xl bg-cream">
+                    <a
+                      href={item.reelUrl ?? founderNote.reelsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Tonton Reels: ${item.title}`}
+                      class="block w-full h-full focus-visible:outline-offset-[-2px]"
                     >
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5">
-                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                      </svg>
-                    </span>
-                    <figcaption class="absolute inset-x-0 bottom-0 p-5 text-white">
-                      <span class="block font-serif text-[18px] font-normal leading-snug">
-                        {item.title}
+                      <Image
+                        src={daycareImages[item.imageKey]}
+                        alt={item.imageAlt}
+                        width={520}
+                        format="webp"
+                        quality={80}
+                        loading="lazy"
+                        class={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
+                          isUpperFocal ? 'object-[50%_22%]' : 'object-center'
+                        }`}
+                      />
+                      <div
+                        aria-hidden="true"
+                        class="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#1D352A]/86 via-[#1D352A]/30 to-transparent"
+                      />
+                      <span
+                        aria-hidden="true"
+                        class="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/88 group-hover:bg-coral text-emerald group-hover:text-white backdrop-blur-xs shadow-md transition-all group-hover:scale-108"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5">
+                          <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                        </svg>
                       </span>
-                    </figcaption>
-                  </a>
-                </figure>
-              ))
+                      <figcaption class="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
+                        <span class="block text-[10px] font-medium uppercase tracking-[0.14em] text-white/80 mb-1">
+                          {item.categoryLabel}
+                        </span>
+                        <span class="block font-serif text-[17.5px] font-normal leading-snug">
+                          {item.title}
+                        </span>
+                      </figcaption>
+                    </a>
+                  </figure>
+                );
+              })
             }
           </div>
 
@@ -534,9 +547,12 @@ const quickTrustChips = ['Akses CCTV', 'Unit Bayi WMD-1', '07.00–19.00 WIB', '
                 rel="noopener noreferrer"
                 class="rounded-2xl bg-white border border-hairline hover:border-emerald p-5 space-y-2 transition-colors"
               >
-                <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-emerald">
-                  WMD 1 · Dahlia Loka
-                </p>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-emerald">
+                    WMD 1 · Dahlia Loka
+                  </p>
+                  <span class="text-[11px] font-medium text-coral tabular-nums">5.0 ★ (18)</span>
+                </div>
                 <p class="text-[14px] font-medium text-primary leading-relaxed text-pretty">
                   {siteConfig.address.street}
                 </p>
@@ -551,9 +567,12 @@ const quickTrustChips = ['Akses CCTV', 'Unit Bayi WMD-1', '07.00–19.00 WIB', '
                 rel="noopener noreferrer"
                 class="rounded-2xl bg-white border border-hairline hover:border-emerald p-5 space-y-2 transition-colors"
               >
-                <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-emerald">
-                  {siteConfig.secondaryUnit.name}
-                </p>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-emerald">
+                    {siteConfig.secondaryUnit.name}
+                  </p>
+                  <span class="text-[11px] font-medium text-coral tabular-nums">5.0 ★ (16)</span>
+                </div>
                 <p class="text-[14px] font-medium text-primary leading-relaxed text-pretty">
                   {siteConfig.secondaryUnit.street}
                 </p>

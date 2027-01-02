@@ -26,3 +26,6 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# local pitching raw media kit (contains unmasked child photos & large originals)
+pitch-kit/

@@ -24,7 +24,15 @@ export type DaycareImageKey =
   | 'timeline-nutrisi'
   | 'timeline-tidur'
   | 'tim-pengasuh-1'
-  | 'tim-pengasuh-2';
+  | 'tim-pengasuh-2'
+  | 'real-plang-tamasya'
+  | 'real-kemendikdasmen'
+  | 'real-dp3ap2kb'
+  | 'real-cctv-halaman'
+  | 'real-logo-3d'
+  | 'real-berkebun'
+  | 'real-sensory-pompom'
+  | 'real-balok-playhouse';
 
 export interface SiteConfig {
   brandName: string;
