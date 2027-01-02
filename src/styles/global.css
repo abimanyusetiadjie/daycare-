@@ -517,7 +517,7 @@ html.js-reveal [data-reveal="visible"] [data-img-settle] {
 
 .animate-hero-progress {
   transform-origin: left center;
-  animation: hero-progress-fill 4000ms linear forwards;
+  animation: hero-progress-fill 3000ms linear forwards;
 }
 
 .animate-tab-enter {

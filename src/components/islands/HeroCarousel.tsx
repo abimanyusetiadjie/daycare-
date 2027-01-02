@@ -17,7 +17,7 @@ export interface HeroCarouselProps {
   reelsUrl: string;
 }
 
-const SLIDE_DURATION_MS = 4000;
+const SLIDE_DURATION_MS = 3000;
 
 export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -79,7 +79,7 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
           <div
             key={slide.id}
             aria-hidden={!isActive}
-            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
+            className={`absolute inset-0 transition-opacity duration-500 ease-out ${
               isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
             }`}
           >
@@ -95,7 +95,7 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
                 loading={index === 0 ? 'eager' : 'lazy'}
                 fetchPriority={index === 0 ? 'high' : 'auto'}
                 decoding={index === 0 ? 'sync' : 'async'}
-                className={`w-full h-full object-cover object-[50%_20%] sm:object-[50%_22%] transition-transform duration-[4200ms] ease-out motion-reduce:transition-none ${
+                className={`w-full h-full object-cover object-[50%_20%] sm:object-[50%_22%] transition-transform duration-[3200ms] ease-out motion-reduce:transition-none ${
                   isActive ? 'scale-100' : 'scale-[1.04]'
                 }`}
               />
