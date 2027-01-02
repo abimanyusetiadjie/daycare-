@@ -167,7 +167,7 @@ const quickTrustChips = [
           <div
             data-stagger
             data-carousel-track="reels"
-            class="-mx-6 px-6 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
+            class="-mx-6 px-6 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-4 gap-5 sm:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
           >
             {
               mosaicGalleryItems.map((item) => {
@@ -177,42 +177,38 @@ const quickTrustChips = [
                   item.imageKey === 'real-berkebun' ||
                   item.imageKey === 'real-sensory-pompom';
                 return (
-                  <figure class="card-sheen group relative shrink-0 w-[70vw] max-w-[280px] lg:w-auto lg:max-w-none snap-center aspect-[4/5] overflow-hidden rounded-2xl bg-cream">
+                  <figure class="group shrink-0 w-[72vw] max-w-[276px] lg:w-auto lg:max-w-none snap-center">
                     <a
                       href={item.reelUrl ?? founderNote.reelsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Tonton Reels: ${item.title}`}
-                      class="block w-full h-full focus-visible:outline-offset-[-2px]"
+                      class="block focus-visible:outline-offset-2 rounded-2xl"
                     >
-                      <Image
-                        src={daycareImages[item.imageKey]}
-                        alt={item.imageAlt}
-                        width={520}
-                        format="webp"
-                        quality={80}
-                        loading="lazy"
-                        class={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${
-                          isUpperFocal ? 'object-[50%_22%]' : 'object-center'
-                        }`}
-                      />
-                      <div
-                        aria-hidden="true"
-                        class="absolute inset-x-0 bottom-0 h-[44%] bg-gradient-to-t from-[#1D352A]/86 via-[#1D352A]/30 to-transparent"
-                      />
-                      <span
-                        aria-hidden="true"
-                        class="absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/88 group-hover:bg-coral text-emerald group-hover:text-white backdrop-blur-xs shadow-md transition-all group-hover:scale-108"
-                      >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5">
-                          <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                        </svg>
-                      </span>
-                      <figcaption class="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white">
-                        <span class="block text-[10px] font-medium uppercase tracking-[0.14em] text-white/80 mb-1">
-                          {item.categoryLabel}
+                      <div class="card-sheen relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-cream">
+                        <Image
+                          src={daycareImages[item.imageKey]}
+                          alt={item.imageAlt}
+                          width={520}
+                          format="webp"
+                          quality={80}
+                          loading="lazy"
+                          class={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
+                            isUpperFocal ? 'object-[50%_22%]' : 'object-center'
+                          }`}
+                        />
+                        <span
+                          aria-hidden="true"
+                          class="absolute top-3 right-3 inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/90 group-hover:bg-coral text-emerald group-hover:text-white backdrop-blur-xs shadow-sm transition-all duration-200 group-hover:scale-106"
+                        >
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" class="ml-0.5">
+                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                          </svg>
                         </span>
-                        <span class="block font-serif text-[17.5px] font-normal leading-snug">
+                      </div>
+
+                      <figcaption class="pt-3 px-0.5">
+                        <span class="block font-sans text-[13.5px] sm:text-[14px] font-medium leading-snug text-primary group-hover:text-emerald transition-colors truncate">
                           {item.title}
                         </span>
                       </figcaption>
