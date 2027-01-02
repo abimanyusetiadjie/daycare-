@@ -91,10 +91,10 @@ const quickTrustChips = [
             </h2>
           </div>
 
-          <div class="flex flex-wrap gap-2.5">
+          <div class="flex flex-wrap lg:flex-nowrap gap-2 shrink-0">
             {
               quickTrustChips.map((chip) => (
-                <span class="rounded-full bg-mint-soft border border-emerald/12 px-4 py-2 text-[13.5px] font-medium text-emerald tabular-nums">
+                <span class="rounded-full bg-mint-soft border border-emerald/12 px-3.5 py-1.5 text-[13px] font-medium text-emerald tabular-nums whitespace-nowrap">
                   {chip}
                 </span>
               ))

@@ -110,22 +110,22 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
         className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-32 z-20 bg-gradient-to-b from-black/38 via-black/14 to-transparent"
       />
 
-      {/* Low Bottom-Only Daylight Vignette (Crisp Text Contrast While Keeping Top Faces Open & Bright) */}
+      {/* Low Bottom-Only Daylight Vignette (Crisp Text Contrast Even Over Bright Shirts, Keeping Faces Open) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] sm:h-[52%] z-20 bg-gradient-to-t from-[#182E24]/88 via-[#182E24]/44 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[46%] sm:h-[58%] z-20 bg-gradient-to-t from-[#162A20]/90 via-[#162A20]/48 to-transparent"
       />
 
       {/* Compact Bottom Editorial Anchor with Soft Staggered Entrance Choreography */}
       <div className="relative z-30 h-full max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 pb-9 sm:pb-14 lg:pb-20 pt-24 flex flex-col justify-end">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 lg:gap-8">
           <div className="max-w-[600px] space-y-3 sm:space-y-4">
-            <p className="hero-enter-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-white/88 tabular-nums">
+            <p className="hero-enter-1 text-[11px] sm:text-xs font-medium uppercase tracking-[0.16em] text-white/95 drop-shadow-[0_1px_6px_rgba(0,0,0,0.45)] tabular-nums">
               Graha Raya · Usia 3 Bln – 6 Thn
               <span className="hidden sm:inline"> · Tangerang Selatan</span>
             </p>
 
-            <h1 className="hero-enter-2 font-serif text-[29px] sm:text-[46px] lg:text-[56px] font-normal leading-[1.12] tracking-[-0.02em] text-white">
+            <h1 className="hero-enter-2 font-serif text-[29px] sm:text-[46px] lg:text-[56px] font-normal leading-[1.12] tracking-[-0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.28)]">
               Rumah kedua yang{' '}
               <em className="italic text-[#FBECE5]">hangat &amp; Islami</em>
               <span className="hidden sm:inline"> untuk tumbuh kembang ananda</span>.
