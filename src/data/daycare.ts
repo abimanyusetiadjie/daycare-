@@ -63,6 +63,13 @@ import timelineNutrisiImg from '../assets/images/timeline-nutrisi.webp';
 import timelineTidurImg from '../assets/images/timeline-tidur.webp';
 import timPengasuh1Img from '../assets/images/tim-pengasuh-1.webp';
 import timPengasuh2Img from '../assets/images/tim-pengasuh-2.webp';
+import heroReal1DesktopImg from '../assets/images/hero-real-1-desktop.webp';
+import heroReal1MobileImg from '../assets/images/hero-real-1-mobile.webp';
+import heroReal2DesktopImg from '../assets/images/hero-real-2-desktop.webp';
+import heroReal2MobileImg from '../assets/images/hero-real-2-mobile.webp';
+import heroReal3DesktopImg from '../assets/images/hero-real-3-desktop.webp';
+import heroReal3MobileImg from '../assets/images/hero-real-3-mobile.webp';
+import realReelsCinemaImg from '../assets/images/real-reels-cinema.webp';
 import realPlangTamasyaImg from '../assets/images/real-plang-tamasya.webp';
 import realKemendikdasmenImg from '../assets/images/real-kemendikdasmen.webp';
 import realDp3ap2kbImg from '../assets/images/real-dp3ap2kb.webp';
@@ -85,6 +92,13 @@ export const daycareImages: Record<DaycareImageKey, ImageMetadata> = {
   'timeline-tidur': timelineTidurImg,
   'tim-pengasuh-1': timPengasuh1Img,
   'tim-pengasuh-2': timPengasuh2Img,
+  'hero-real-1-desktop': heroReal1DesktopImg,
+  'hero-real-1-mobile': heroReal1MobileImg,
+  'hero-real-2-desktop': heroReal2DesktopImg,
+  'hero-real-2-mobile': heroReal2MobileImg,
+  'hero-real-3-desktop': heroReal3DesktopImg,
+  'hero-real-3-mobile': heroReal3MobileImg,
+  'real-reels-cinema': realReelsCinemaImg,
   'real-plang-tamasya': realPlangTamasyaImg,
   'real-kemendikdasmen': realKemendikdasmenImg,
   'real-dp3ap2kb': realDp3ap2kbImg,
@@ -146,33 +160,36 @@ export const navLinks: NavLinkItem[] = [
 export const heroSlides: HeroSlide[] = [
   {
     id: 'slide-rumah-kedua',
-    imageKey: 'hero-slide-1',
+    imageKey: 'hero-real-2-desktop',
+    mobileImageKey: 'hero-real-2-mobile',
     eyebrow: 'WATERMELON ISLAMIC DAYCARE · GRAHA RAYA',
     headline: 'Rumah kedua yang hangat dan Islami untuk tumbuh kembang buah hati Anda.',
     subheadline:
       'Usia 3 bulan – 6 tahun · Senin–Jumat 07.00 – 19.00 WIB · Hommy, Friendly, and Care!',
     imageAlt:
-      'Miss pendamping Watermelon Islamic Daycare menemani ananda bermain balok kayu di ruang terang penuh sinar matahari',
+      'Dokumentasi asli Miss Watermelon Islamic Daycare WMD 2 mendampingi ananda bermain Montessori wire bead di halaman rumput hijau',
   },
   {
     id: 'slide-bermain-belajar',
-    imageKey: 'hero-slide-2',
-    eyebrow: 'BELAJAR SAMBIL BERMAIN TANPA PAKSAAN',
-    headline: 'Setiap hari mengalir lewat adab lembut, eksplorasi sensorik, dan rasa ingin tahu.',
+    imageKey: 'hero-real-1-desktop',
+    mobileImageKey: 'hero-real-1-mobile',
+    eyebrow: 'SENAM PAGI & BERMAIN CERIA · WMD 1 DAHLIA LOKA',
+    headline: 'Setiap hari mengalir lewat gerak aktif, eksplorasi sensorik, dan tawa ceria.',
     subheadline:
-      'Mengaji ceria, kolase kreatif, Cooking Class Day, halang rintang, jadwal makan bergizi & laporan harian.',
+      'Senam ceria di halaman rumput sintetis, playhouse ramah anak, Cooking Class Day & laporan harian.',
     imageAlt:
-      'Ananda berkreasi kolase daun dan mendengarkan cerita bersama Miss yang ramah di Watermelon Islamic Daycare',
+      'Dokumentasi asli Miss dan anak-anak Watermelon Islamic Daycare WMD 1 Dahlia Loka bergembira senam pagi di halaman rumput sintetis',
   },
   {
     id: 'slide-ketenangan-orangtua',
-    imageKey: 'hero-daycare',
-    eyebrow: 'WMD 1 DAHLIA LOKA & WMD 2 GARDENIA LOKA · GRAHA RAYA',
-    headline: 'Ayah & Bunda bekerja dengan tenang, ananda terpantau aman sepanjang hari.',
+    imageKey: 'hero-real-3-desktop',
+    mobileImageKey: 'hero-real-3-mobile',
+    eyebrow: 'PEMBIASAAN ISLAMI TANPA PAKSAAN · GRAHA RAYA',
+    headline: 'Ayah & Bunda bekerja dengan tenang, ananda tumbuh dengan adab & mengaji ceria.',
     subheadline:
-      'Tersedia akses CCTV, Unit Khusus Bayi WMD-1, jadwal makan terstruktur, serta Rapor Tumbuh Kembang KKA TAMASYA.',
+      'Pengenalan huruf hijaiyah & Iqro menyenangkan, akses CCTV orang tua, Unit Bayi WMD-1, serta Rapor KKA TAMASYA.',
     imageAlt:
-      'Suasana pagi yang tenang, bersih, dan penuh kehangatan di Watermelon Islamic Daycare Graha Raya',
+      'Dokumentasi asli Miss Watermelon Islamic Daycare mengenalkan huruf hijaiyah dan Iqro bersama ananda berpeci dan berjilbab',
   },
 ];
 

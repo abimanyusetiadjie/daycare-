@@ -6,6 +6,7 @@ export interface ResolvedHeroSlide {
   id: string;
   imageAlt: string;
   src: string;
+  mobileSrc?: string;
   width: number;
   height: number;
   captionTag: string;
@@ -15,6 +16,8 @@ export interface HeroCarouselProps {
   slides: ResolvedHeroSlide[];
   reelsUrl: string;
 }
+
+const SLIDE_DURATION_MS = 4000;
 
 export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -28,12 +31,12 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) return;
 
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
       setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 6500);
+    }, SLIDE_DURATION_MS);
 
-    return () => window.clearInterval(timer);
-  }, [isPaused, slides.length]);
+    return () => window.clearTimeout(timer);
+  }, [activeIndex, isPaused, slides.length]);
 
   const goPrev = () => setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
   const goNext = () => setActiveIndex((prev) => (prev + 1) % slides.length);
@@ -69,29 +72,34 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Full-Bleed Edge-to-Edge Photographic Slides (High Focal Crop Keeps Faces Above Text on Mobile) */}
+      {/* Full-Bleed Edge-to-Edge Authentic Photographic Slides (Dedicated Desktop 3:2 + Mobile 3:4 Framing) */}
       {slides.map((slide, index) => {
         const isActive = index === activeIndex;
         return (
           <div
             key={slide.id}
             aria-hidden={!isActive}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-out ${
+            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
               isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
             }`}
           >
-            <img
-              src={slide.src}
-              alt={slide.imageAlt}
-              width={slide.width}
-              height={slide.height}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              fetchPriority={index === 0 ? 'high' : 'auto'}
-              decoding={index === 0 ? 'sync' : 'async'}
-              className={`w-full h-full object-cover object-[50%_18%] sm:object-[50%_26%] transition-transform duration-[6500ms] ease-out motion-reduce:transition-none ${
-                isActive ? 'scale-100' : 'scale-[1.04]'
-              }`}
-            />
+            <picture className="block w-full h-full">
+              {slide.mobileSrc && (
+                <source media="(max-width: 639px)" srcSet={slide.mobileSrc} type="image/webp" />
+              )}
+              <img
+                src={slide.src}
+                alt={slide.imageAlt}
+                width={slide.width}
+                height={slide.height}
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : 'auto'}
+                decoding={index === 0 ? 'sync' : 'async'}
+                className={`w-full h-full object-cover object-[50%_20%] sm:object-[50%_22%] transition-transform duration-[4200ms] ease-out motion-reduce:transition-none ${
+                  isActive ? 'scale-100' : 'scale-[1.04]'
+                }`}
+              />
+            </picture>
           </div>
         );
       })}
@@ -99,13 +107,13 @@ export default function HeroCarousel({ slides, reelsUrl }: HeroCarouselProps) {
       {/* Light Top Vignette (Transparent Header Legibility Only) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-32 z-20 bg-gradient-to-b from-black/32 via-black/10 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-32 z-20 bg-gradient-to-b from-black/38 via-black/14 to-transparent"
       />
 
-      {/* Low Bottom-Only Daylight Vignette (Top ~64% of Mobile Photo Stays 100% Unobstructed & Bright) */}
+      {/* Low Bottom-Only Daylight Vignette (Crisp Text Contrast While Keeping Top Faces Open & Bright) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[38%] sm:h-[48%] z-20 bg-gradient-to-t from-[#1D352A]/82 via-[#1D352A]/34 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[44%] sm:h-[52%] z-20 bg-gradient-to-t from-[#182E24]/88 via-[#182E24]/44 to-transparent"
       />
 
       {/* Compact Bottom Editorial Anchor with Soft Staggered Entrance Choreography */}

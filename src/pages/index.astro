@@ -28,24 +28,30 @@ import {
 } from '../data/daycare';
 import { optimizeImagesForKeys } from '../utils/images';
 
+const heroKeys = heroSlides.flatMap((s) =>
+  s.mobileImageKey ? [s.imageKey, s.mobileImageKey] : [s.imageKey]
+);
+
 const [heroImgMap, standardImgMap, timelineImgMap] = await Promise.all([
-  optimizeImagesForKeys(heroSlides.map((s) => s.imageKey)),
+  optimizeImagesForKeys(heroKeys, { maxWidth: 1280, quality: 75 }),
   optimizeImagesForKeys(careStandards.map((s) => s.imageKey), { maxWidth: 680, quality: 80 }),
   optimizeImagesForKeys(dailyTimelineSteps.map((s) => s.imageKey), { maxWidth: 800, quality: 80 }),
 ]);
 
 const slideTags = [
-  'WMD 1 Dahlia Loka · Suasana Hangat',
-  'Belajar Sambil Bermain · Craft & Mengaji',
-  'Lingkungan Aman · Graha Raya',
+  'WMD 2 Gardenia Loka · Pendampingan Hangat',
+  'WMD 1 Dahlia Loka · Senam & Bermain Ceria',
+  'Pembiasaan Islami · Mengaji & Hijaiyah',
 ];
 
 const resolvedHeroSlides: ResolvedHeroSlide[] = heroSlides.map((slide, i) => {
   const asset = heroImgMap[slide.imageKey];
+  const mobileAsset = slide.mobileImageKey ? heroImgMap[slide.mobileImageKey] : undefined;
   return {
     id: slide.id,
     imageAlt: slide.imageAlt,
     src: asset.src,
+    mobileSrc: mobileAsset?.src,
     width: asset.width,
     height: asset.height,
     captionTag: slideTags[i] ?? 'Watermelon Islamic Daycare',
@@ -107,13 +113,13 @@ const quickTrustChips = [
           >
             <div data-parallax class="absolute inset-0 will-change-transform">
               <Image
-                src={daycareImages['hero-slide-2']}
-                alt="Video suasana kegiatan harian anak-anak dan Miss di Watermelon Islamic Daycare"
+                src={daycareImages['real-reels-cinema']}
+                alt="Dokumentasi asli Miss Watermelon Islamic Daycare mengenalkan huruf alfabet bersama ananda ceria di halaman rumput"
                 width={1200}
                 format="webp"
-                quality={80}
+                quality={78}
                 loading="lazy"
-                class="w-full h-full object-cover object-[50%_24%] transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
+                class="w-full h-full object-cover object-[50%_38%] transition-transform duration-1000 ease-out group-hover:scale-[1.03]"
               />
             </div>
             <div

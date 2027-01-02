@@ -11,6 +11,10 @@ export interface OptimizedImageAsset {
 const WIDE_KEYS = new Set<DaycareImageKey>([
   'hero-slide-1',
   'hero-slide-2',
+  'hero-real-1-desktop',
+  'hero-real-2-desktop',
+  'hero-real-3-desktop',
+  'real-reels-cinema',
   'banner-philosophy',
 ]);
 

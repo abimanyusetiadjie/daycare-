@@ -25,6 +25,13 @@ export type DaycareImageKey =
   | 'timeline-tidur'
   | 'tim-pengasuh-1'
   | 'tim-pengasuh-2'
+  | 'hero-real-1-desktop'
+  | 'hero-real-1-mobile'
+  | 'hero-real-2-desktop'
+  | 'hero-real-2-mobile'
+  | 'hero-real-3-desktop'
+  | 'hero-real-3-mobile'
+  | 'real-reels-cinema'
   | 'real-plang-tamasya'
   | 'real-kemendikdasmen'
   | 'real-dp3ap2kb'
@@ -67,6 +74,7 @@ export interface SiteConfig {
 export interface HeroSlide {
   id: string;
   imageKey: DaycareImageKey;
+  mobileImageKey?: DaycareImageKey;
   eyebrow: string;
   headline: string;
   subheadline: string;
