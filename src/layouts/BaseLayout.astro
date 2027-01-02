@@ -247,7 +247,7 @@ const ogImageUrl = `${siteBase}/og-watermelon.jpg`;
           window.addEventListener('resize', scheduleScrollEffects, { passive: true, signal });
         }
 
-        // 3. Zero-React Live Active Dot Sync for All Mobile Swipe Carousels
+        // 3. Zero-React Live Active Dot Sync & Optional Centered Initial Slide for Mobile Swipe Carousels
         const carouselTracks = Array.from(
           document.querySelectorAll<HTMLElement>('[data-carousel-track]')
         );
@@ -266,6 +266,12 @@ const ogImageUrl = `${siteBase}/og-watermelon.jpg`;
             (el): el is HTMLElement => el instanceof HTMLElement
           );
           if (cards.length === 0 || dots.length === 0) continue;
+
+          const getCardCenterScrollLeft = (card: HTMLElement) => {
+            const centered = card.offsetLeft - (track.clientWidth - card.offsetWidth) * 0.5;
+            const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+            return Math.max(0, Math.min(maxScroll, Math.round(centered)));
+          };
 
           let trackRaf = false;
           const syncActiveDot = () => {
@@ -289,6 +295,50 @@ const ogImageUrl = `${siteBase}/og-watermelon.jpg`;
             });
           };
 
+          const initialAttr = track.getAttribute('data-initial-slide');
+          const initialIdx = initialAttr !== null ? Number.parseInt(initialAttr, 10) : NaN;
+          let userInteracted = false;
+          let lastTrackWidth = track.clientWidth;
+
+          const centerInitialSlide = (force = false) => {
+            if (userInteracted) return;
+            if (Number.isNaN(initialIdx) || initialIdx < 0 || initialIdx >= cards.length) return;
+            if (!force && track.clientWidth === lastTrackWidth) return;
+            lastTrackWidth = track.clientWidth;
+            if (track.scrollWidth <= track.clientWidth + 4) return;
+            const targetCard = cards[initialIdx];
+            if (!targetCard) return;
+            track.scrollLeft = getCardCenterScrollLeft(targetCard);
+            syncActiveDot();
+          };
+
+          if (!Number.isNaN(initialIdx)) {
+            centerInitialSlide(true);
+            window.requestAnimationFrame(() => centerInitialSlide(true));
+            window.addEventListener('resize', () => centerInitialSlide(false), {
+              passive: true,
+              signal,
+            });
+            const markInteracted = () => {
+              userInteracted = true;
+            };
+            track.addEventListener('pointerdown', markInteracted, {
+              passive: true,
+              once: true,
+              signal,
+            });
+            track.addEventListener('touchstart', markInteracted, {
+              passive: true,
+              once: true,
+              signal,
+            });
+            track.addEventListener('wheel', markInteracted, {
+              passive: true,
+              once: true,
+              signal,
+            });
+          }
+
           track.addEventListener(
             'scroll',
             () => {
@@ -303,11 +353,10 @@ const ogImageUrl = `${siteBase}/og-watermelon.jpg`;
             dot.addEventListener(
               'click',
               () => {
+                userInteracted = true;
                 const targetCard = cards[idx];
                 if (!targetCard) return;
-                const targetLeft =
-                  targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) * 0.5;
-                track.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+                track.scrollTo({ left: getCardCenterScrollLeft(targetCard), behavior: 'smooth' });
               },
               { signal }
             );

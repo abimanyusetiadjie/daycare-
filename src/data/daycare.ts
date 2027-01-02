@@ -718,16 +718,6 @@ export const coreValues: CoreValueItem[] = [
 export const mosaicGalleryItems: MosaicGalleryItem[] = [
   {
     id: 'mosaic-1',
-    title: 'Watermelon Daycare · WMD 2',
-    categoryLabel: 'Logo 3D Watermelon',
-    caption: 'Ruang rumah kedua yang hangat dan bersahabat untuk ananda.',
-    badge: 'Dokumentasi Asli',
-    imageKey: 'real-logo-3d',
-    imageAlt: 'Logo dinding 3D asli Watermelon Daycare di unit Graha Raya',
-    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/Dgd6LW3ynnP/',
-  },
-  {
-    id: 'mosaic-2',
     title: 'Plang Resmi TAMASYA',
     categoryLabel: 'Gardenia Loka Blok E4C No. 2',
     caption: 'Papan resmi Taman Asuh Sayang Anak Kemendukbangga/BKKBN Banten.',
@@ -737,7 +727,7 @@ export const mosaicGalleryItems: MosaicGalleryItem[] = [
     reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DgxHpNmybG2/',
   },
   {
-    id: 'mosaic-3',
+    id: 'mosaic-2',
     title: 'Riset Ditjen PAUD RI',
     categoryLabel: 'Kunjungan Kemendikdasmen',
     caption: 'Lokasi riset lapangan penyusunan pedoman TPA/Daycare nasional.',
@@ -747,7 +737,7 @@ export const mosaicGalleryItems: MosaicGalleryItem[] = [
     reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/Dgz6eJKSz3_/',
   },
   {
-    id: 'mosaic-4',
+    id: 'mosaic-3',
     title: 'Monitoring DP3AP2KB Tangsel',
     categoryLabel: 'Binaan Pemkot Tangsel',
     caption: 'Pembinaan langsung standar pengasuhan ramah anak Kota Tangsel.',
@@ -755,6 +745,16 @@ export const mosaicGalleryItems: MosaicGalleryItem[] = [
     imageKey: 'real-dp3ap2kb',
     imageAlt: 'Foto dokumentasi kunjungan monitoring resmi DP3AP2KB Kota Tangerang Selatan di Watermelon Islamic Daycare',
     reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/DerKN6ss6Lp/',
+  },
+  {
+    id: 'mosaic-4',
+    title: 'Watermelon Daycare · WMD 2',
+    categoryLabel: 'Logo 3D Watermelon',
+    caption: 'Ruang rumah kedua yang hangat dan bersahabat untuk ananda.',
+    badge: 'Dokumentasi Asli',
+    imageKey: 'real-logo-3d',
+    imageAlt: 'Logo dinding 3D asli Watermelon Daycare di unit Graha Raya',
+    reelUrl: 'https://www.instagram.com/watermelon_islamic_daycare/reel/Dgd6LW3ynnP/',
   },
   {
     id: 'mosaic-5',
