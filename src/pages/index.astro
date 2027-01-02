@@ -80,21 +80,21 @@ const quickTrustChips = [
     />
 
     <!-- BAND 2: VIDEO REELS & SUASANA NYATA FIRST (Airy & Unhurried) -->
-    <section id="galeri" class="scroll-mt-24 bg-paper py-20 sm:py-28 lg:py-32">
-      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-12 sm:space-y-16">
+    <section id="galeri" class="scroll-mt-24 bg-paper py-12 sm:py-18 lg:py-22">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-8 sm:space-y-12">
         <!-- Calm Heading + 4 Spacious Trust Chips -->
-        <header data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="space-y-3">
+        <header data-reveal class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+          <div class="space-y-2 sm:space-y-3">
             <span class="editorial-kicker">VIDEO REELS ASLI · @WATERMELON_ISLAMIC_DAYCARE</span>
-            <h2 class="font-serif text-[30px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.16] text-primary">
+            <h2 class="font-serif text-[28px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.16] text-primary">
               Intip langsung <em class="italic text-emerald">suasana harian ananda</em>
             </h2>
           </div>
 
-          <div class="flex flex-wrap lg:flex-nowrap gap-2 shrink-0">
+          <div class="flex flex-wrap lg:flex-nowrap gap-1.5 sm:gap-2 shrink-0">
             {
               quickTrustChips.map((chip) => (
-                <span class="rounded-full bg-mint-soft border border-emerald/12 px-3.5 py-1.5 text-[13px] font-medium text-emerald tabular-nums whitespace-nowrap">
+                <span class="rounded-full bg-mint-soft border border-emerald/12 px-3 sm:px-3.5 py-1 sm:py-1.5 text-[12px] sm:text-[13px] font-medium text-emerald tabular-nums whitespace-nowrap">
                   {chip}
                 </span>
               ))
@@ -247,22 +247,22 @@ const quickTrustChips = [
           })()
         }
 
-        <!-- Airy Official Recognition Strip -->
+        <!-- Airy Official Recognition Strip (1-Row Swipe Strip on Mobile, Flex Row on Tablet/Desktop) -->
         <div
           data-reveal
-          class="pt-10 sm:pt-12 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          class="pt-6 sm:pt-10 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4"
         >
-          <span class="text-xs font-medium uppercase tracking-[0.14em] text-muted shrink-0">
+          <span class="text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] text-muted shrink-0">
             Binaan Resmi:
           </span>
-          <div class="flex flex-wrap items-center gap-2.5">
+          <div class="-mx-6 px-6 sm:mx-0 sm:px-0 flex sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible no-scrollbar pb-0.5 sm:pb-0">
             {
               officialRecognitions.map((badge) => (
                 <a
                   href={badge.reelUrl ?? welcomeStory.reelsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 min-h-11 rounded-full bg-white border border-hairline hover:border-emerald px-4 py-2 text-[13.5px] font-medium text-primary hover:text-emerald transition-colors"
+                  class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 min-h-10 sm:min-h-11 rounded-full bg-white border border-hairline hover:border-emerald px-3.5 sm:px-4 py-1.5 sm:py-2 text-[13px] sm:text-[13.5px] font-medium text-primary hover:text-emerald transition-colors"
                 >
                   <span>{badge.title}</span>
                   <span class="text-[11px] text-coral" aria-hidden="true">▶</span>
@@ -275,12 +275,12 @@ const quickTrustChips = [
     </section>
 
     <!-- BAND 3: 4 Pilar Pengasuhan (Big Photo Cards — Tap Photo for SOP Sheet) -->
-    <section id="standar" class="scroll-mt-24 py-20 sm:py-28 lg:py-32 bg-cream/65 border-y border-hairline">
-      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-10 sm:space-y-14">
-        <header data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-          <div class="space-y-3">
+    <section id="standar" class="scroll-mt-24 py-12 sm:py-18 lg:py-22 bg-cream/65 border-y border-hairline">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-7 sm:space-y-11">
+        <header data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-5">
+          <div class="space-y-2 sm:space-y-3">
             <span class="editorial-kicker">KETUK FOTO UNTUK DETAIL SOP</span>
-            <h2 class="font-serif text-[30px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.16] text-primary">
+            <h2 class="font-serif text-[28px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.16] text-primary">
               Aman, Gizi &amp; <em class="italic text-emerald">Terpantau</em>
             </h2>
           </div>
@@ -288,7 +288,7 @@ const quickTrustChips = [
           <button
             type="button"
             data-open-tour
-            class="inline-flex items-center min-h-11 text-[14.5px] font-medium text-coral hover:text-emerald transition-colors w-fit cursor-pointer"
+            class="inline-flex items-center min-h-11 text-[14px] sm:text-[14.5px] font-medium text-coral hover:text-emerald transition-colors w-fit cursor-pointer"
           >
             Jadwalkan Kunjungan &rarr;
           </button>
@@ -301,19 +301,19 @@ const quickTrustChips = [
     </section>
 
     <!-- BAND 4: 3 Ruang Usia (Big Portrait Photos + Airy Details) -->
-    <section id="program" class="scroll-mt-24 py-20 sm:py-28 lg:py-32 bg-paper">
-      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-10 sm:space-y-14">
-        <header data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
-          <div class="space-y-3">
+    <section id="program" class="scroll-mt-24 py-12 sm:py-18 lg:py-22 bg-paper">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-7 sm:space-y-11">
+        <header data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-5">
+          <div class="space-y-2 sm:space-y-3">
             <span class="editorial-kicker tabular-nums">USIA 3 BULAN – 6 TAHUN</span>
-            <h2 class="font-serif text-[30px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.16] text-primary">
+            <h2 class="font-serif text-[28px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.16] text-primary">
               Ruang Sesuai <em class="italic text-emerald">Usia Ananda</em>
             </h2>
           </div>
 
           <a
             href="/program"
-            class="inline-flex items-center min-h-11 text-[14.5px] font-medium text-emerald hover:text-coral transition-colors w-fit"
+            class="inline-flex items-center min-h-11 text-[14px] sm:text-[14.5px] font-medium text-emerald hover:text-coral transition-colors w-fit"
           >
             Lihat Jadwal &amp; 6 Pengayaan &rarr;
           </a>
@@ -323,14 +323,14 @@ const quickTrustChips = [
           <div
             data-stagger
             data-carousel-track="programs"
-            class="relative -mx-6 px-6 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-3 gap-6 lg:gap-9 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
+            class="relative -mx-6 px-6 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-9 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
           >
             {
               agePrograms.map((program) => (
                 <article class="shrink-0 w-[82vw] max-w-[350px] lg:w-auto lg:max-w-none snap-center flex flex-col">
                   <a
                     href={`/program#${program.id}`}
-                    class="card-sheen group block relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-subtle"
+                    class="card-sheen group block relative aspect-[6/5] sm:aspect-[4/5] w-full overflow-hidden rounded-3xl bg-subtle"
                   >
                     <Image
                       src={daycareImages[program.imageKey]}
@@ -350,14 +350,14 @@ const quickTrustChips = [
                     </span>
                   </a>
 
-                  <div class="pt-6 space-y-3">
-                    <h3 class="font-serif text-[23px] sm:text-[25px] font-normal leading-snug text-primary">
+                  <div class="pt-4 sm:pt-6 space-y-2 sm:space-y-3">
+                    <h3 class="font-serif text-[22px] sm:text-[25px] font-normal leading-snug text-primary">
                       {program.roomTitle}
                     </h3>
-                    <p class="text-[15px] leading-[1.7] text-secondary">
+                    <p class="text-[14.5px] sm:text-[15px] leading-[1.65] sm:leading-[1.7] text-secondary">
                       {program.shortPhilosophy}
                     </p>
-                    <div class="pt-2 flex items-center justify-between gap-4">
+                    <div class="pt-1 flex items-center justify-between gap-4">
                       <a
                         href={`/program#${program.id}`}
                         class="inline-flex items-center min-h-11 text-[14px] font-medium text-emerald hover:text-coral transition-colors"
@@ -404,11 +404,11 @@ const quickTrustChips = [
     </section>
 
     <!-- BAND 5: Photo Routine + Visual Daily Report Card -->
-    <section id="rutinitas" class="scroll-mt-24 py-20 sm:py-28 lg:py-32 bg-cream/65 border-y border-hairline">
-      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-10 sm:space-y-14">
-        <header data-reveal class="space-y-3">
+    <section id="rutinitas" class="scroll-mt-24 py-12 sm:py-18 lg:py-22 bg-cream/65 border-y border-hairline">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-7 sm:space-y-11">
+        <header data-reveal class="space-y-2 sm:space-y-3">
           <span class="editorial-kicker tabular-nums">SENIN – JUMAT · 07.00 – 19.00 WIB</span>
-          <h2 class="font-serif text-[30px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.16] text-primary">
+          <h2 class="font-serif text-[28px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.16] text-primary">
             Rutinitas &amp; <em class="italic text-emerald">Laporan Harian</em>
           </h2>
         </header>
@@ -426,7 +426,7 @@ const quickTrustChips = [
 
     <!-- BAND 6: Full-Bleed Bunda Sri Visual Pause + Real 5-Star IG Video Review -->
     <section id="testimoni">
-      <div class="relative w-full min-h-[460px] sm:min-h-[540px] flex items-center justify-center overflow-hidden bg-cream">
+      <div class="relative w-full min-h-[340px] sm:min-h-[440px] flex items-center justify-center overflow-hidden bg-cream">
         <Image
           src={daycareImages['banner-philosophy']}
           alt="Dokumentasi asli anak-anak Watermelon Islamic Daycare bermain sensorik di depan mural Hommy, Friendly, and Care"
@@ -443,15 +443,15 @@ const quickTrustChips = [
 
         <div
           data-reveal
-          class="relative z-10 max-w-2xl mx-auto px-6 py-16 sm:py-24 text-center text-white space-y-5"
+          class="relative z-10 max-w-2xl mx-auto px-6 py-11 sm:py-16 text-center text-white space-y-4"
         >
-          <blockquote class="font-serif italic text-[24px] sm:text-[36px] leading-[1.35] font-normal text-white">
+          <blockquote class="font-serif italic text-[22px] sm:text-[34px] leading-[1.35] font-normal text-white">
             “{founderNote.quote}”
           </blockquote>
-          <p class="text-[14px] sm:text-[15px] text-white/88">
+          <p class="text-[13.5px] sm:text-[15px] text-white/88">
             — <strong class="font-medium text-white">{founderNote.authorName}</strong> · Founder
           </p>
-          <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <div class="pt-1 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             <a
               href={founderNote.founderReelUrl ?? founderNote.reelsUrl}
               target="_blank"
@@ -468,28 +468,28 @@ const quickTrustChips = [
       </div>
 
       <!-- Verified 5-Star Real IG Video Review Only -->
-      <div class="bg-mint border-y border-emerald/12 py-20 sm:py-28">
+      <div class="bg-mint border-y border-emerald/12 py-12 sm:py-18">
         <div
           data-reveal
-          class="max-w-[780px] mx-auto px-6 sm:px-10 text-center space-y-6"
+          class="max-w-[780px] mx-auto px-6 sm:px-10 text-center space-y-4 sm:space-y-5"
         >
           <p class="inline-flex items-center justify-center gap-2 rounded-full bg-white px-4 py-1.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.1em] text-coral border border-emerald/10 shadow-xs whitespace-nowrap">
             <span>★★★★★</span>
             <span class="text-emerald">Review Video IG · 4,2K Views</span>
           </p>
 
-          <blockquote class="font-serif italic text-[22px] sm:text-[32px] font-normal leading-[1.42] text-emerald">
+          <blockquote class="font-serif italic text-[20px] sm:text-[30px] font-normal leading-[1.4] text-emerald">
             “{featuredReview.quote}”
           </blockquote>
 
           {
             featuredReview.verifiedSourceUrl && (
-              <div class="pt-2">
+              <div class="pt-1">
                 <a
                   href={featuredReview.verifiedSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn-emerald"
+                  class="btn-emerald !min-h-11 !py-2.5 !px-5 !text-[14px]"
                 >
                   ▶ Tonton Video Review Asli &nearr;
                 </a>
@@ -501,18 +501,18 @@ const quickTrustChips = [
     </section>
 
     <!-- BAND 7: 4 Collapsed FAQs + Photo Location & Tap-Only WhatsApp -->
-    <section id="faq" class="scroll-mt-24 py-20 sm:py-28 lg:py-32 bg-paper">
-      <div class="max-w-[820px] mx-auto px-6 sm:px-10 space-y-10 sm:space-y-12">
-        <header data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div class="space-y-3">
+    <section id="faq" class="scroll-mt-24 py-12 sm:py-18 lg:py-22 bg-paper">
+      <div class="max-w-[820px] mx-auto px-6 sm:px-10 space-y-7 sm:space-y-10">
+        <header data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4">
+          <div class="space-y-2 sm:space-y-3">
             <span class="editorial-kicker">PERTANYAAN SINGKAT</span>
-            <h2 class="font-serif text-[30px] sm:text-[40px] font-normal leading-[1.16] text-primary">
+            <h2 class="font-serif text-[28px] sm:text-[40px] font-normal leading-[1.16] text-primary">
               FAQ Orang Tua
             </h2>
           </div>
           <a
             href="/faq"
-            class="inline-flex items-center min-h-11 text-[14.5px] font-medium text-emerald hover:text-coral transition-colors w-fit"
+            class="inline-flex items-center min-h-11 text-[14px] sm:text-[14.5px] font-medium text-emerald hover:text-coral transition-colors w-fit"
           >
             Lihat Semua {faqItems.length} FAQ &rarr;
           </a>
@@ -524,18 +524,18 @@ const quickTrustChips = [
       </div>
     </section>
 
-    <section id="lokasi" class="scroll-mt-24 py-20 sm:py-28 lg:py-32 bg-cream/65 border-t border-hairline">
+    <section id="lokasi" class="scroll-mt-24 py-12 sm:py-18 lg:py-22 bg-cream/65 border-t border-hairline">
       <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          <div data-reveal class="space-y-7">
-            <div class="space-y-3">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 sm:gap-10 lg:gap-14 items-start">
+          <div data-reveal class="space-y-4 sm:space-y-6">
+            <div class="space-y-2 sm:space-y-3">
               <span class="editorial-kicker">GRAHA RAYA · TANGERANG SELATAN</span>
-              <h2 class="font-serif text-[30px] sm:text-[40px] font-normal leading-[1.16] text-primary">
+              <h2 class="font-serif text-[28px] sm:text-[40px] font-normal leading-[1.16] text-primary">
                 2 Unit di <em class="italic text-emerald">Graha Raya</em>
               </h2>
             </div>
 
-            <div class="aspect-[4/3] w-full overflow-hidden rounded-3xl bg-subtle">
+            <div class="aspect-[16/9] sm:aspect-[4/3] w-full overflow-hidden rounded-3xl bg-subtle">
               <div data-img-settle class="w-full h-full">
                 <Image
                   src={daycareImages['hero-daycare']}
@@ -549,23 +549,27 @@ const quickTrustChips = [
               </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+            <div class="grid grid-cols-2 gap-3 sm:gap-5">
               <a
                 href={siteConfig.address.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="rounded-2xl bg-white border border-hairline hover:border-emerald p-5 space-y-2 transition-colors"
+                class="rounded-2xl bg-white border border-hairline hover:border-emerald p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-colors"
               >
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-emerald">
-                    WMD 1 · Dahlia Loka
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <p class="text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] text-emerald">
+                      WMD 1<span class="hidden sm:inline"> · Dahlia Loka</span>
+                    </p>
+                    <span class="text-[10.5px] sm:text-[11px] font-medium text-coral tabular-nums whitespace-nowrap">
+                      5.0 ★ (18)
+                    </span>
+                  </div>
+                  <p class="text-[12.5px] sm:text-[14px] font-medium text-primary leading-snug sm:leading-relaxed text-pretty">
+                    {siteConfig.address.street}
                   </p>
-                  <span class="text-[11px] font-medium text-coral tabular-nums">5.0 ★ (18)</span>
                 </div>
-                <p class="text-[14px] font-medium text-primary leading-relaxed text-pretty">
-                  {siteConfig.address.street}
-                </p>
-                <span class="inline-block pt-0.5 text-[13.5px] font-medium text-coral">
+                <span class="inline-block text-[12.5px] sm:text-[13.5px] font-medium text-coral">
                   Buka Maps &rarr;
                 </span>
               </a>
@@ -574,18 +578,22 @@ const quickTrustChips = [
                 href={siteConfig.secondaryUnit.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="rounded-2xl bg-white border border-hairline hover:border-emerald p-5 space-y-2 transition-colors"
+                class="rounded-2xl bg-white border border-hairline hover:border-emerald p-3.5 sm:p-5 flex flex-col justify-between gap-2 transition-colors"
               >
-                <div class="flex items-center justify-between gap-2">
-                  <p class="text-[11px] font-medium uppercase tracking-[0.14em] text-emerald">
-                    {siteConfig.secondaryUnit.name}
+                <div class="space-y-1.5">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <p class="text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.1em] sm:tracking-[0.14em] text-emerald">
+                      WMD 2<span class="hidden sm:inline"> · Gardenia Loka</span>
+                    </p>
+                    <span class="text-[10.5px] sm:text-[11px] font-medium text-coral tabular-nums whitespace-nowrap">
+                      5.0 ★ (16)
+                    </span>
+                  </div>
+                  <p class="text-[12.5px] sm:text-[14px] font-medium text-primary leading-snug sm:leading-relaxed text-pretty">
+                    {siteConfig.secondaryUnit.street}
                   </p>
-                  <span class="text-[11px] font-medium text-coral tabular-nums">5.0 ★ (16)</span>
                 </div>
-                <p class="text-[14px] font-medium text-primary leading-relaxed text-pretty">
-                  {siteConfig.secondaryUnit.street}
-                </p>
-                <span class="inline-block pt-0.5 text-[13.5px] font-medium text-coral">
+                <span class="inline-block text-[12.5px] sm:text-[13.5px] font-medium text-coral">
                   Buka Maps &rarr;
                 </span>
               </a>

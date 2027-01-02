@@ -35,7 +35,7 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
     <!-- Full-Bleed Subpage Hero -->
     <section
       id="beranda"
-      class="relative w-full min-h-[60dvh] sm:min-h-[64dvh] flex items-end overflow-hidden bg-cream"
+      class="relative w-full min-h-[48dvh] sm:min-h-[58dvh] flex items-end overflow-hidden bg-cream"
     >
       <Image
         src={daycareImages['hero-slide-2']}
@@ -70,11 +70,11 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
     </section>
 
     <!-- Full 3 Rooms (Mobile Swipe + Live Dots) + Age-Specific Daily Rhythm -->
-    <section class="py-20 sm:py-28 lg:py-32 bg-paper">
-      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-12 sm:space-y-14">
-        <header data-reveal class="space-y-3">
+    <section class="py-12 sm:py-18 lg:py-22 bg-paper">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-8 sm:space-y-12">
+        <header data-reveal class="space-y-2 sm:space-y-3">
           <span class="editorial-kicker">PILIH KELAS SESUAI USIA ANANDA</span>
-          <h2 class="font-serif text-[30px] sm:text-[42px] font-normal leading-[1.16] text-primary">
+          <h2 class="font-serif text-[28px] sm:text-[42px] font-normal leading-[1.16] text-primary">
             Unit Bayi WMD-1, Toddler &amp; Preschool
           </h2>
         </header>
@@ -85,56 +85,87 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
       </div>
     </section>
 
-    <!-- 6 Program Pengayaan & Video Reels Dokumentasi -->
-    <section class="py-20 sm:py-28 lg:py-32 bg-cream/65 border-y border-hairline">
-      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-12 sm:space-y-14">
-        <header data-reveal class="space-y-3">
-          <span class="editorial-kicker">BELAJAR SAMBIL BERMAIN · VIDEO REELS ASLI</span>
-          <h2 class="font-serif text-[30px] sm:text-[42px] font-normal leading-[1.16] text-primary">
-            6 Program Pengayaan &amp; <em class="italic text-emerald">Pembiasaan Islami</em>
-          </h2>
+    <!-- 6 Program Pengayaan & Video Reels Dokumentasi (Horizontal Swipe Carousel on Mobile, 3-Col Grid on Desktop) -->
+    <section class="py-12 sm:py-18 lg:py-22 bg-cream/65 border-y border-hairline">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-7 sm:space-y-11">
+        <header data-reveal class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div class="space-y-2 sm:space-y-3">
+            <span class="editorial-kicker">BELAJAR SAMBIL BERMAIN · VIDEO REELS ASLI</span>
+            <h2 class="font-serif text-[28px] sm:text-[42px] font-normal leading-[1.16] text-primary">
+              6 Program Pengayaan &amp; <em class="italic text-emerald">Pembiasaan Islami</em>
+            </h2>
+          </div>
+          <span class="sm:hidden text-xs text-muted">Geser untuk lihat lainnya &rarr;</span>
         </header>
 
-        <div data-stagger class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-          {
-            enrichmentActivities.map((activity, idx) => (
-              <div class="rounded-3xl bg-white border border-hairline p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-[var(--shadow-card)]">
-                <div class="space-y-2.5">
-                  <span class="text-xs font-medium tracking-[0.14em] text-muted tabular-nums">
-                    0{idx + 1}
-                  </span>
-                  <h3 class="font-serif text-[22px] font-normal text-primary leading-snug">
-                    {activity.title}
-                  </h3>
-                  <p class="text-[15px] leading-[1.75] text-secondary">{activity.description}</p>
+        <div>
+          <div
+            data-stagger
+            data-carousel-track="enrichment"
+            class="relative -mx-6 px-6 sm:mx-0 sm:px-0 flex sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 sm:pb-0"
+          >
+            {
+              enrichmentActivities.map((activity, idx) => (
+                <div class="shrink-0 w-[82vw] max-w-[320px] sm:w-auto sm:max-w-none snap-center rounded-3xl bg-white border border-hairline p-5 sm:p-7 flex flex-col justify-between space-y-4 sm:space-y-5 shadow-[var(--shadow-card)]">
+                  <div class="space-y-2">
+                    <span class="text-xs font-medium tracking-[0.14em] text-muted tabular-nums">
+                      0{idx + 1}
+                    </span>
+                    <h3 class="font-serif text-[21px] sm:text-[22px] font-normal text-primary leading-snug">
+                      {activity.title}
+                    </h3>
+                    <p class="text-[14.5px] sm:text-[15px] leading-[1.68] sm:leading-[1.75] text-secondary">
+                      {activity.description}
+                    </p>
+                  </div>
+                  {activity.reelUrl && (
+                    <a
+                      href={activity.reelUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-2 min-h-11 w-fit rounded-full bg-mint-soft hover:bg-emerald text-emerald hover:text-white px-4 py-2 text-[13.5px] font-medium transition-colors"
+                    >
+                      <span>▶ {activity.reelLabel ?? 'Tonton Reels'}</span>
+                    </a>
+                  )}
                 </div>
-                {activity.reelUrl && (
-                  <a
-                    href={activity.reelUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 min-h-11 w-fit rounded-full bg-mint-soft hover:bg-emerald text-emerald hover:text-white px-4 py-2 text-[13.5px] font-medium transition-colors"
-                  >
-                    <span>▶ {activity.reelLabel ?? 'Tonton Reels'}</span>
-                  </a>
-                )}
-              </div>
-            ))
-          }
+              ))
+            }
+          </div>
+
+          <div
+            data-carousel-dots="enrichment"
+            class="sm:hidden mt-4 flex items-center justify-center gap-2"
+            role="group"
+            aria-label="Indikator program pengayaan"
+          >
+            {
+              enrichmentActivities.map((activity, idx) => (
+                <button
+                  type="button"
+                  data-dot-index={idx}
+                  data-active={idx === 0 ? 'true' : 'false'}
+                  aria-current={idx === 0 ? 'true' : 'false'}
+                  aria-label={`Pengayaan ${idx + 1}: ${activity.title}`}
+                  class="carousel-dot cursor-pointer"
+                />
+              ))
+            }
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Menu Gizi Highlight + Tap-Only WhatsApp Form -->
-    <section class="py-20 sm:py-28 lg:py-32 bg-paper">
+    <section class="py-12 sm:py-18 lg:py-22 bg-paper">
       <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-14 items-start">
           {
             nutritionStandard && (
-              <div data-reveal class="space-y-7">
-                <div class="space-y-3">
+              <div data-reveal class="space-y-5 sm:space-y-6">
+                <div class="space-y-2 sm:space-y-3">
                   <span class="editorial-kicker">GIZI SEIMBANG &amp; UNIT BAYI WMD-1</span>
-                  <h2 class="font-serif text-[30px] sm:text-[40px] font-normal leading-[1.16] text-primary">
+                  <h2 class="font-serif text-[28px] sm:text-[40px] font-normal leading-[1.16] text-primary">
                     Menu Sehat &amp; Penanganan ASIP
                   </h2>
                 </div>
@@ -152,13 +183,13 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
                 </div>
 
                 {nutritionStandard.sampleBox && (
-                  <div class="rounded-3xl bg-cream/75 border border-hairline p-6 sm:p-7 space-y-3.5">
+                  <div class="rounded-3xl bg-cream/75 border border-hairline p-5 sm:p-6 space-y-3">
                     <p class="text-xs font-medium uppercase tracking-[0.14em] text-emerald">
                       {nutritionStandard.sampleBox.title}
                     </p>
-                    <ul class="space-y-3 text-[15px] leading-[1.75] text-primary">
+                    <ul class="space-y-2.5 text-[14.5px] sm:text-[15px] leading-[1.68] sm:leading-[1.75] text-primary">
                       {nutritionStandard.sampleBox.items.map((sample) => (
-                        <li class="flex items-start gap-3">
+                        <li class="flex items-start gap-2.5">
                           <span class="text-coral font-bold mt-0.5" aria-hidden="true">•</span>
                           <span>{sample}</span>
                         </li>
@@ -169,7 +200,7 @@ const nutritionStandard = careStandards.find((c) => c.id === 'pro-asi-gizi');
 
                 <a
                   href="/faq#pilar-sop"
-                  class="inline-flex items-center min-h-11 text-[14.5px] font-medium text-emerald hover:text-coral transition-colors"
+                  class="inline-flex items-center min-h-11 text-[14px] sm:text-[14.5px] font-medium text-emerald hover:text-coral transition-colors"
                 >
                   Baca Seluruh 4 Pilar SOP Lengkap &rarr;
                 </a>

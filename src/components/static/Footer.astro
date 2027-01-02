@@ -8,12 +8,12 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
 ---
 
 <footer class="bg-mint border-t border-emerald/12 text-primary">
-  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 pt-20 sm:pt-24 pb-28 lg:pb-14">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_1.15fr_1fr] gap-12 lg:gap-14 pb-14 border-b border-emerald/12">
+  <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 pt-12 sm:pt-16 lg:pt-20 pb-24 sm:pb-16 lg:pb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.45fr_0.8fr_1.15fr_1fr] gap-8 sm:gap-10 lg:gap-12 pb-8 sm:pb-10 lg:pb-12 border-b border-emerald/12">
       <!-- Brand Identity -->
-      <div class="space-y-6">
-        <a href="/" class="inline-flex items-center gap-3.5 group">
-          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-white p-0.5 ring-1 ring-emerald/15 shadow-xs overflow-hidden shrink-0">
+      <div class="space-y-4 sm:space-y-5">
+        <a href="/" class="inline-flex items-center gap-3 group">
+          <span class="inline-flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white p-0.5 ring-1 ring-emerald/15 shadow-xs overflow-hidden shrink-0">
             <Image
               src={logoWatermelon}
               alt="Logo Resmi Watermelon Islamic Daycare"
@@ -26,26 +26,26 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
             />
           </span>
           <span class="flex flex-col">
-            <span class="font-serif text-[22px] font-medium text-emerald leading-tight">
+            <span class="font-serif text-[20px] sm:text-[22px] font-medium text-emerald leading-tight">
               Watermelon Daycare
             </span>
-            <span class="text-[11px] font-medium tracking-[0.13em] uppercase text-coral mt-0.5">
+            <span class="text-[10.5px] sm:text-[11px] font-medium tracking-[0.13em] uppercase text-coral mt-0.5">
               Hommy, Friendly, and Care!
             </span>
           </span>
         </a>
 
-        <p class="text-[15px] leading-[1.8] text-secondary max-w-sm">
+        <p class="text-[13.5px] sm:text-[14.5px] leading-[1.65] sm:leading-[1.75] text-secondary max-w-sm">
           {footerContent.closingNote}
         </p>
 
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5 sm:gap-3">
           <a
             href={footerContent.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Instagram ${footerContent.instagramHandle}`}
-            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white border border-emerald/15 hover:border-coral hover:bg-coral hover:text-white text-emerald transition-colors"
+            class="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-emerald/15 hover:border-coral hover:bg-coral hover:text-white text-emerald transition-colors"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
@@ -58,7 +58,7 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram Reels Watermelon Islamic Daycare"
-            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white border border-emerald/15 hover:border-coral hover:bg-coral hover:text-white text-emerald transition-colors"
+            class="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-emerald/15 hover:border-coral hover:bg-coral hover:text-white text-emerald transition-colors"
           >
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <polygon points="6 3 20 12 6 21 6 3"></polygon>
@@ -71,7 +71,7 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Threads ${footerContent.instagramHandle}`}
-                class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white border border-emerald/15 hover:border-coral hover:bg-coral hover:text-white text-emerald transition-colors"
+                class="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-emerald/15 hover:border-coral hover:bg-coral hover:text-white text-emerald transition-colors"
               >
                 <span class="font-sans text-sm font-bold leading-none" aria-hidden="true">@</span>
               </a>
@@ -82,7 +82,7 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp Admin Watermelon Islamic Daycare"
-            class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-white border border-emerald/15 hover:border-[#25D366] hover:bg-[#25D366] hover:text-white text-[#1E9E50] transition-colors"
+            class="inline-flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-emerald/15 hover:border-[#25D366] hover:bg-[#25D366] hover:text-white text-[#1E9E50] transition-colors"
           >
             <svg width="18" height="18" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
               <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16.004c0 2.348.613 4.64 1.778 6.66L2.56 29.44l6.942-1.821a13.277 13.277 0 0 0 6.502 1.718h.005c7.363 0 13.324-5.973 13.324-13.333 0-3.562-1.387-6.912-3.905-9.43a13.248 13.248 0 0 0-9.424-3.907Zm7.743 18.886c-.325.915-1.894 1.751-2.617 1.86-.669.1-1.515.142-2.444-.154-.564-.179-1.288-.418-2.216-.819-3.9-1.685-6.447-5.614-6.642-5.874-.195-.26-1.586-2.11-1.586-4.025s1.003-2.857 1.36-3.247c.357-.39.78-.488 1.04-.488.26 0 .52.003.748.014.24.012.562-.091.879.671.325.78 1.106 2.696 1.203 2.891.098.195.163.423.033.683-.13.26-.195.423-.39.65-.195.228-.41.509-.585.683-.195.195-.398.407-.171.797.228.39 1.012 1.67 2.173 2.705 1.493 1.331 2.752 1.744 3.142 1.939.39.195.618.163.845-.098.228-.26.976-1.138 1.236-1.528.26-.39.52-.325.878-.195.357.13 2.277 1.074 2.667 1.269.39.195.65.293.748.455.098.163.098.943-.228 1.858Z"></path>
@@ -91,19 +91,19 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
         </div>
       </div>
 
-      <!-- Navigation -->
-      <div class="space-y-4">
+      <!-- Navigation (Compact 2-Column Grid on Mobile, Vertical Column on Desktop) -->
+      <div class="space-y-3">
         <p class="text-xs font-medium uppercase tracking-[0.15em] text-emerald">Jelajahi</p>
-        <ul class="space-y-1.5">
+        <ul class="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-0.5 md:space-y-1">
           <li>
-            <a href="/" class="inline-flex items-center min-h-11 text-[15px] text-secondary hover:text-emerald transition-colors">
+            <a href="/" class="inline-flex items-center min-h-10 text-[14px] sm:text-[15px] text-secondary hover:text-emerald transition-colors">
               Beranda
             </a>
           </li>
           {
             navLinks.map((link) => (
               <li>
-                <a href={link.href} class="inline-flex items-center min-h-11 text-[15px] text-secondary hover:text-emerald transition-colors">
+                <a href={link.href} class="inline-flex items-center min-h-10 text-[14px] sm:text-[15px] text-secondary hover:text-emerald transition-colors">
                   {link.label}
                 </a>
               </li>
@@ -112,19 +112,19 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
         </ul>
       </div>
 
-      <!-- 2 Units -->
-      <div class="space-y-4">
+      <!-- 2 Units (Full Address on Tablet/Desktop; Mobile Keeps Concise Link Below to Avoid Duplicating #lokasi) -->
+      <div class="hidden md:block space-y-3.5">
         <p class="text-xs font-medium uppercase tracking-[0.15em] text-emerald">Lokasi Graha Raya</p>
-        <div class="space-y-5 text-[15px] text-secondary">
+        <div class="space-y-4 text-[14.5px] text-secondary">
           <div>
             <p class="font-medium text-primary">WMD 1 · Dahlia Loka</p>
-            <p class="text-[14px] leading-[1.75] text-secondary mt-1.5">
+            <p class="text-[13.5px] leading-[1.65] text-secondary mt-1">
               {siteConfig.address.street}, {siteConfig.address.district}, {siteConfig.address.city}
             </p>
           </div>
           <div>
             <p class="font-medium text-primary">{siteConfig.secondaryUnit.name}</p>
-            <p class="text-[14px] leading-[1.75] text-secondary mt-1.5">
+            <p class="text-[13.5px] leading-[1.65] text-secondary mt-1">
               {siteConfig.secondaryUnit.street}, {siteConfig.secondaryUnit.district}
             </p>
           </div>
@@ -132,35 +132,43 @@ const waDirectUrl = `https://wa.me/${siteConfig.whatsappNumber}`;
       </div>
 
       <!-- Hours & Contact -->
-      <div class="space-y-4">
-        <p class="text-xs font-medium uppercase tracking-[0.15em] text-emerald">Jam Layanan</p>
-        <div class="space-y-3 text-[15px] text-secondary tabular-nums">
+      <div class="space-y-3">
+        <p class="text-xs font-medium uppercase tracking-[0.15em] text-emerald">Jam Layanan &amp; Admin</p>
+        <div class="space-y-2 text-[14px] sm:text-[15px] text-secondary tabular-nums">
           <p class="font-medium text-primary">{siteConfig.operatingHours.weekdays}</p>
-          <p class="text-[14px] leading-[1.7] text-secondary">{siteConfig.operatingHours.saturday}</p>
-          <div class="pt-2 space-y-1.5">
+          <p class="text-[13px] sm:text-[13.5px] leading-[1.6] text-secondary">
+            {siteConfig.operatingHours.saturday}
+          </p>
+          <div class="pt-1 flex flex-wrap md:flex-col gap-x-4 gap-y-1">
             <a
               href={`tel:+${siteConfig.whatsappNumber}`}
-              class="inline-flex items-center min-h-10 text-[15px] font-medium text-emerald hover:text-coral transition-colors"
+              class="inline-flex items-center min-h-9 text-[13.5px] sm:text-[14.5px] font-medium text-emerald hover:text-coral transition-colors"
             >
-              Admin Utama: {footerContent.phoneDisplay}
+              Admin: {footerContent.phoneDisplay}
             </a>
             <a
               href={`tel:+${siteConfig.secondaryWhatsappNumber}`}
-              class="block text-[14px] text-secondary hover:text-emerald transition-colors"
+              class="inline-flex items-center min-h-9 text-[13px] sm:text-[13.5px] text-secondary hover:text-emerald transition-colors"
             >
               Unit 2: {footerContent.secondaryPhoneDisplay}
             </a>
           </div>
-          <div class="pt-3">
-            <button type="button" data-open-tour class="btn-coral !min-h-11 !py-2.5 !px-6 !text-[14px]">
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button type="button" data-open-tour class="btn-coral !min-h-11 !py-2 !px-5 !text-[13.5px]">
               Jadwalkan Kunjungan
             </button>
+            <a
+              href="/#lokasi"
+              class="md:hidden inline-flex items-center min-h-11 text-[13.5px] font-medium text-emerald hover:text-coral transition-colors"
+            >
+              Peta 2 Unit &rarr;
+            </a>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="pt-8 lg:pr-44 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[13.5px] text-muted tabular-nums">
+    <div class="pt-6 lg:pr-44 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[12.5px] sm:text-[13.5px] text-muted tabular-nums">
       <p>&copy; {currentYear} {siteConfig.brandName}. Seluruh hak cipta dilindungi.</p>
       <p>{siteConfig.ageRangeLabel} · {footerContent.instagramHandle}</p>
     </div>

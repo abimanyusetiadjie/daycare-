@@ -24,7 +24,7 @@ import {
     <!-- Full-Bleed Subpage Hero -->
     <section
       id="beranda"
-      class="relative w-full min-h-[60dvh] sm:min-h-[64dvh] flex items-end overflow-hidden bg-cream"
+      class="relative w-full min-h-[48dvh] sm:min-h-[58dvh] flex items-end overflow-hidden bg-cream"
     >
       <Image
         src={daycareImages['banner-philosophy']}
@@ -59,8 +59,8 @@ import {
     </section>
 
     <!-- Visual-First Vision + 4 Nilai Utama -->
-    <section class="py-20 sm:py-28 lg:py-32 bg-paper">
-      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-16 sm:space-y-20">
+    <section class="py-12 sm:py-18 lg:py-22 bg-paper">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-10 sm:space-y-14">
         <div data-reveal class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div class="space-y-5">
             <span class="editorial-kicker">HOMMY, FRIENDLY, AND CARE!</span>
@@ -146,19 +146,19 @@ import {
     </section>
 
     <!-- Soft-Sage Founder Quote Band -->
-    <section class="bg-mint border-y border-emerald/12 text-primary py-20 sm:py-28">
-      <blockquote data-reveal class="max-w-[780px] mx-auto px-6 sm:px-10 text-center space-y-5">
-        <p class="font-serif italic text-[24px] sm:text-[34px] font-normal leading-[1.4] text-emerald">
+    <section class="bg-mint border-y border-emerald/12 text-primary py-12 sm:py-18">
+      <blockquote data-reveal class="max-w-[780px] mx-auto px-6 sm:px-10 text-center space-y-4">
+        <p class="font-serif italic text-[22px] sm:text-[32px] font-normal leading-[1.4] text-emerald">
           “{founderNote.quote}”
         </p>
-        <p class="font-serif text-[20px] font-medium text-primary pt-1">— {founderNote.authorName}</p>
-        <p class="text-[14px] text-secondary">{founderNote.authorRole}</p>
+        <p class="font-serif text-[19px] font-medium text-primary pt-1">— {founderNote.authorName}</p>
+        <p class="text-[13.5px] sm:text-[14px] text-secondary">{founderNote.authorRole}</p>
       </blockquote>
     </section>
 
     <!-- Tim Miss-Miss (Large Visual Portraits) -->
-    <section class="py-20 sm:py-28 lg:py-32 bg-paper">
-      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-12 sm:space-y-16">
+    <section class="py-12 sm:py-18 lg:py-22 bg-paper">
+      <div class="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-12 space-y-8 sm:space-y-12">
         <header data-reveal class="space-y-3">
           <span class="editorial-kicker">TIM PENDAMPING ANANDA</span>
           <h2 class="font-serif text-[30px] sm:text-[40px] font-normal leading-[1.16] text-primary">
@@ -199,19 +199,19 @@ import {
         </div>
 
         <!-- Airy Official Recognition Pills + Unified CTAs -->
-        <div data-reveal class="pt-12 border-t border-hairline space-y-10">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <span class="text-xs font-medium uppercase tracking-[0.14em] text-muted shrink-0">
+        <div data-reveal class="pt-8 sm:pt-10 border-t border-hairline space-y-7 sm:space-y-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
+            <span class="text-[11px] sm:text-xs font-medium uppercase tracking-[0.14em] text-muted shrink-0">
               Binaan Resmi:
             </span>
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div class="-mx-6 px-6 sm:mx-0 sm:px-0 flex sm:flex-wrap items-center gap-2 overflow-x-auto sm:overflow-visible no-scrollbar pb-0.5 sm:pb-0">
               {
                 officialRecognitions.map((badge) => (
                   <a
                     href={badge.reelUrl ?? welcomeStory.reelsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex items-center gap-2 min-h-11 rounded-full bg-cream/70 border border-hairline hover:border-emerald px-4 py-2 text-[13.5px] font-medium text-primary hover:text-emerald transition-colors"
+                    class="shrink-0 whitespace-nowrap inline-flex items-center gap-2 min-h-10 sm:min-h-11 rounded-full bg-cream/70 border border-hairline hover:border-emerald px-3.5 sm:px-4 py-1.5 sm:py-2 text-[13px] sm:text-[13.5px] font-medium text-primary hover:text-emerald transition-colors"
                   >
                     <span>{badge.title}</span>
                     <span class="text-[11px] text-coral" aria-hidden="true">▶</span>

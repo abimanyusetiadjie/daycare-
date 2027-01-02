@@ -63,7 +63,7 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
       <div
         ref={trackRef}
         onScroll={handleTrackScroll}
-        className="-mx-6 px-6 sm:mx-0 sm:px-0 flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6 lg:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0"
+        className="relative -mx-6 px-6 sm:mx-0 sm:px-0 flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 md:gap-6 lg:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0"
       >
         {items.map((item, idx) => {
           const img = images[item.imageKey];
@@ -113,7 +113,7 @@ export default function CareStandardsShowcase({ items, images }: CareStandardsSh
       </div>
 
       {/* Live Interactive Mobile Dot Indicator */}
-      <div className="md:hidden mt-5 flex items-center justify-center gap-3">
+      <div className="md:hidden mt-4 flex items-center justify-center gap-3">
         <div className="flex items-center gap-1.5" role="group" aria-label="Indikator kartu pilar SOP">
           {items.map((item, idx) => (
             <button

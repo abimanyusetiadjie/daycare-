@@ -60,13 +60,13 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
   };
 
   return (
-    <div className="space-y-16 sm:space-y-20">
+    <div className="space-y-10 sm:space-y-16">
       {/* Mobile: Edge-to-Edge Swipe Lookbook + Dots | Desktop: 3 Tall Editorial Portraits */}
       <div>
         <div
           ref={trackRef}
           onScroll={handleTrackScroll}
-          className="-mx-6 px-6 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-3 gap-6 lg:gap-9 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
+          className="relative -mx-6 px-6 sm:mx-0 sm:px-0 flex lg:grid lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-9 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 lg:pb-0"
         >
           {programs.map((program) => {
             const img = images[program.imageKey];
@@ -77,7 +77,7 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
                 id={program.id}
                 className="scroll-mt-28 shrink-0 w-[84vw] max-w-[360px] lg:w-auto lg:max-w-none snap-center flex flex-col"
               >
-                <div className="card-sheen relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-cream">
+                <div className="card-sheen relative aspect-[6/5] sm:aspect-[4/5] w-full overflow-hidden rounded-3xl bg-cream">
                   {img && (
                     <img
                       src={img.src}
@@ -183,12 +183,12 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
       {/* Serene Age-Specific Daily Rhythm Explorer */}
       <div
         ref={rhythmRef}
-        className="rounded-3xl bg-cream/80 border border-hairline p-6 sm:p-10 space-y-8"
+        className="rounded-3xl bg-cream/80 border border-hairline p-5 sm:p-9 space-y-5 sm:space-y-7"
       >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 border-b border-hairline pb-6">
-          <div className="space-y-2">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-hairline pb-5">
+          <div className="space-y-1.5">
             <span className="editorial-kicker">JADWAL HARIAN PER USIA</span>
-            <h3 className="font-serif text-[26px] sm:text-[32px] font-normal text-primary leading-snug">
+            <h3 className="font-serif text-[24px] sm:text-[32px] font-normal text-primary leading-snug">
               {selectedProgram.roomTitle}
             </h3>
           </div>
@@ -196,7 +196,7 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
           <div
             role="tablist"
             aria-label="Pilih jadwal berdasarkan kelompok usia"
-            className="flex flex-wrap gap-2.5"
+            className="flex flex-wrap gap-2"
           >
             {programs.map((program) => {
               const active = program.id === selectedProgram.id;
@@ -207,7 +207,7 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedRhythmId(program.id)}
-                  className={`min-h-11 px-5 rounded-full text-[13.5px] font-medium border active:scale-[0.98] transition-all cursor-pointer ${
+                  className={`min-h-10 sm:min-h-11 px-4 sm:px-5 rounded-full text-[13px] sm:text-[13.5px] font-medium border active:scale-[0.98] transition-all cursor-pointer ${
                     active
                       ? 'bg-emerald text-white border-emerald'
                       : 'bg-white text-emerald border-hairline hover:border-emerald/50'
@@ -222,20 +222,22 @@ export default function RoomsAndPrograms({ programs, images }: RoomsAndProgramsP
 
         <div
           key={selectedProgram.id}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5 animate-tab-enter"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-5 animate-tab-enter"
         >
           {selectedProgram.dailyRhythm.map((step) => (
             <div
               key={`${selectedProgram.id}-${step.time}`}
-              className="rounded-2xl bg-white border border-hairline p-5 space-y-2"
+              className="rounded-2xl bg-white border border-hairline p-3.5 sm:p-5 space-y-1 sm:space-y-2"
             >
               <span className="block text-xs font-medium tracking-[0.05em] text-coral tabular-nums">
                 {step.time} WIB
               </span>
-              <h4 className="font-sans text-[15px] font-semibold text-primary leading-snug">
+              <h4 className="font-sans text-[14.5px] sm:text-[15px] font-semibold text-primary leading-snug">
                 {step.label}
               </h4>
-              <p className="text-[13.5px] leading-[1.68] text-secondary">{step.detail}</p>
+              <p className="text-[13px] sm:text-[13.5px] leading-[1.6] sm:leading-[1.68] text-secondary">
+                {step.detail}
+              </p>
             </div>
           ))}
         </div>

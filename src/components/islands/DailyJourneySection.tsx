@@ -21,7 +21,7 @@ export default function DailyJourneySection({
   const activeImg = images[activeStep.imageKey];
 
   return (
-    <div className="space-y-8 sm:space-y-10">
+    <div className="space-y-6 sm:space-y-9">
       {/* Mobile-Only 1-Tap Switcher: Foto Momen vs Laporan Harian */}
       <div
         role="tablist"
@@ -98,15 +98,15 @@ export default function DailyJourneySection({
       </div>
 
       {/* Photo-First Story + Airy Visual Daily Report */}
-      <div className="grid grid-cols-1 lg:grid-cols-[57%_1fr] gap-10 lg:gap-14 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[57%_1fr] gap-8 lg:gap-14 items-start">
         <article
           key={activeStep.id}
           className={`${
             mobilePanel === 'moments' ? 'block' : 'hidden lg:block'
-          } space-y-6 animate-tab-enter`}
+          } space-y-4 sm:space-y-6 animate-tab-enter`}
         >
           {activeImg && (
-            <div className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-3xl bg-cream">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl bg-cream">
               <img
                 src={activeImg.src}
                 alt={activeStep.imageAlt}
