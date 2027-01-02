@@ -178,7 +178,9 @@ import {
                     format="webp"
                     quality={80}
                     loading="lazy"
-                    class="w-full h-full object-cover object-[50%_18%]"
+                    class={`w-full h-full object-cover ${
+                      member.imageKey === 'tim-pengasuh-1' ? 'object-[50%_15%]' : 'object-center'
+                    }`}
                   />
                 </div>
                 <div class="space-y-2.5">

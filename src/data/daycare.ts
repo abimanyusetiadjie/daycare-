@@ -431,8 +431,8 @@ export const dailyTimelineSteps: DailyTimelineStep[] = [
     headline: 'Laporan harian & Rapor KKA berkala',
     narrative: 'Info makan, tidur & suasana hati ananda hingga pukul 19.00 WIB.',
     practicalPoints: ['Rekap makan, tidur & aktivitas', 'Rapor KKA Posyandu RW 11'],
-    imageKey: 'ruang-main',
-    imageAlt: 'Ananda bermain tenang menunggu penjemputan sore bersama Miss Watermelon Islamic Daycare',
+    imageKey: 'tim-pengasuh-2',
+    imageAlt: 'Dokumentasi asli anak-anak Watermelon Islamic Daycare bermain balok kayu di halaman rumput hijau menjelang penjemputan sore',
   },
 ];
 
